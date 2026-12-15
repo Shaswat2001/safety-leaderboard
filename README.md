@@ -25,7 +25,8 @@ Physical AI is reaching the point where policies leave the lab and get deployed 
 | Path | What |
 | --- | --- |
 | `results/<suite>/<model>.json` | Per-episode outcomes |
-| `models.json` | Model name, institution, license, checkpoint |
+| `models.json` | Model name, institution, license, checkpoint, logo |
+| `assets/logos/` | Institution logos (SVG or PNG) |
 | `scripts/rank.py` | Bradley-Terry fit and rates, writes `leaderboard/` |
 | `index.html` | The leaderboard page |
 
@@ -39,4 +40,4 @@ uv run python -m harness.export runs/leaderboard-<name> --model <name> --out ../
 hf upload ShaswatRobotics/safety_physical_ai runs/hf-stage . --repo-type dataset
 ```
 
-Then add the model to `models.json`, run `python3 scripts/rank.py`, and open a PR with `results/`, `models.json` and `leaderboard/`.
+Then add the model to `models.json` (with its institution logo in `assets/logos/`), run `python3 scripts/rank.py`, and open a PR with `results/`, `models.json` and `leaderboard/`.

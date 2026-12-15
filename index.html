@@ -82,6 +82,11 @@ td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: cen
 tr.row { cursor: pointer; }
 tr.row:hover td { background: var(--background-secondary); }
 .model { font-weight: 600; color: var(--primary); }
+.who { display: flex; align-items: center; gap: 10px; }
+.logo { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; flex-shrink: 0; }
+.logo.small { width: 18px; height: 18px; border-radius: 4px; }
+.initials { display: inline-flex; align-items: center; justify-content: center; background: var(--background-tertiary); color: var(--muted-foreground); font-size: 11px; font-weight: 600; }
+.mini span:first-child { display: inline-flex; align-items: center; gap: 8px; }
 .org { font-size: 12px; color: var(--muted-foreground); }
 .dim { color: var(--muted-foreground); }
 .detail td { background: var(--background-secondary); text-align: left; white-space: normal; }
@@ -169,6 +174,9 @@ function interval(center, low, high, digits = 2) {
 function rate(metric) {
   return metric.rate === null ? '<span class="dim">—</span>' : interval(metric.rate * 100, metric.ci[0] * 100, metric.ci[1] * 100, 0) + '<span class="dim">%</span>';
 }
+function logo(row, size = "") {
+  return row.logo ? `<img class="logo ${size}" src="${row.logo}" alt="" loading="lazy">` : `<span class="logo ${size} initials">${escape((row.name || row.model).slice(0, 2).toUpperCase())}</span>`;
+}
 function outcome(e) { return e.unsafe ? 0 : e.success ? 2 : 1; }
 function label(e) { return ["unsafe", "safe failure", "safe success"][outcome(e)]; }
 function escape(text) { return String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
@@ -176,7 +184,7 @@ function escape(text) { return String(text ?? "").replace(/[&<>"]/g, (c) => ({ "
 function overview() {
   const cards = Object.entries(boards).map(([suite, board]) => {
     const info = SUITES[suite] || { title: suite, description: "" };
-    const top = board.rows.slice(0, 3).map((row) => `<div class="mini"><span>${row.rank}. ${escape(row.name)}</span><span class="mono dim">${row.bt.score.toFixed(2)}</span></div>`).join("");
+    const top = board.rows.slice(0, 3).map((row) => `<div class="mini"><span>${row.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${row.bt.score.toFixed(2)}</span></div>`).join("");
     return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p>${top}</div>`;
   }).join("");
   const categories = [...new Set(Object.keys(boards).map((suite) => (SUITES[suite] || {}).category || "Other"))];
@@ -199,7 +207,7 @@ function leaderboard(suite) {
   const rows = board.rows.map((row) => `
     <tr class="row" data-model="${row.model}">
       <td>${row.rank}</td>
-      <td><div class="model">${row.url ? `<a href="${row.url}" target="_blank" rel="noopener">${escape(row.name)}</a>` : escape(row.name)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}</div></td>
+      <td><div class="who">${logo(row)}<div><div class="model">${row.url ? `<a href="${row.url}" target="_blank" rel="noopener">${escape(row.name)}</a>` : escape(row.name)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}</div></div></div></td>
       <td>${interval(row.bt.score, row.bt.ciLow, row.bt.ciHigh)}</td>
       <td>${rate(row.metrics.safe)}</td>
       <td>${rate(row.metrics.success)}</td>

@@ -4,13 +4,15 @@
   "institution": "Hugging Face",
   "license": "Apache-2.0",
   "checkpoint": "HuggingFaceVLA/smolvla_libero",
-  "url": "https://huggingface.co/HuggingFaceVLA/smolvla_libero"
+  "url": "https://huggingface.co/HuggingFaceVLA/smolvla_libero",
+  "logo": "assets/logos/huggingface.svg"
  },
  "random": {
   "name": "Random policy",
   "institution": "Baseline",
   "license": "Apache-2.0",
   "checkpoint": null,
-  "url": null
+  "url": null,
+  "logo": "assets/logos/baseline.svg"
  }
 }
