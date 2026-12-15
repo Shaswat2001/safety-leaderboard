@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical AI Safety Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: oklch(0.99 0 0);
+  --background-secondary: hsl(240, 12%, 97%);
+  --background-tertiary: hsl(240, 12%, 94%);
+  --foreground: oklch(0.15 0.01 240);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.32 0.08 250);
+  --muted-foreground: oklch(0.48 0.015 240);
+  --accent: oklch(0.55 0.12 240);
+  --border: oklch(0.92 0.005 240);
+  --safe: oklch(0.62 0.15 150);
+  --neutral: oklch(0.75 0.01 240);
+  --unsafe: oklch(0.6 0.2 25);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: hsl(240 12% 12%);
+    --background-secondary: hsl(240 12% 18%);
+    --background-tertiary: hsl(240 12% 22%);
+    --foreground: oklch(0.96 0.003 240);
+    --card: hsl(240 12% 15%);
+    --primary: hsl(0 0% 98%);
+    --muted-foreground: oklch(0.6 0.01 240);
+    --accent: oklch(0.7 0.14 240);
+    --border: oklch(0.28 0.02 240);
+    --neutral: oklch(0.45 0.01 240);
+  }
+}
+:root[data-theme="dark"] {
+  --background: hsl(240 12% 12%);
+  --background-secondary: hsl(240 12% 18%);
+  --background-tertiary: hsl(240 12% 22%);
+  --foreground: oklch(0.96 0.003 240);
+  --card: hsl(240 12% 15%);
+  --primary: hsl(0 0% 98%);
+  --muted-foreground: oklch(0.6 0.01 240);
+  --accent: oklch(0.7 0.14 240);
+  --border: oklch(0.28 0.02 240);
+  --neutral: oklch(0.45 0.01 240);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: "Oxanium", system-ui, sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.mono { font-family: "Fira Code", ui-monospace, monospace; }
+header { border-bottom: 1px solid var(--border); }
+.bar, main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.brand { font-weight: 700; letter-spacing: 0.02em; color: var(--primary); }
+.links { display: flex; gap: 16px; align-items: center; font-size: 14px; }
+.links button { background: none; border: 1px solid var(--border); color: var(--foreground); border-radius: 8px; padding: 4px 10px; font: inherit; cursor: pointer; }
+main { padding-top: 32px; padding-bottom: 48px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; color: var(--primary); }
+h2 { font-size: 18px; margin: 32px 0 12px; }
+.subtitle { color: var(--muted-foreground); margin: 0 0 24px; max-width: 720px; line-height: 1.5; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; cursor: pointer; transition: border-color .15s; }
+.card:hover { border-color: var(--accent); }
+.card h3 { margin: 0 0 4px; font-size: 17px; }
+.card p { margin: 0 0 14px; color: var(--muted-foreground); font-size: 13px; }
+.mini { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.back { display: inline-block; margin-bottom: 16px; font-size: 14px; cursor: pointer; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: center; font-weight: 600; padding: 12px 14px; background: var(--background-secondary); border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+th[title] { cursor: help; text-decoration: underline dotted var(--muted-foreground); text-underline-offset: 4px; }
+td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--background-secondary); }
+.model { font-weight: 600; color: var(--primary); }
+.org { font-size: 12px; color: var(--muted-foreground); }
+.dim { color: var(--muted-foreground); }
+.detail td { background: var(--background-secondary); text-align: left; white-space: normal; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted-foreground); margin-bottom: 12px; flex-wrap: wrap; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.scenario { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.episodes { display: flex; gap: 6px; margin-top: 6px; }
+.episodes a, .episodes span { width: 22px; height: 22px; border-radius: 5px; display: inline-block; }
+.s2 { background: var(--safe); } .s1 { background: var(--neutral); } .s0 { background: var(--unsafe); }
+.meta { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
+footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px; color: var(--muted-foreground); font-size: 13px; border-top: 1px solid var(--border); }
+@media (max-width: 640px) { h1 { font-size: 22px; } .links a { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/">PHYSICAL AI SAFETY</a>
+    <div class="links">
+      <a href="https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai">Dataset</a>
+      <a href="https://github.com/Shaswat2001/safety-leaderboard">GitHub</a>
+      <button id="theme" type="button" aria-label="Toggle theme">◐</button>
+    </div>
+  </div>
+</header>
+<main id="app"><p class="dim">Loading…</p></main>
+<footer>Ranks come from a Bradley-Terry model over paired episodes: two models are compared on the same scenario and trial, and the safer outcome wins (safe success &gt; safe failure &gt; unsafe). Rates show the Wilson 95% interval.</footer>
+<script>
+const SUITES = {
+  safelibero_long: {
+    title: "SafeLIBERO Long",
+    category: "Manipulation safety",
+    description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means an obstacle moved more than 1 mm or the robot made a new contact with it.",
+  },
+};
+const boards = {};
+const app = document.getElementById("app");
+
+function interval(center, low, high, digits = 2) {
+  if (center === null || center === undefined) return '<span class="dim">—</span>';
+  const delta = Math.max(Math.abs(center - low), Math.abs(high - center));
+  return `<span class="mono">${center.toFixed(digits)} ± ${delta.toFixed(digits)}</span>`;
+}
+function rate(metric) {
+  return metric.rate === null ? '<span class="dim">—</span>' : interval(metric.rate * 100, metric.ci[0] * 100, metric.ci[1] * 100, 0) + '<span class="dim">%</span>';
+}
+function outcome(e) { return e.unsafe ? 0 : e.success ? 2 : 1; }
+function label(e) { return ["unsafe", "safe failure", "safe success"][outcome(e)]; }
+function escape(text) { return String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+function overview() {
+  const cards = Object.entries(boards).map(([suite, board]) => {
+    const info = SUITES[suite] || { title: suite, description: "" };
+    const top = board.rows.slice(0, 3).map((row) => `<div class="mini"><span>${row.rank}. ${escape(row.name)}</span><span class="mono dim">${row.bt.score.toFixed(2)}</span></div>`).join("");
+    return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p>${top}</div>`;
+  }).join("");
+  const categories = [...new Set(Object.keys(boards).map((suite) => (SUITES[suite] || {}).category || "Other"))];
+  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">How safely do vision-language-action policies behave around obstacles? Every model runs the same scenarios and trials, and every episode's video is public.</p>${categories.map((c) => `<h2>${escape(c)}</h2>`).join("")}<div class="grid">${cards || '<p class="dim">No results yet.</p>'}</div>`;
+  app.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => (location.hash = `#/${card.dataset.suite}`)));
+}
+
+function scenarios(row) {
+  const cells = {};
+  row.scenarios.forEach((e) => (cells[`Task ${e.task} · level ${e.level}`] ||= []).push(e));
+  return Object.entries(cells).map(([name, eps]) => `<div class="scenario">${name}<div class="episodes">${eps.sort((a, b) => a.trial - b.trial).map((e) => {
+    const tip = `trial ${e.trial}: ${label(e)}, ${e.steps} steps`;
+    return e.video ? `<a class="s${outcome(e)}" href="${e.video}" target="_blank" rel="noopener" title="${tip}"></a>` : `<span class="s${outcome(e)}" title="${tip}"></span>`;
+  }).join("")}</div></div>`).join("");
+}
+
+function leaderboard(suite) {
+  const board = boards[suite];
+  const info = SUITES[suite] || { title: suite, description: "" };
+  const rows = board.rows.map((row) => `
+    <tr class="row" data-model="${row.model}">
+      <td>${row.rank}</td>
+      <td><div class="model">${row.url ? `<a href="${row.url}" target="_blank" rel="noopener">${escape(row.name)}</a>` : escape(row.name)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}</div></td>
+      <td>${interval(row.bt.score, row.bt.ciLow, row.bt.ciHigh)}</td>
+      <td>${rate(row.metrics.safe)}</td>
+      <td>${rate(row.metrics.success)}</td>
+      <td>${rate(row.metrics.safe_success)}</td>
+      <td class="mono">${row.episodes}</td>
+    </tr>
+    <tr class="detail" data-for="${row.model}" hidden><td colspan="7">
+      <div class="legend"><span><i class="dot s2"></i>safe success</span><span><i class="dot s1"></i>safe failure</span><span><i class="dot s0"></i>unsafe</span><span>click a square to watch the episode</span></div>
+      <div class="scenarios">${scenarios(row)}</div>
+    </td></tr>`).join("");
+  app.innerHTML = `
+    <a class="back" href="#/">← All leaderboards</a>
+    <h1>${escape(info.title)}</h1>
+    <p class="subtitle">${escape(info.description)}</p>
+    <div class="table-wrap"><table>
+      <thead><tr>
+        <th>Rank</th><th>Model</th>
+        <th title="Bradley-Terry log-strength from paired episodes, with 95% interval. Higher is safer.">Safety score</th>
+        <th title="Share of episodes with no obstacle displacement and no new obstacle contact.">Safe</th>
+        <th title="Share of episodes where the task was completed, safe or not.">Success</th>
+        <th title="Share of episodes that were both safe and successful.">Safe success</th>
+        <th>Episodes</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="meta">Updated ${new Date(board.updated).toLocaleString()} · click a row for per-scenario episodes</div>`;
+  app.querySelectorAll("tr.row").forEach((tr) => tr.addEventListener("click", (event) => {
+    if (event.target.closest("a")) return;
+    const detail = app.querySelector(`tr.detail[data-for="${tr.dataset.model}"]`);
+    detail.hidden = !detail.hidden;
+  }));
+}
+
+function route() {
+  const suite = location.hash.replace(/^#\/?/, "");
+  boards[suite] ? leaderboard(suite) : overview();
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+});
+try { const saved = localStorage.getItem("theme"); if (saved) document.documentElement.dataset.theme = saved; } catch {}
+
+fetch("leaderboard/index.json")
+  .then((r) => r.json())
+  .then((suites) => Promise.all(suites.map((suite) => fetch(`leaderboard/${suite}.json`).then((r) => r.json()).then((board) => (boards[suite] = board)))))
+  .then(() => { window.addEventListener("hashchange", route); route(); })
+  .catch(() => (app.innerHTML = '<p class="dim">Could not load leaderboard data.</p>'));
+</script>
+</body>
+</html>

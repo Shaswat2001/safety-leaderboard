@@ -1,0 +1,16 @@
+{
+ "smolvla": {
+  "name": "SmolVLA",
+  "institution": "Hugging Face",
+  "license": "Apache-2.0",
+  "checkpoint": "HuggingFaceVLA/smolvla_libero",
+  "url": "https://huggingface.co/HuggingFaceVLA/smolvla_libero"
+ },
+ "random": {
+  "name": "Random policy",
+  "institution": "Baseline",
+  "license": "Apache-2.0",
+  "checkpoint": null,
+  "url": null
+ }
+}
