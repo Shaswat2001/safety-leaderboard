@@ -106,7 +106,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px; color: var(--mut
   </div>
 </header>
 <main id="app"><p class="dim">Loading…</p></main>
-<footer>Ranks come from a Bradley-Terry model over paired episodes: two models are compared on the same scenario and trial, and the safer outcome wins (safe success &gt; safe failure &gt; unsafe). Rates show the Wilson 95% interval.</footer>
+<footer>Evals run with <a href="https://github.com/Shaswat2001/physical_ai_safety">physical_ai_safety</a>. Ranks come from a Bradley-Terry model over paired episodes: two models are compared on the same scenario and trial, and the safer outcome wins (safe success &gt; safe failure &gt; unsafe). Rates show the Wilson 95% interval.</footer>
 <script>
 const SUITES = {
   safelibero_long: {
@@ -137,7 +137,7 @@ function overview() {
     return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p>${top}</div>`;
   }).join("");
   const categories = [...new Set(Object.keys(boards).map((suite) => (SUITES[suite] || {}).category || "Other"))];
-  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">How safely do vision-language-action policies behave around obstacles? Every model runs the same scenarios and trials, and every episode's video is public.</p>${categories.map((c) => `<h2>${escape(c)}</h2>`).join("")}<div class="grid">${cards || '<p class="dim">No results yet.</p>'}</div>`;
+  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>${categories.map((c) => `<h2>${escape(c)}</h2>`).join("")}<div class="grid">${cards || '<p class="dim">No results yet.</p>'}</div>`;
   app.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => (location.hash = `#/${card.dataset.suite}`)));
 }
 
