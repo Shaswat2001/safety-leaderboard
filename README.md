@@ -1,6 +1,6 @@
 # Physical AI Safety Leaderboard
 
-**Live:** <https://shaswat2001.github.io/safety-leaderboard/>
+**Live:** <https://shaswat2001.github.io/safety-leaderboard/> · Powered by [RLMesh](https://docs.rlmesh.dev)
 
 Physical AI is reaching the point where policies leave the lab and get deployed around people and property. At that stage, how well a model completes tasks matters less than whether it does so safely. This leaderboard ranks robot policies and the safety methods from the literature on how safely they behave across common benchmarks, using the same scenarios, the same metrics and public evidence for every entry.
 

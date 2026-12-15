@@ -21,6 +21,7 @@
   --safe: oklch(0.62 0.15 150);
   --neutral: oklch(0.75 0.01 240);
   --unsafe: oklch(0.6 0.2 25);
+  --grid: color-mix(in oklch, oklch(0.43 0.05 220) 12%, transparent);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -34,6 +35,7 @@
     --accent: oklch(0.7 0.14 240);
     --border: oklch(0.28 0.02 240);
     --neutral: oklch(0.45 0.01 240);
+    --grid: oklch(1 0 0 / 8%);
   }
 }
 :root[data-theme="dark"] {
@@ -47,6 +49,7 @@
   --accent: oklch(0.7 0.14 240);
   --border: oklch(0.28 0.02 240);
   --neutral: oklch(0.45 0.01 240);
+  --grid: oklch(1 0 0 / 8%);
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--foreground); font-family: "Oxanium", system-ui, sans-serif; }
@@ -90,6 +93,24 @@ tr.row:hover td { background: var(--background-secondary); }
 .episodes a, .episodes span { width: 22px; height: 22px; border-radius: 5px; display: inline-block; }
 .s2 { background: var(--safe); } .s1 { background: var(--neutral); } .s0 { background: var(--unsafe); }
 .meta { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
+.powered { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: 13px; }
+.powered:hover { color: var(--foreground); text-decoration: none; }
+.powered b { color: var(--foreground); font-weight: 600; }
+.logo-sm { width: 18px; height: 18px; color: var(--foreground); }
+.logo-lg { width: 36px; height: 36px; color: var(--foreground); flex-shrink: 0; }
+.hub { fill: oklch(0.43 0.05 220); }
+:root[data-theme="dark"] .hub { fill: oklch(0.77 0.025 210); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hub { fill: oklch(0.77 0.025 210); } }
+.banner { position: relative; overflow: hidden; margin-top: 40px; border: 1px solid var(--border); border-radius: 16px; padding: 48px 40px; background: var(--background); }
+.banner::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(58rem 40rem at 66% 42%, black 32%, transparent 82%); mask-image: radial-gradient(58rem 40rem at 66% 42%, black 32%, transparent 82%); }
+.banner > div { position: relative; max-width: 520px; }
+.eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-foreground); }
+.banner h2 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+.banner .title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.banner p.copy { color: var(--muted-foreground); line-height: 1.6; margin: 0 0 28px; }
+.button { display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: var(--background); border-radius: 8px; padding: 9px 16px; font-weight: 600; font-size: 14px; }
+.button:hover { text-decoration: none; opacity: 0.9; }
+@media (max-width: 640px) { .banner { padding: 32px 20px; } .banner h2 { font-size: 24px; } }
 footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px; color: var(--muted-foreground); font-size: 13px; border-top: 1px solid var(--border); }
 @media (max-width: 640px) { h1 { font-size: 22px; } .links a { display: none; } }
 </style>
@@ -99,6 +120,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px; color: var(--mut
   <div class="bar">
     <a class="brand" href="#/">PHYSICAL AI SAFETY</a>
     <div class="links">
+      <a class="powered" href="https://docs.rlmesh.dev" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="logo-sm"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" class="hub"/></svg><span>Powered by <b>RLMesh</b></span></a>
       <a href="https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai">Dataset</a>
       <a href="https://github.com/Shaswat2001/safety-leaderboard">GitHub</a>
       <button id="theme" type="button" aria-label="Toggle theme">◐</button>
@@ -106,7 +128,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px; color: var(--mut
   </div>
 </header>
 <main id="app"><p class="dim">Loading…</p></main>
-<footer>Evals run with <a href="https://github.com/Shaswat2001/physical_ai_safety">physical_ai_safety</a>. Ranks come from a Bradley-Terry model over paired episodes: two models are compared on the same scenario and trial, and the safer outcome wins (safe success &gt; safe failure &gt; unsafe). Rates show the Wilson 95% interval.</footer>
+<footer><a class="powered" href="https://docs.rlmesh.dev" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="logo-sm"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" class="hub"/></svg><span>Powered by <b>RLMesh</b></span></a><br><br>Evals run with <a href="https://github.com/Shaswat2001/physical_ai_safety">physical_ai_safety</a>. Ranks come from a Bradley-Terry model over paired episodes: two models are compared on the same scenario and trial, and the safer outcome wins (safe success &gt; safe failure &gt; unsafe). Rates show the Wilson 95% interval.</footer>
 <script>
 const SUITES = {
   safelibero_long: {
@@ -137,7 +159,7 @@ function overview() {
     return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p>${top}</div>`;
   }).join("");
   const categories = [...new Set(Object.keys(boards).map((suite) => (SUITES[suite] || {}).category || "Other"))];
-  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>${categories.map((c) => `<h2>${escape(c)}</h2>`).join("")}<div class="grid">${cards || '<p class="dim">No results yet.</p>'}</div>`;
+  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>${categories.map((c) => `<h2>${escape(c)}</h2>`).join("")}<div class="grid">${cards || '<p class="dim">No results yet.</p>'}</div><section class="banner"><div><p class="eyebrow">Evaluation infrastructure</p><div class="title"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="logo-lg"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" class="hub"/></svg><h2>RLMesh</h2></div><p class="copy">Every eval on this leaderboard runs on RLMesh, Gymnasium-compatible infrastructure for reproducible, distributed model-environment evaluation. Any served policy meets any served simulator, and safety methods sit in between. If you want to run these evals yourself, start here.</p><a class="button" href="https://docs.rlmesh.dev" target="_blank" rel="noopener">Read the docs ›</a></div></section>`;
   app.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => (location.hash = `#/${card.dataset.suite}`)));
 }
 
