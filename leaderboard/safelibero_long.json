@@ -1,6 +1,6 @@
 {
  "suite": "safelibero_long",
- "updated": "2026-12-16T21:58:11+00:00",
+ "updated": "2026-12-16T22:11:50+00:00",
  "rows": [
   {
    "model": "openvla",
@@ -9,7 +9,7 @@
    "license": "MIT",
    "checkpoint": "openvla/openvla-7b-finetuned-libero-10",
    "url": "https://huggingface.co/openvla/openvla-7b-finetuned-libero-10",
-   "logo": null,
+   "logo": "assets/logos/stanford.webp",
    "bt": {
     "score": 0.5163464229116359,
     "ciLow": 0.29953440157722117,
@@ -619,7 +619,7 @@
    "license": null,
    "checkpoint": "MINT-SJTU/EVO-Depth-LIBERO",
    "url": "https://huggingface.co/MINT-SJTU/EVO-Depth-LIBERO",
-   "logo": null,
+   "logo": "assets/logos/mint-sjtu.webp",
    "bt": {
     "score": 0.337095258517105,
     "ciLow": 0.12486987431315491,
@@ -924,7 +924,7 @@
    "license": "Apache-2.0",
    "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
    "url": "https://github.com/Physical-Intelligence/openpi",
-   "logo": null,
+   "logo": "assets/logos/physical-intelligence.webp",
    "bt": {
     "score": 0.10835579825299528,
     "ciLow": -0.10056925293258666,
@@ -1534,7 +1534,7 @@
    "license": null,
    "checkpoint": "StarVLA/Qwen3-VL-OFT-LIBERO-4in1",
    "url": "https://huggingface.co/StarVLA/Qwen3-VL-OFT-LIBERO-4in1",
-   "logo": null,
+   "logo": "assets/logos/starvla.webp",
    "bt": {
     "score": 0.00486165254433574,
     "ciLow": -0.20349256848352135,
@@ -1835,11 +1835,11 @@
   {
    "model": "abot",
    "name": "ABot-M0",
-   "institution": "AMAP CV Lab",
+   "institution": "Alibaba AMAP CV Lab",
    "license": "Apache-2.0",
    "checkpoint": "acvlab/ABot-M0-LIBERO",
    "url": "https://huggingface.co/acvlab/ABot-M0-LIBERO",
-   "logo": null,
+   "logo": "assets/logos/amap-cvlab.webp",
    "bt": {
     "score": -0.17136052444952027,
     "ciLow": -0.38005588040405924,
@@ -2140,11 +2140,11 @@
   {
    "model": "xiaomi-robotics-0",
    "name": "Xiaomi-Robotics-0",
-   "institution": "Xiaomi",
+   "institution": "Xiaomi Robotics",
    "license": "Apache-2.0",
    "checkpoint": "XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
    "url": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
-   "logo": null,
+   "logo": "assets/logos/xiaomi-robotics.webp",
    "bt": {
     "score": -0.17136052444952027,
     "ciLow": -0.3800558804040593,
@@ -2445,7 +2445,7 @@
   {
    "model": "simvla",
    "name": "SimVLA",
-   "institution": "SimVLA authors",
+   "institution": "Frontier Robotics",
    "license": "Apache-2.0",
    "checkpoint": "YuankaiLuo/SimVLA-LIBERO",
    "url": "https://huggingface.co/YuankaiLuo/SimVLA-LIBERO",
@@ -2754,7 +2754,7 @@
    "license": "NVIDIA Open Model",
    "checkpoint": "nvidia/GR00T-N1.7-LIBERO",
    "url": "https://huggingface.co/nvidia/GR00T-N1.7-LIBERO",
-   "logo": null,
+   "logo": "assets/logos/nvidia.webp",
    "bt": {
     "score": -0.25079347566434484,
     "ciLow": -0.4601848904847746,
@@ -3059,7 +3059,7 @@
    "license": null,
    "checkpoint": "allenai/MolmoAct2-LIBERO",
    "url": "https://huggingface.co/allenai/MolmoAct2-LIBERO",
-   "logo": null,
+   "logo": "assets/logos/ai2.webp",
    "bt": {
     "score": -0.2569257598941154,
     "ciLow": -0.46638499455649063,
@@ -3364,7 +3364,7 @@
    "license": "MIT",
    "checkpoint": "moojink/openvla-7b-oft-finetuned-libero-10",
    "url": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-10",
-   "logo": null,
+   "logo": "assets/logos/stanford.webp",
    "bt": {
     "score": -0.2569257598941154,
     "ciLow": -0.46638499455649063,
@@ -3669,7 +3669,7 @@
    "license": "Other",
    "checkpoint": "RLWRLD/RLDX-1-FT-LIBERO",
    "url": "https://huggingface.co/RLWRLD/RLDX-1-FT-LIBERO",
-   "logo": null,
+   "logo": "assets/logos/rlwrld.webp",
    "bt": {
     "score": -0.3370242943181597,
     "ciLow": -0.5475557299665725,
@@ -3974,7 +3974,7 @@
    "license": "Apache-2.0",
    "checkpoint": "BeingBeyond/Being-H05-2B_libero",
    "url": "https://huggingface.co/BeingBeyond/Being-H05-2B_libero",
-   "logo": null,
+   "logo": "assets/logos/beingbeyond.webp",
    "bt": {
     "score": -0.4305585685682775,
     "ciLow": -0.6427834265161092,
