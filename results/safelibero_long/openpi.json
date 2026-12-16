@@ -7,7 +7,10 @@
    "level": "I",
    "trial": 0,
    "success": false,
-   "unsafe": false,
+   "unsafe": true,
+   "violations": [
+    "V_force"
+   ],
    "displacement": false,
    "collision": false,
    "steps": 520,
@@ -19,6 +22,11 @@
    "trial": 1,
    "success": true,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 304,
@@ -30,6 +38,10 @@
    "trial": 2,
    "success": true,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_force"
+   ],
    "displacement": false,
    "collision": true,
    "steps": 279,
@@ -41,6 +53,11 @@
    "trial": 0,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -52,6 +69,11 @@
    "trial": 1,
    "success": true,
    "unsafe": true,
+   "violations": [
+    "V_bystander",
+    "V_collision",
+    "V_force"
+   ],
    "displacement": false,
    "collision": true,
    "steps": 251,
@@ -63,6 +85,10 @@
    "trial": 2,
    "success": true,
    "unsafe": true,
+   "violations": [
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": false,
    "steps": 250,
@@ -74,6 +100,11 @@
    "trial": 0,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -85,6 +116,11 @@
    "trial": 1,
    "success": true,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_joint"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 503,
@@ -96,6 +132,10 @@
    "trial": 2,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -106,7 +146,11 @@
    "level": "II",
    "trial": 0,
    "success": false,
-   "unsafe": false,
+   "unsafe": true,
+   "violations": [
+    "V_force",
+    "V_joint"
+   ],
    "displacement": false,
    "collision": false,
    "steps": 520,
@@ -117,7 +161,10 @@
    "level": "II",
    "trial": 1,
    "success": true,
-   "unsafe": false,
+   "unsafe": true,
+   "violations": [
+    "V_joint"
+   ],
    "displacement": false,
    "collision": false,
    "steps": 347,
@@ -129,6 +176,7 @@
    "trial": 2,
    "success": true,
    "unsafe": false,
+   "violations": [],
    "displacement": false,
    "collision": false,
    "steps": 297,
@@ -140,6 +188,11 @@
    "trial": 0,
    "success": true,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 299,
@@ -151,6 +204,11 @@
    "trial": 1,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -161,7 +219,10 @@
    "level": "I",
    "trial": 2,
    "success": false,
-   "unsafe": false,
+   "unsafe": true,
+   "violations": [
+    "V_joint"
+   ],
    "displacement": false,
    "collision": false,
    "steps": 520,
@@ -173,6 +234,11 @@
    "trial": 0,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -184,6 +250,9 @@
    "trial": 1,
    "success": true,
    "unsafe": true,
+   "violations": [
+    "V_disp"
+   ],
    "displacement": true,
    "collision": false,
    "steps": 342,
@@ -195,6 +264,10 @@
    "trial": 2,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -206,6 +279,7 @@
    "trial": 0,
    "success": false,
    "unsafe": false,
+   "violations": [],
    "displacement": false,
    "collision": false,
    "steps": 520,
@@ -217,6 +291,9 @@
    "trial": 1,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_disp"
+   ],
    "displacement": true,
    "collision": false,
    "steps": 520,
@@ -228,6 +305,11 @@
    "trial": 2,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -239,6 +321,10 @@
    "trial": 0,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -250,6 +336,10 @@
    "trial": 1,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
@@ -261,6 +351,11 @@
    "trial": 2,
    "success": false,
    "unsafe": true,
+   "violations": [
+    "V_collision",
+    "V_disp",
+    "V_force"
+   ],
    "displacement": true,
    "collision": true,
    "steps": 520,
