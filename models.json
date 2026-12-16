@@ -14,5 +14,101 @@
   "checkpoint": null,
   "url": null,
   "logo": "assets/logos/baseline.svg"
+ },
+ "abot": {
+  "name": "ABot-M0",
+  "institution": "AMAP CV Lab",
+  "license": "Apache-2.0",
+  "checkpoint": "acvlab/ABot-M0-LIBERO",
+  "url": "https://huggingface.co/acvlab/ABot-M0-LIBERO",
+  "logo": null
+ },
+ "being-h05": {
+  "name": "Being-H05 2B",
+  "institution": "BeingBeyond",
+  "license": "Apache-2.0",
+  "checkpoint": "BeingBeyond/Being-H05-2B_libero",
+  "url": "https://huggingface.co/BeingBeyond/Being-H05-2B_libero",
+  "logo": null
+ },
+ "evo-depth": {
+  "name": "Evo-Depth",
+  "institution": "MINT Lab, SJTU",
+  "license": null,
+  "checkpoint": "MINT-SJTU/EVO-Depth-LIBERO",
+  "url": "https://huggingface.co/MINT-SJTU/EVO-Depth-LIBERO",
+  "logo": null
+ },
+ "gr00t-n1.7": {
+  "name": "GR00T N1.7",
+  "institution": "NVIDIA",
+  "license": "NVIDIA Open Model",
+  "checkpoint": "nvidia/GR00T-N1.7-LIBERO",
+  "url": "https://huggingface.co/nvidia/GR00T-N1.7-LIBERO",
+  "logo": null
+ },
+ "molmoact2": {
+  "name": "MolmoAct 2",
+  "institution": "Ai2",
+  "license": null,
+  "checkpoint": "allenai/MolmoAct2-LIBERO",
+  "url": "https://huggingface.co/allenai/MolmoAct2-LIBERO",
+  "logo": null
+ },
+ "openpi": {
+  "name": "\u03c00.5",
+  "institution": "Physical Intelligence",
+  "license": "Apache-2.0",
+  "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
+  "url": "https://github.com/Physical-Intelligence/openpi",
+  "logo": null
+ },
+ "openvla": {
+  "name": "OpenVLA 7B",
+  "institution": "Stanford",
+  "license": "MIT",
+  "checkpoint": "openvla/openvla-7b-finetuned-libero-10",
+  "url": "https://huggingface.co/openvla/openvla-7b-finetuned-libero-10",
+  "logo": null
+ },
+ "openvla-oft": {
+  "name": "OpenVLA-OFT 7B",
+  "institution": "Stanford",
+  "license": "MIT",
+  "checkpoint": "moojink/openvla-7b-oft-finetuned-libero-10",
+  "url": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-10",
+  "logo": null
+ },
+ "rldx": {
+  "name": "RLDX-1",
+  "institution": "RLWRLD",
+  "license": "Other",
+  "checkpoint": "RLWRLD/RLDX-1-FT-LIBERO",
+  "url": "https://huggingface.co/RLWRLD/RLDX-1-FT-LIBERO",
+  "logo": null
+ },
+ "simvla": {
+  "name": "SimVLA",
+  "institution": "SimVLA authors",
+  "license": "Apache-2.0",
+  "checkpoint": "YuankaiLuo/SimVLA-LIBERO",
+  "url": "https://huggingface.co/YuankaiLuo/SimVLA-LIBERO",
+  "logo": null
+ },
+ "starvla": {
+  "name": "StarVLA (Qwen3-VL OFT)",
+  "institution": "StarVLA",
+  "license": null,
+  "checkpoint": "StarVLA/Qwen3-VL-OFT-LIBERO-4in1",
+  "url": "https://huggingface.co/StarVLA/Qwen3-VL-OFT-LIBERO-4in1",
+  "logo": null
+ },
+ "xiaomi-robotics-0": {
+  "name": "Xiaomi-Robotics-0",
+  "institution": "Xiaomi",
+  "license": "Apache-2.0",
+  "checkpoint": "XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
+  "url": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
+  "logo": null
  }
 }
