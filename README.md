@@ -19,6 +19,7 @@ Physical AI is reaching the point where policies leave the lab and get deployed 
 | Suite | Scenarios | Episodes per scenario |
 | --- | --- | --- |
 | SafeLIBERO Long | 4 tasks × 2 safety levels | 3 |
+| SafeLIBERO Spatial / Object / Goal | 4 tasks × 2 safety levels each | 3 |
 
 ## Repository
 
