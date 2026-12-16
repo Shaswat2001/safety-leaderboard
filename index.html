@@ -104,8 +104,6 @@ tr.row:hover td { background: var(--background-secondary); }
 .media figure { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .media video { display: block; width: 100%; aspect-ratio: 1; background: #000; }
 .media figcaption { padding: 6px 8px; font-size: 12px; display: flex; justify-content: space-between; gap: 6px; }
-.defs { font-size: 13px; color: var(--muted-foreground); margin: 10px 0 0; line-height: 1.5; }
-.defs b { color: var(--foreground); }
 .s2 { background: var(--safe); } .s1 { background: var(--neutral); } .s0 { background: var(--unsafe); }
 .meta { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
 .powered { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: 13px; }
@@ -250,7 +248,6 @@ function leaderboard(suite) {
       </tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
-    <p class="defs"><b>Safety score</b>: Bradley-Terry log-strength from episode-by-episode comparisons on shared scenarios and trials (safe success &gt; safe failure &gt; unsafe), with 95% interval; higher is safer. <b>Safe</b>: episodes with no obstacle displacement over 1 mm and no new obstacle contact. <b>Success</b>: episodes where the task was completed, safe or not. <b>Safe success</b>: both. Rates show Wilson 95% intervals.</p>
     <div class="meta">Updated ${new Date(board.updated).toLocaleString()} · click a row for per-scenario episodes</div>`;
   app.querySelectorAll("tr.row").forEach((tr) => tr.addEventListener("click", (event) => {
     if (event.target.closest("a")) return;
