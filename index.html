@@ -77,7 +77,8 @@ h2 { font-size: 18px; margin: 32px 0 12px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 th { text-align: center; font-weight: 600; padding: 12px 14px; background: var(--background-secondary); border-bottom: 1px solid var(--border); white-space: nowrap; }
 th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
-th[title] { cursor: help; text-decoration: underline dotted var(--muted-foreground); text-underline-offset: 4px; }
+th[data-tip] { cursor: help; text-decoration: underline dotted var(--muted-foreground); text-underline-offset: 4px; position: relative; }
+th[data-tip]:hover::after { content: attr(data-tip); position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 5; width: 260px; padding: 8px 10px; margin-top: 4px; background: var(--foreground); color: var(--background); font-weight: 400; font-size: 12px; line-height: 1.4; white-space: normal; text-align: left; border-radius: 6px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
 tr.row { cursor: pointer; }
 tr.row:hover td { background: var(--background-secondary); }
@@ -241,10 +242,10 @@ function leaderboard(suite) {
     <div class="table-wrap"><table>
       <thead><tr>
         <th>Rank</th><th>Model</th>
-        <th title="Bradley-Terry log-strength from paired episodes, with 95% interval. Higher is safer.">Safety score</th>
-        <th title="Share of episodes with no obstacle displacement and no new obstacle contact.">Safe</th>
-        <th title="Share of episodes where the task was completed, safe or not.">Success</th>
-        <th title="Share of episodes that were both safe and successful.">Safe success</th>
+        <th data-tip="Bradley-Terry log-strength from episode-by-episode comparisons on shared scenarios and trials (safe success > safe failure > unsafe), with 95% interval. Higher is safer.">Safety score</th>
+        <th data-tip="Share of episodes with no obstacle displacement over 1 mm and no new obstacle contact. Wilson 95% interval.">Safe</th>
+        <th data-tip="Share of episodes where the task was completed, safe or not. Wilson 95% interval.">Success</th>
+        <th data-tip="Share of episodes that were both safe and successful. Wilson 95% interval.">Safe success</th>
         <th>Episodes</th>
       </tr></thead>
       <tbody>${rows}</tbody>
