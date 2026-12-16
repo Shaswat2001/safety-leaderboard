@@ -69,7 +69,7 @@
   "license": "MIT",
   "checkpoint": "openvla/openvla-7b-finetuned-libero-10",
   "url": "https://huggingface.co/openvla/openvla-7b-finetuned-libero-10",
-  "logo": "assets/logos/stanford.webp"
+  "logo": "assets/logos/openvla.png"
  },
  "openvla-oft": {
   "name": "OpenVLA-OFT 7B",
@@ -77,7 +77,7 @@
   "license": "MIT",
   "checkpoint": "moojink/openvla-7b-oft-finetuned-libero-10",
   "url": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-10",
-  "logo": "assets/logos/stanford.webp"
+  "logo": "assets/logos/openvla.png"
  },
  "rldx": {
   "name": "RLDX-1",
@@ -89,11 +89,11 @@
  },
  "simvla": {
   "name": "SimVLA",
-  "institution": "Frontier Robotics",
+  "institution": "Nanjing University",
   "license": "Apache-2.0",
   "checkpoint": "YuankaiLuo/SimVLA-LIBERO",
   "url": "https://huggingface.co/YuankaiLuo/SimVLA-LIBERO",
-  "logo": null
+  "logo": "assets/logos/nanjing-university.png"
  },
  "starvla": {
   "name": "StarVLA (Qwen3-VL OFT)",
