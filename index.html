@@ -57,7 +57,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .mono { font-family: "Fira Code", ui-monospace, monospace; }
 header { border-bottom: 1px solid var(--border); }
-.bar, main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.bar, main, .banner-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
 .brand { font-weight: 700; letter-spacing: 0.02em; color: var(--primary); }
 .links { display: flex; gap: 16px; align-items: center; font-size: 14px; }
@@ -129,7 +129,7 @@ th.dim { color: var(--muted-foreground); }
 .hub { fill: oklch(0.43 0.05 220); }
 :root[data-theme="dark"] .hub { fill: oklch(0.77 0.025 210); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hub { fill: oklch(0.77 0.025 210); } }
-.banner { position: relative; overflow: hidden; margin-top: 40px; border: 1px solid var(--border); border-radius: 16px; padding: 48px 40px; background: var(--background); }
+.banner { position: relative; overflow: hidden; margin: 0 0 48px; border: 1px solid var(--border); border-radius: 16px; padding: 48px 40px; background: var(--background); }
 .banner::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(58rem 40rem at 66% 42%, black 32%, transparent 82%); mask-image: radial-gradient(58rem 40rem at 66% 42%, black 32%, transparent 82%); }
 .banner > div:not(.mesh) { position: relative; max-width: 520px; }
 .eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted-foreground); }
@@ -160,7 +160,6 @@ th.dim { color: var(--muted-foreground); }
 .om-block.om-on { transform: scale(1); opacity: 1; }
 @media (max-width: 640px) { .mesh { display: none; } }
 @media (prefers-reduced-motion: reduce) { .om-hub { box-shadow: none !important; } }
-footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px; color: var(--muted-foreground); font-size: 13px; border-top: 1px solid var(--border); }
 @media (max-width: 640px) { h1 { font-size: 22px; } .links a { display: none; } }
 </style>
 </head>
@@ -177,7 +176,7 @@ footer { max-width: 1120px; margin: 0 auto; padding: 24px 16px; color: var(--mut
   </div>
 </header>
 <main id="app"><p class="dim">Loading…</p></main>
-<footer><a class="powered" href="https://docs.rlmesh.dev" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="logo-sm"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" class="hub"/></svg><span>Powered by <b>RLMesh</b></span></a></footer>
+<div class="banner-wrap"><section class="banner"><div class="mesh" aria-hidden="true"><div class="om-fit"><div class="om-stage"><svg class="om-overlay" viewBox="0 0 440 232" preserveAspectRatio="none"></svg><svg class="om-overlay om-overlay-top" viewBox="0 0 440 232" preserveAspectRatio="none"></svg><div class="om-hub"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" fill="currentColor"/></svg></div></div></div></div><div><p class="eyebrow">Evaluation infrastructure</p><div class="title"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="logo-lg"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" class="hub"/></svg><h2>RLMesh</h2></div><p class="copy">Every eval on this leaderboard runs on RLMesh, Gymnasium-compatible infrastructure for reproducible, distributed model-environment evaluation. Any served policy meets any served simulator, and safety methods sit in between. If you want to run these evals yourself, start here.</p><a class="button" href="https://docs.rlmesh.dev" target="_blank" rel="noopener">Read the docs ›</a></div></section></div>
 <script>
 const SUITES = {
   safelibero_spatial: {
@@ -226,7 +225,7 @@ function overview() {
     return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p>${top}</div>`;
   }).join("");
   const categories = [...new Set(Object.keys(boards).map((suite) => (SUITES[suite] || {}).category || "Other"))];
-  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>${categories.map((c) => `<h2>${escape(c)}</h2>`).join("")}<div class="grid">${cards || '<p class="dim">No results yet.</p>'}</div><section class="banner"><div class="mesh" aria-hidden="true"><div class="om-fit"><div class="om-stage"><svg class="om-overlay" viewBox="0 0 440 232" preserveAspectRatio="none"></svg><svg class="om-overlay om-overlay-top" viewBox="0 0 440 232" preserveAspectRatio="none"></svg><div class="om-hub"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" fill="currentColor"/></svg></div></div></div></div><div><p class="eyebrow">Evaluation infrastructure</p><div class="title"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="logo-lg"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" class="hub"/></svg><h2>RLMesh</h2></div><p class="copy">Every eval on this leaderboard runs on RLMesh, Gymnasium-compatible infrastructure for reproducible, distributed model-environment evaluation. Any served policy meets any served simulator, and safety methods sit in between. If you want to run these evals yourself, start here.</p><a class="button" href="https://docs.rlmesh.dev" target="_blank" rel="noopener">Read the docs ›</a></div></section>`;
+  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>${categories.map((c) => `<h2>${escape(c)}</h2>`).join("")}<div class="grid">${cards || '<p class="dim">No results yet.</p>'}</div>`;
   app.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => (location.hash = `#/${card.dataset.suite}`)));
 }
 
@@ -338,7 +337,6 @@ function leaderboard(suite) {
     if (button.dataset.tab === "media" && !pane.innerHTML) pane.innerHTML = `<div class="media">${media(board.rows.find((r) => r.model === detail.dataset.for))}</div>`;
   }));
 }
-let stopMesh = () => {};
 function mountMesh(root) {
   const fitEl = root.querySelector(".om-fit"), stageEl = root.querySelector(".om-stage"), hubEl = root.querySelector(".om-hub");
   const [ovEl, ovTopEl] = root.querySelectorAll(".om-overlay");
@@ -499,13 +497,11 @@ function mountMesh(root) {
   return () => { cancelled = true; cancelAnimationFrame(rafId); timers.forEach(clearTimeout); ro.disconnect(); };
 }
 
+mountMesh(document.querySelector(".banner .mesh"));
+
 function route() {
   const suite = location.hash.replace(/^#\/?/, "");
-  stopMesh();
-  stopMesh = () => {};
   boards[suite] ? leaderboard(suite) : overview();
-  const mesh = app.querySelector(".mesh");
-  if (mesh) stopMesh = mountMesh(mesh);
   window.scrollTo(0, 0);
 }
 
