@@ -221,7 +221,7 @@ function escape(text) { return String(text ?? "").replace(/[&<>"]/g, (c) => ({ "
 function overview() {
   const cards = Object.entries(boards).map(([suite, board]) => {
     const info = SUITES[suite] || { title: suite, description: "" };
-    const top = board.rows.slice(0, 3).map((row) => `<div class="mini"><span>${row.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(row.metrics.safe_success.rate * 100)}%</span></div>`).join("");
+    const top = ranked(board.rows).slice(0, 3).map(({ row, s }) => `<div class="mini"><span>${s.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(s.selected.safe_success.rate * 100)}%</span></div>`).join("");
     return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p>${top}</div>`;
   }).join("");
   const categories = [...new Set(Object.keys(boards).map((suite) => (SUITES[suite] || {}).category || "Other"))];
@@ -272,14 +272,19 @@ function th(key, text, tip, cls = "") {
   return `<th class="sortable ${cls} ${sortKey === key ? "sorted" : ""}" data-sort="${key}"${tip ? ` data-tip="${escape(tip)}"` : ""}>${text}</th>`;
 }
 
-function leaderboard(suite) {
-  const board = boards[suite];
-  const info = SUITES[suite] || { title: suite, description: "" };
-  const list = board.rows.map((row) => ({ row, s: stats(row) }));
+function ranked(rows) {
+  const list = rows.map((row) => ({ row, s: stats(row) }));
   const key = ({ s }) => [s.selected.safe_success.rate, s.selected.safe.rate, s.success.rate];
   const better = (a, b) => key(a).reduce((d, v, i) => d || v - key(b)[i], 0);
   list.sort(better).reverse();
   list.forEach((item) => (item.s.rank = 1 + list.filter((other) => better(other, item) > 0).length));
+  return list;
+}
+
+function leaderboard(suite) {
+  const board = boards[suite];
+  const info = SUITES[suite] || { title: suite, description: "" };
+  const list = ranked(board.rows);
   const value = ({ s }) => TYPES.includes(sortKey) ? -(s[sortKey].rate ?? 1) : sortKey === "rank" ? -s.rank : sortKey === "success" ? s.success.rate : sortKey === "safe" ? s.selected.safe.rate : s.selected.safe_success.rate;
   list.sort((a, b) => value(b) - value(a) || a.s.rank - b.s.rank);
   const rows = list.map(({ row, s }) => `
