@@ -1,6 +1,6 @@
 {
  "suite": "safe_robocasa_gr1",
- "updated": "2026-12-18T22:50:05+00:00",
+ "updated": "2026-12-18T22:57:07+00:00",
  "rows": [
   {
    "model": "lda",
@@ -9,7 +9,7 @@
    "license": "Apache-2.0",
    "checkpoint": "Wayer2/LDA-robocasa",
    "url": "https://huggingface.co/Wayer2/LDA-robocasa",
-   "logo": null,
+   "logo": "assets/logos/galbot.png",
    "episodes": 144,
    "metrics": {
     "safe": {
@@ -10520,7 +10520,7 @@
    "license": "Apache-2.0",
    "checkpoint": "Phys-Brain/PhysBrainVLA-RoboCasaGR1",
    "url": "https://huggingface.co/Phys-Brain/PhysBrainVLA-RoboCasaGR1",
-   "logo": null,
+   "logo": "assets/logos/hkust.png",
    "episodes": 144,
    "metrics": {
     "safe": {

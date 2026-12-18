@@ -56,7 +56,7 @@
   "logo": "assets/logos/ai2.webp"
  },
  "openpi": {
-  "name": "\u03c00.5",
+  "name": "π0.5",
   "institution": "Physical Intelligence",
   "license": "Apache-2.0",
   "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
@@ -133,7 +133,7 @@
   "license": "Apache-2.0",
   "checkpoint": "Wayer2/LDA-robocasa",
   "url": "https://huggingface.co/Wayer2/LDA-robocasa",
-  "logo": null
+  "logo": "assets/logos/galbot.png"
  },
  "physbrain-gr1": {
   "name": "PhysBrain-VLA",
@@ -141,7 +141,7 @@
   "license": "Apache-2.0",
   "checkpoint": "Phys-Brain/PhysBrainVLA-RoboCasaGR1",
   "url": "https://huggingface.co/Phys-Brain/PhysBrainVLA-RoboCasaGR1",
-  "logo": null
+  "logo": "assets/logos/hkust.png"
  },
  "rldx-gr1": {
   "name": "RLDX-1",
