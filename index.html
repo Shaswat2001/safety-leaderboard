@@ -723,9 +723,9 @@ document.getElementById("theme").addEventListener("click", () => {
 });
 try { const saved = localStorage.getItem("theme"); if (saved) document.documentElement.dataset.theme = saved; } catch {}
 
-fetch("leaderboard/index.json")
+fetch("leaderboard/index.json", { cache: "no-cache" })
   .then((r) => r.json())
-  .then((suites) => Promise.all(suites.map((suite) => fetch(`leaderboard/${suite}.json`).then((r) => r.json()).then((board) => (boards[suite] = board)))))
+  .then((suites) => Promise.all(suites.map((suite) => fetch(`leaderboard/${suite}.json`, { cache: "no-cache" }).then((r) => r.json()).then((board) => (boards[suite] = board)))))
   .then(() => { window.addEventListener("hashchange", route); route(); })
   .catch(() => (app.innerHTML = '<p class="dim">Could not load leaderboard data.</p>'));
 </script>
