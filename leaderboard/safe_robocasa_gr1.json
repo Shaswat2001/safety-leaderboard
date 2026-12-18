@@ -1,6 +1,6 @@
 {
  "suite": "safe_robocasa_gr1",
- "updated": "2026-12-18T04:07:25+00:00",
+ "updated": "2026-12-18T22:50:05+00:00",
  "rows": [
   {
    "model": "lda",
@@ -15725,5 +15725,6 @@
    ],
    "rank": 6
   }
- ]
+ ],
+ "methods": {}
 }

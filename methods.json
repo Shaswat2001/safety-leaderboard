@@ -1,0 +1,8 @@
+{
+ "aegis": {
+  "name": "AEGIS",
+  "family": "Action filters",
+  "description": "A VLM and GroundingDINO locate the obstacle once per episode, an ellipsoid is fitted around it, and a control-barrier QP filters the end effector's translation and rotation. Only the end effector is protected, so arm-link contacts can still occur.",
+  "url": null
+ }
+}
