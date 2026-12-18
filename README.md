@@ -28,7 +28,7 @@ Physical AI is reaching the point where policies leave the lab and get deployed 
 | `results/<suite>/<model>.json` | Per-episode outcomes |
 | `models.json` | Model name, institution, license, checkpoint, logo |
 | `assets/logos/` | Institution logos (SVG or PNG) |
-| `scripts/rank.py` | Bradley-Terry fit and rates, writes `leaderboard/` |
+| `scripts/rank.py` | Wilson rates and ranks, writes `leaderboard/` |
 | `index.html` | The leaderboard page |
 
 ## Adding a model

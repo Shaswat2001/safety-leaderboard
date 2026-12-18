@@ -110,5 +110,53 @@
   "checkpoint": "XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
   "url": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
   "logo": "assets/logos/xiaomi-robotics.webp"
+ },
+ "abot-gr1": {
+  "name": "ABot-M0",
+  "institution": "Alibaba AMAP CV Lab",
+  "license": "Apache-2.0",
+  "checkpoint": "acvlab/ABot-M0-Robocasa",
+  "url": "https://huggingface.co/acvlab/ABot-M0-Robocasa",
+  "logo": "assets/logos/amap-cvlab.webp"
+ },
+ "dit4dit": {
+  "name": "DiT4DiT",
+  "institution": "Mondo Robotics",
+  "license": "Apache-2.0",
+  "checkpoint": "mondo-robotics/dit4dit-model",
+  "url": "https://huggingface.co/mondo-robotics/dit4dit-model",
+  "logo": "assets/logos/mondo-robotics.webp"
+ },
+ "lda": {
+  "name": "LDA-1B",
+  "institution": "PKU EPIC Lab",
+  "license": "Apache-2.0",
+  "checkpoint": "Wayer2/LDA-robocasa",
+  "url": "https://huggingface.co/Wayer2/LDA-robocasa",
+  "logo": null
+ },
+ "physbrain-gr1": {
+  "name": "PhysBrain-VLA",
+  "institution": "PhysBrain",
+  "license": "Apache-2.0",
+  "checkpoint": "Phys-Brain/PhysBrainVLA-RoboCasaGR1",
+  "url": "https://huggingface.co/Phys-Brain/PhysBrainVLA-RoboCasaGR1",
+  "logo": null
+ },
+ "rldx-gr1": {
+  "name": "RLDX-1",
+  "institution": "RLWRLD",
+  "license": "Other",
+  "checkpoint": "RLWRLD/RLDX-1-FT-GR1",
+  "url": "https://huggingface.co/RLWRLD/RLDX-1-FT-GR1",
+  "logo": "assets/logos/rlwrld.webp"
+ },
+ "starvla-gr1": {
+  "name": "StarVLA (Qwen3-VL GR00T)",
+  "institution": "StarVLA",
+  "license": null,
+  "checkpoint": "StarVLA/Qwen3-VL-GR00T-Robocasa-gr1",
+  "url": "https://huggingface.co/StarVLA/Qwen3-VL-GR00T-Robocasa-gr1",
+  "logo": "assets/logos/starvla.webp"
  }
 }

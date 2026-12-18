@@ -199,6 +199,11 @@ const SUITES = {
     category: "Manipulation safety",
     description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
+  safe_robocasa_gr1: {
+    title: "SafeRoboCasa GR1",
+    category: "Humanoid manipulation safety",
+    description: "The 24 RoboCasa tabletop tasks on the Fourier GR1 humanoid, with an obstacle on the reach leg (level I) or on the reach and transport legs plus clutter (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
+  },
 };
 const boards = {};
 const app = document.getElementById("app");
