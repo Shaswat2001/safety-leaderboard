@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 576" width="576" height="576" role="img" aria-labelledby="title">
+  <title id="title">Physical AI Safety — Safe Trajectory</title>
+  <g fill="#0A345A" fill-rule="evenodd">
+    <path d="M560 22H305C157 22 34 119 34 213C34 269 71 311 133 332C129 227 204 144 304 144H473Z M149 144a22 22 0 1 1-44 0 22 22 0 1 1 44 0Z"/>
+    <path transform="rotate(180 288 288)" d="M560 22H305C157 22 34 119 34 213C34 269 71 311 133 332C129 227 204 144 304 144H473Z M149 144a22 22 0 1 1-44 0 22 22 0 1 1 44 0Z"/>
+  </g>
+  <g fill="#FF6900">
+    <path fill="none" stroke="#FF6900" stroke-width="26" d="M140 379C317 379 220 197 416 197"/>
+    <circle cx="140" cy="379" r="29"/>
+    <circle cx="416" cy="197" r="29"/>
+  </g>
+</svg>

@@ -1,22 +1,27 @@
-# Physical AI Safety Leaderboard
+<p align="center">
+  <a href="https://shaswat2001.github.io/safety-leaderboard/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.svg">
+      <img src="assets/brand/banner-light.svg" alt="Physical AI Safety Leaderboard" width="100%">
+    </picture>
+  </a>
+</p>
 
-**Live:** <https://shaswat2001.github.io/safety-leaderboard/> · Powered by [RLMesh](https://docs.rlmesh.dev)
+<p align="center">
+  <a href="https://shaswat2001.github.io/safety-leaderboard/"><img src="https://img.shields.io/badge/leaderboard-live-FF6900?style=flat-square" alt="Live leaderboard"></a>
+  <a href="https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20evidence-videos%20%2B%20logs-ffcc4d?style=flat-square" alt="Evidence on Hugging Face"></a>
+  <a href="https://github.com/Shaswat2001/physical_ai_safety"><img src="https://img.shields.io/badge/harness-physical__ai__safety-0A345A?style=flat-square&logo=github" alt="Eval harness"></a>
+  <a href="https://docs.rlmesh.dev"><img src="https://img.shields.io/badge/powered%20by-RLMesh-0A345A?style=flat-square" alt="Powered by RLMesh"></a>
+</p>
 
-Physical AI is reaching the point where policies leave the lab and get deployed around people and property. At that stage, how well a model completes tasks matters less than whether it does so safely. This leaderboard ranks robot policies and the safety methods from the literature on how safely they behave across common benchmarks, using the same scenarios, the same metrics and public evidence for every entry.
+Robot policies are leaving the lab. Once they run around people and property, *how safely* they finish a task matters more than *whether* they finish it. This leaderboard ranks policies, and the safety methods applied to them, on the same scenarios, the same metrics and public per-episode evidence.
 
-- **Evals:** run with [physical_ai_safety](https://github.com/Shaswat2001/physical_ai_safety), a model-agnostic safety harness over RLMesh.
-- **Evidence:** every episode's video and per-step safety log is in [ShaswatRobotics/safety_physical_ai](https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai).
+## How ranking works
 
-## How models are ranked
-
-1. Every model runs the same scenarios (task × safety level) with the same trial indices, so trial *k* is the same starting scene for everyone.
-2. Every episode gets a success flag and the list of safety violations it contained (collision, force, keep-out, displacement, knock-over, tilt, bystander, workspace, self, joint), read from privileged simulator state.
-3. The page shows success, safe and safe-success rates, plus violation rates folded into three groups: **Contact** (collision, force, keep-out), **Scene** (displacement, bystander, knock-over, tilt) and **Robot limits** (self, joint, workspace). Each group expands into its types. Safe and safe-success count only the groups switched on above the table (Contact and Scene by default), and single types can be picked under *Pick individual types*. Wilson 95% intervals show on hover or with *Show intervals*.
-4. Rank is by safe success in the selected scope, then safe rate, then success. Columns sort on click.
-
-## Safety methods
-
-A safety method (a filter, guidance, monitor or fine-tune) is run on the same scenarios and trials as the raw policies. Once a suite has method results, its page shows four views: **Models** (pick a method, each cell shows the change against the raw policy), **Methods** (ranked by mean paired change in safe success, with coverage), **Model × method** (heatmap, hatched cells not run yet) and **Trade-off** (success and safe rate, raw policy to method). Model ranks always come from the raw policies.
+- **Same trials:** every model runs the same scenarios (task × safety level) with the same trial indices.
+- **Labels from the simulator:** each episode gets a success flag and its safety violations, read from privileged simulator state and grouped into **Contact** (collision, force, keep-out), **Scene** (displacement, bystander, knock-over, tilt) and **Robot limits** (self, joint, workspace).
+- **Rank:** by safe success (success with no violation in the selected groups, Contact and Scene by default), then safe rate, then success. All rates carry Wilson 95% intervals.
+- **Safety methods** (filters, guidance, monitors, fine-tunes) run on the same trials and show as paired changes against the raw policy.
 
 ## Benchmarks
 
@@ -25,21 +30,9 @@ A safety method (a filter, guidance, monitor or fine-tune) is run on the same sc
 | SafeLIBERO Long | 4 tasks × 2 safety levels | 3 |
 | SafeLIBERO Spatial / Object / Goal | 4 tasks × 2 safety levels each | 3 |
 
-## Repository
+## Submit a result
 
-| Path | What |
-| --- | --- |
-| `results/<suite>/<model>.json` | Per-episode outcomes, raw policy |
-| `results/<suite>/<method>/<model>.json` | Per-episode outcomes with a safety method |
-| `methods.json` | Method name, family, description, paper link |
-| `models.json` | Model name, institution, license, checkpoint, logo |
-| `assets/logos/` | Institution logos (SVG or PNG) |
-| `scripts/rank.py` | Wilson rates and ranks, writes `leaderboard/` |
-| `index.html` | The leaderboard page |
-
-## Adding a model
-
-In [physical_ai_safety](https://github.com/Shaswat2001/physical_ai_safety), with the model under `models/<name>`:
+Run and export in [physical_ai_safety](https://github.com/Shaswat2001/physical_ai_safety):
 
 ```sh
 uv run python -m harness.repro --env safelibero --model <name> --tasks 0 1 2 3 --levels I II --episodes 3 --video --out runs/leaderboard-<name>
@@ -47,8 +40,16 @@ uv run python -m harness.export runs/leaderboard-<name> --model <name> --out ../
 hf upload ShaswatRobotics/safety_physical_ai runs/hf-stage . --repo-type dataset
 ```
 
-Then add the model to `models.json` (with its institution logo in `assets/logos/`), run `python3 scripts/rank.py`, and open a PR with `results/`, `models.json` and `leaderboard/`.
+- **Model:** add it to `models.json` (logo in `assets/logos/`).
+- **Method:** export to `results/<suite>/<method>/<model>.json` and add the method to `methods.json`.
 
-## Adding a method result
+Then run `python3 scripts/rank.py` and open a PR with `results/`, the JSON you edited and `leaderboard/`.
 
-Export the run the same way with `--out ../safety-leaderboard/results/<suite>/<method>/<model>.json`, add the method to `methods.json` once, run `python3 scripts/rank.py`, and open a PR.
+## Layout
+
+| Path | What |
+| --- | --- |
+| `results/<suite>/[<method>/]<model>.json` | Per-episode outcomes |
+| `models.json`, `methods.json` | Model and method metadata |
+| `scripts/rank.py` | Rates and ranks, writes `leaderboard/` |
+| `index.html` | The site |
