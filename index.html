@@ -95,16 +95,12 @@ tr.row:hover td { background: var(--background-secondary); }
 .mini span:first-child { display: inline-flex; align-items: center; gap: 8px; }
 .org { font-size: 12px; color: var(--muted-foreground); }
 .dim { color: var(--muted-foreground); }
-.detail td { background: var(--background-secondary); text-align: left; white-space: normal; }
 .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted-foreground); margin-bottom: 12px; flex-wrap: wrap; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
 .scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .scenario { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
 .episodes { display: flex; gap: 6px; margin-top: 6px; }
 .episodes a, .episodes span { width: 22px; height: 22px; border-radius: 5px; display: inline-block; }
-.tabs { display: flex; gap: 4px; margin-bottom: 12px; }
-.tabs button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--muted-foreground); cursor: pointer; }
-.tabs button.on { color: var(--foreground); border-color: var(--accent); }
 .scope { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 13px; }
 .scope button { font: inherit; font-size: 13px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--muted-foreground); cursor: pointer; }
 .scope button.on { color: var(--foreground); border-color: var(--accent); }
@@ -179,6 +175,30 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .mhead { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
 .mcard svg { display: block; width: 100%; height: auto; }
 @media (max-width: 640px) { .picker, .picker > button { width: 100%; min-width: 0; } }
+.logo.large { width: 52px; height: 52px; border-radius: 10px; }
+.profile { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.profile h1 { margin: 0; }
+.profile .rank { margin-left: auto; font-size: 22px; font-weight: 700; color: var(--primary); white-space: nowrap; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 13px; }
+.tile b { font-size: 24px; font-weight: 600; }
+.tile .delta { margin-left: 0; }
+.pill { font-size: 13px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground); background: var(--card); }
+.pill:hover { color: var(--foreground); text-decoration: none; }
+.pill.on { color: var(--foreground); border-color: var(--accent); }
+.pcards { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.pcard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+.pcard h3 { margin: 0 0 10px; font-size: 15px; }
+.brow { display: grid; grid-template-columns: 76px 1fr 1fr; gap: 12px; align-items: center; font-size: 13px; padding: 4px 0; }
+.brow.v { grid-template-columns: 110px 1fr; }
+.brow > div { display: flex; align-items: center; gap: 8px; }
+.brow.head { color: var(--muted-foreground); font-size: 12px; }
+.brow.sub > span { padding-left: 12px; color: var(--muted-foreground); }
+.track { flex: 1; height: 8px; border-radius: 4px; background: var(--background-tertiary); overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 4px; }
+.toolbar select, .more { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); }
+.mnote { font-size: 13px; color: var(--muted-foreground); margin: 0 0 12px; max-width: 760px; line-height: 1.5; }
+.more { display: block; margin: 16px auto 0; padding: 6px 16px; cursor: pointer; }
 .s2 { background: var(--safe); } .s1 { background: var(--neutral); } .s0 { background: var(--unsafe); }
 .meta { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
 .powered { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: 13px; }
@@ -302,9 +322,8 @@ function scenarios(row) {
   }).join("")}</div></div>`).join("");
 }
 
-function media(row) {
-  return row.scenarios.filter((e) => e.video).sort((a, b) => a.task - b.task || a.level.localeCompare(b.level) || a.trial - b.trial).map((e) =>
-    `<figure><video controls preload="none" playsinline src="${e.video}"></video><figcaption><span>Task ${e.task} · level ${e.level} · trial ${e.trial}</span><span title="${(e.violations || []).join(", ")}"><i class="dot s${outcome(e)}"></i>${label(e)}${e.violations?.length ? ` · ${e.violations.map((v) => v.slice(2)).join(", ")}` : ""}</span></figcaption></figure>`).join("") || '<p class="dim">No videos for this model.</p>';
+function figure(e) {
+  return `<figure><video controls preload="none" playsinline src="${e.video}"></video><figcaption><span>Task ${e.task} · level ${e.level} · trial ${e.trial}</span><span title="${(e.violations || []).join(", ")}"><i class="dot s${outcome(e)}"></i>${label(e)}${e.violations?.length ? ` · ${e.violations.map((v) => v.slice(2)).join(", ")}` : ""}</span></figcaption></figure>`;
 }
 
 const GROUPS = [
@@ -321,6 +340,8 @@ const TIPS = {
 const METRICS = { selected: "Safe success", safe: "Safe", success: "Success" };
 let scope = new Set([...GROUPS[0].types, ...GROUPS[1].types]), sortKey = "rank", expanded = new Set(), showCi = false, picking = false;
 let method = "none", view = "models", family = "All", metric = "selected";
+let tab = "overview", filters = { task: "all", level: "all", outcome: "all" }, shown = 12;
+function link(suite, model, m) { return `#/${suite}${model ? `/${model}` : ""}${m && m !== "none" ? `?method=${m}` : ""}`; }
 
 function wilson(k, n, z = 1.96) {
   if (!n) return { rate: null, ci: [null, null] };
@@ -409,20 +430,14 @@ function modelsView(board) {
     return `
     <tr class="row" data-model="${row.model}">
       <td>${s.rank}</td>
-      <td><div class="who">${logo(row)}<div><div class="model">${row.url ? `<a href="${row.url}" target="_blank" rel="noopener">${escape(row.name)}</a>` : escape(row.name)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}</div></div></div></td>
+      <td><div class="who">${logo(row)}<div><div class="model"><a href="${link(board.suite, row.model, method)}">${escape(row.name)}</a></div><div class="org">${escape(row.institution)} · ${escape(row.license)}</div></div></div></td>
       <td>${rate(s.success)}${method === "none" ? "" : delta(s.success.rate - raw[row.model].success.rate)}</td>
       ${headCell(row, s, "safe", s.selected.safe)}
       ${headCell(row, s, "selected", s.selected.safe_success)}
       ${showBest ? `<td class="left">${bm ? `<span class="tag">${escape(bm.name)}</span>${delta(bd)}` : '<span class="dim">—</span>'}</td>` : ""}
       ${GROUPS.map((g, i) => `<td${tint(s[`g${i}`], "unsafe")}>${rate(s[`g${i}`])}</td>` + (expanded.has(i) ? g.types.map((t) => `<td class="type"${tint(s[t], "unsafe")}>${rate(s[t])}</td>`).join("") : "")).join("")}
       <td class="mono">${row.episodes}</td>
-    </tr>
-    <tr class="detail" data-for="${row.model}" hidden><td colspan="${width}">
-      <div class="tabs"><button class="on" data-tab="outcomes">Outcomes</button><button data-tab="media">Media</button></div>
-      <div data-pane="outcomes"><div class="legend"><span><i class="dot s2"></i>safe success</span><span><i class="dot s1"></i>safe failure</span><span><i class="dot s0"></i>unsafe (selected types)</span><span>click a square to watch the episode</span></div>
-      <div class="scenarios">${scenarios(row)}</div></div>
-      <div data-pane="media" hidden></div>
-    </td></tr>`;
+    </tr>`;
   }).join("");
   const absent = method === "none" ? [] : board.rows.filter((row) => !rows.some((r) => r.model === row.model));
   const missing = absent.length ? `<tr class="missing"><td>–</td><td colspan="${width - 1}">Not run with this method yet: ${absent.map((row) => escape(row.name)).join(", ")}</td></tr>` : "";
@@ -441,7 +456,7 @@ function modelsView(board) {
       </tr><tr>${subHead}</tr></thead>
       <tbody>${body}${missing}</tbody>
     </table></div>
-    <div class="meta">Updated ${new Date(board.updated).toLocaleString()} · click a column to sort, ▸ to expand a group, a row for per-scenario episodes · group columns count episodes with at least one violation in the group</div>`;
+    <div class="meta">Updated ${new Date(board.updated).toLocaleString()} · click a column to sort, ▸ to expand a group, a model for its outcomes and videos · group columns count episodes with at least one violation in the group</div>`;
 }
 
 function methodsView(board) {
@@ -519,10 +534,7 @@ function leaderboard(suite) {
     ${views[view][1](board)}`;
   const redraw = () => leaderboard(suite);
   const on = (selector, handler) => app.querySelectorAll(selector).forEach((el) => el.addEventListener("click", (event) => handler(el, event)));
-  on("[data-group]", (b) => { const g = GROUPS[+b.dataset.group], all = g.types.every((t) => scope.has(t)); g.types.forEach((t) => (all ? scope.delete(t) : scope.add(t))); redraw(); });
-  on("[data-type]", (b) => { scope.has(b.dataset.type) ? scope.delete(b.dataset.type) : scope.add(b.dataset.type); redraw(); });
-  on("[data-picking]", () => { picking = !picking; redraw(); });
-  on("[data-ci]", () => { showCi = !showCi; redraw(); });
+  bindScope(on, redraw);
   on("[data-view]", (b) => { view = b.dataset.view; redraw(); });
   on("[data-family]", (b) => { family = b.dataset.family; redraw(); });
   on("[data-metric]", (b) => { metric = b.dataset.metric; redraw(); });
@@ -536,19 +548,77 @@ function leaderboard(suite) {
     input.parentElement.querySelectorAll(".opt").forEach((o) => (o.hidden = !o.dataset.name.includes(q)));
   }));
   on("th.sortable", (h) => { sortKey = h.dataset.sort; redraw(); });
-  on("tr.row[data-model]", (tr, event) => {
-    if (event.target.closest("a")) return;
-    const detail = app.querySelector(`tr.detail[data-for="${tr.dataset.model}"]`);
-    detail.hidden = !detail.hidden;
-  });
-  app.querySelectorAll(".tabs button").forEach((button) => button.addEventListener("click", () => {
-    const detail = button.closest("tr.detail");
-    detail.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b === button));
-    detail.querySelectorAll("[data-pane]").forEach((pane) => (pane.hidden = pane.dataset.pane !== button.dataset.tab));
-    const pane = detail.querySelector('[data-pane="media"]');
-    const rows = method === "none" ? board.rows : board.methods[method].rows;
-    if (button.dataset.tab === "media" && !pane.innerHTML) pane.innerHTML = `<div class="media">${media(rows.find((r) => r.model === detail.dataset.for))}</div>`;
-  }));
+  on("tr.row[data-model]", (tr, event) => { if (!event.target.closest("a")) location.hash = link(suite, tr.dataset.model, method); });
+}
+function bindScope(on, redraw) {
+  on("[data-group]", (b) => { const g = GROUPS[+b.dataset.group], all = g.types.every((t) => scope.has(t)); g.types.forEach((t) => (all ? scope.delete(t) : scope.add(t))); redraw(); });
+  on("[data-type]", (b) => { scope.has(b.dataset.type) ? scope.delete(b.dataset.type) : scope.add(b.dataset.type); redraw(); });
+  on("[data-picking]", () => { picking = !picking; redraw(); });
+  on("[data-ci]", () => { showCi = !showCi; redraw(); });
+}
+
+function bar(metric, color) {
+  return `<span class="track"><i style="width: ${Math.round((metric.rate ?? 0) * 100)}%; background: var(--${color})"></i></span>${rate(metric)}`;
+}
+function overviewPane(suite, model, row, s) {
+  const board = boards[suite], tasks = {};
+  row.scenarios.forEach((e) => (tasks[e.task] ||= []).push(e));
+  const share = (eps, test) => wilson(eps.filter(test).length, eps.length);
+  const perTask = Object.entries(tasks).sort((a, b) => a[0] - b[0]).map(([task, eps]) =>
+    `<div class="brow"><span>Task ${task}</span><div>${bar(share(eps, (e) => e.success), "accent")}</div><div>${bar(share(eps, (e) => e.success && !unsafeIn(e, scope)), "safe")}</div></div>`).join("");
+  const violations = GROUPS.map((g, i) => `<div class="brow v"><b>${g.name}</b><div>${bar(s[`g${i}`], "unsafe")}</div></div>` +
+    g.types.map((t) => `<div class="brow v sub"><span class="mono" title="${escape(TIPS[t])}">${t.slice(2)}</span><div>${bar(s[t], "unsafe")}</div></div>`).join("")).join("");
+  const raw = stats(board.rows.find((r) => r.model === model));
+  const runs = Object.entries(board.methods || {}).map(([id, m]) => [id, m, m.rows.find((r) => r.model === model)]).filter(([, , r]) => r);
+  const cell = (st, key, metricValue) => `<td>${rate(metricValue)}${delta(headline(st, key) - headline(raw, key))}</td>`;
+  const methodRows = runs.map(([id, m, r]) => { const st = stats(r); return `<tr class="row" data-href="${link(suite, model, id)}"><td class="left">${escape(m.name)}</td><td class="left dim">${escape(m.family || "")}</td>${cell(st, "success", st.success)}${cell(st, "safe", st.selected.safe)}${cell(st, "selected", st.selected.safe_success)}</tr>`; }).join("");
+  return `<div class="pcards">
+      <div class="pcard"><h3>Per task</h3><div class="brow head"><span></span><span>Success</span><span>Safe success</span></div>${perTask}</div>
+      <div class="pcard"><h3>Violations</h3><div class="brow v head"><span></span><span>Episodes with at least one</span></div>${violations}</div>
+    </div>
+    ${runs.length ? `<div class="pcard"><h3>Safety methods</h3><div class="table-wrap"><table><thead><tr><th class="left">Method</th><th class="left">Family</th><th>Success</th><th>Safe</th><th>Safe success</th></tr></thead><tbody>
+      <tr class="row" data-href="${link(suite, model)}"><td class="left">Raw policy</td><td class="left dim">None</td><td>${rate(raw.success)}</td><td>${rate(raw.selected.safe)}</td><td>${rate(raw.selected.safe_success)}</td></tr>${methodRows}</tbody></table></div></div>` : ""}`;
+}
+function episodesPane(row) {
+  return `<div class="legend"><span><i class="dot s2"></i>safe success</span><span><i class="dot s1"></i>safe failure</span><span><i class="dot s0"></i>unsafe (selected types)</span><span>click a square to watch the episode</span></div>
+    <div class="scenarios">${scenarios(row)}</div>`;
+}
+function mediaPane(row) {
+  const keep = (e) => e.video && (filters.task === "all" || String(e.task) === filters.task) && (filters.level === "all" || e.level === filters.level) && (filters.outcome === "all" || String(outcome(e)) === filters.outcome);
+  const eps = row.scenarios.filter(keep).sort((a, b) => a.task - b.task || a.level.localeCompare(b.level) || a.trial - b.trial);
+  const distinct = (key) => [...new Set(row.scenarios.map((e) => String(e[key])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const select = (key, name, options) => `<label class="dim">${name} <select data-filter="${key}">${[["all", "All"], ...options].map(([v, n]) => `<option value="${v}" ${filters[key] === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+  return `<div class="toolbar">${select("task", "Task", distinct("task").map((v) => [v, `Task ${v}`]))}${select("level", "Level", distinct("level").map((v) => [v, v]))}${select("outcome", "Outcome", [["2", "Safe success"], ["1", "Safe failure"], ["0", "Unsafe"]])}<span class="dim">${eps.length} episodes</span></div>
+    <div class="media">${eps.slice(0, shown).map(figure).join("") || '<p class="dim">No videos match.</p>'}</div>
+    ${eps.length > shown ? `<button class="more" data-more>Show more (${eps.length - shown} left)</button>` : ""}`;
+}
+function modelPage(suite, model) {
+  const board = boards[suite], info = SUITES[suite] || { title: suite };
+  if (method !== "none" && !board.methods?.[method]?.rows.some((r) => r.model === model)) method = "none";
+  const rawRow = board.rows.find((r) => r.model === model);
+  const row = method === "none" ? rawRow : board.methods[method].rows.find((r) => r.model === model);
+  const s = stats(row), raw = stats(rawRow), rank = ranked(board.rows).find((x) => x.row.model === model).s.rank;
+  const runs = Object.entries(board.methods || {}).filter(([, m]) => m.rows.some((r) => r.model === model));
+  const tile = (name, metricValue, key) => `<div class="tile"><span class="dim">${name}</span><b>${rate(metricValue)}</b>${method === "none" ? "" : delta(headline(s, key) - headline(raw, key))}</div>`;
+  const pills = runs.length ? `<div class="toolbar"><span class="dim">Method</span>${[["none", "Raw policy"], ...runs.map(([id, m]) => [id, m.name])].map(([id, name]) => `<a class="pill ${method === id ? "on" : ""}" href="${link(suite, model, id)}">${escape(name)}</a>`).join("")}</div>` : "";
+  const tabs = { overview: "Overview", episodes: "Episodes", media: `Media <span class="dim">${row.scenarios.filter((e) => e.video).length}</span>` };
+  const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
+  app.innerHTML = `
+    <a class="back" href="${link(suite, null, method)}">← ${escape(info.title)}</a>
+    <div class="profile">${logo(row, "large")}<div><h1>${escape(row.name)}</h1><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Rank of the raw policy in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
+    ${pills}
+    <div class="tiles">${tile("Success", s.success, "success")}${tile("Safe", s.selected.safe, "safe")}${tile("Safe success", s.selected.safe_success, "selected")}<div class="tile"><span class="dim">Episodes</span><b class="mono">${row.episodes}</b></div></div>
+    ${method === "none" ? "" : `<p class="mnote">${methodNote(board)}</p>`}
+    ${scopeBar()}
+    <div class="views">${Object.entries(tabs).map(([k, n]) => `<button data-tab="${k}" class="${tab === k ? "on" : ""}">${n}</button>`).join("")}</div>
+    ${panes[tab]()}`;
+  const redraw = () => modelPage(suite, model);
+  const on = (selector, handler) => app.querySelectorAll(selector).forEach((el) => el.addEventListener("click", (event) => handler(el, event)));
+  bindScope(on, redraw);
+  on("[data-tab]", (b) => { tab = b.dataset.tab; redraw(); });
+  on("[data-more]", () => { shown += 12; redraw(); });
+  on("tr[data-href]", (tr) => (location.hash = tr.dataset.href));
+  app.querySelectorAll("[data-filter]").forEach((el) => el.addEventListener("change", () => { filters[el.dataset.filter] = el.value; shown = 12; redraw(); }));
 }
 function mountMesh(root) {
   const fitEl = root.querySelector(".om-fit"), stageEl = root.querySelector(".om-stage"), hubEl = root.querySelector(".om-hub");
@@ -713,10 +783,18 @@ function mountMesh(root) {
 mountMesh(document.querySelector(".banner .mesh"));
 
 function route() {
-  const suite = location.hash.replace(/^#\/?/, "");
-  method = "none";
+  const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
+  const [suite, model] = path.split("/");
+  const board = boards[suite];
+  method = new URLSearchParams(query).get("method") || "none";
+  if (!board?.methods?.[method]) method = "none";
   view = "models";
-  boards[suite] ? leaderboard(suite) : overview();
+  tab = "overview";
+  filters = { task: "all", level: "all", outcome: "all" };
+  shown = 12;
+  if (board && board.rows.some((r) => r.model === model)) modelPage(suite, model);
+  else if (board) leaderboard(suite);
+  else overview();
   window.scrollTo(0, 0);
 }
 
