@@ -196,7 +196,10 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .brow.sub > span { padding-left: 12px; color: var(--muted-foreground); }
 .track { flex: 1; height: 8px; border-radius: 4px; background: var(--background-tertiary); overflow: hidden; }
 .track i { display: block; height: 100%; border-radius: 4px; }
-.toolbar select, .more { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); }
+.more { font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); }
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; }
+.toolbar select { font: inherit; font-size: 13px; padding: 4px 28px 4px 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--foreground); cursor: pointer; appearance: none; -webkit-appearance: none; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px; }
+.toolbar select:hover, .toolbar select:focus-visible { border-color: var(--accent); outline: none; }
 .mnote { font-size: 13px; color: var(--muted-foreground); margin: 0 0 12px; max-width: 760px; line-height: 1.5; }
 .more { display: block; margin: 16px auto 0; padding: 6px 16px; cursor: pointer; }
 .s2 { background: var(--safe); } .s1 { background: var(--neutral); } .s0 { background: var(--unsafe); }
@@ -601,7 +604,7 @@ function modelPage(suite, model) {
   const runs = Object.entries(board.methods || {}).filter(([, m]) => m.rows.some((r) => r.model === model));
   const tile = (name, metricValue, key) => `<div class="tile"><span class="dim">${name}</span><b>${rate(metricValue)}</b>${method === "none" ? "" : delta(headline(s, key) - headline(raw, key))}</div>`;
   const pills = runs.length ? `<div class="toolbar"><span class="dim">Method</span>${[["none", "Raw policy"], ...runs.map(([id, m]) => [id, m.name])].map(([id, name]) => `<a class="pill ${method === id ? "on" : ""}" href="${link(suite, model, id)}">${escape(name)}</a>`).join("")}</div>` : "";
-  const tabs = { overview: "Overview", episodes: "Episodes", media: `Media <span class="dim">${row.scenarios.filter((e) => e.video).length}</span>` };
+  const tabs = { overview: "Overview", episodes: "Episodes", media: "Media" };
   const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
   app.innerHTML = `
     <a class="back" href="${link(suite, null, method)}">← ${escape(info.title)}</a>
