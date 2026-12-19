@@ -157,13 +157,13 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .opt[hidden] { display: none; }
 .cov { display: inline-block; width: 56px; height: 6px; background: var(--background-tertiary); border-radius: 3px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
 .cov i { display: block; height: 100%; background: var(--accent); }
-.heat-wrap { padding: 12px; }
+.heat-wrap { padding: 12px; width: fit-content; max-width: 100%; }
 .heat { border-collapse: separate; border-spacing: 2px; width: auto; font-size: 12px; }
 .heat th { background: none; border: 0; padding: 2px; font-weight: 500; }
-.heat th.col { writing-mode: vertical-rl; transform: rotate(180deg); height: 140px; text-align: left; cursor: pointer; }
+.heat th.col { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; padding: 4px 2px; cursor: pointer; }
 .heat th.col:hover { color: var(--accent); }
 .heat th.rowh { text-align: right; padding-right: 8px; }
-.heat td { width: 34px; min-width: 34px; height: 28px; padding: 0; border: 0; border-radius: 4px; }
+.heat td { width: 44px; min-width: 44px; height: 28px; padding: 0; border: 0; border-radius: 4px; text-align: center; font: 11px "Fira Code", ui-monospace, monospace; }
 .heat td.nr, .dot.nr { background: repeating-linear-gradient(45deg, var(--background-tertiary) 0 4px, transparent 4px 8px); }
 .grad { display: inline-block; width: 140px; height: 10px; border-radius: 3px; vertical-align: middle; margin: 0 6px; background: linear-gradient(to right, var(--unsafe), var(--background-tertiary), var(--safe)); }
 @media (max-width: 640px) { .picker, .picker > button { width: 100%; min-width: 0; } }
@@ -519,7 +519,8 @@ function matrixView(board) {
       const r = m.rows.find((x) => x.model === row.model);
       if (!r) return `<td class="nr" title="${escape(row.name)} × ${escape(m.name)}: not run"></td>`;
       const v = headline(stats(r), metric);
-      return `<td style="${heat(v - base)}" title="${escape(row.name)} × ${escape(m.name)}: ${METRICS[metric]} ${Math.round(base * 100)}% → ${Math.round(v * 100)}%"></td>`;
+      const d = Math.round((v - base) * 100);
+      return `<td style="${heat(v - base)}" title="${escape(row.name)} × ${escape(m.name)}: ${METRICS[metric]} ${Math.round(base * 100)}% → ${Math.round(v * 100)}%">${d > 0 ? "+" : d < 0 ? "−" : "±"}${Math.abs(d)}</td>`;
     }).join("")}</tr>`;
   }).join("");
   return `<div class="scope"><span class="dim">Colour shows the change in</span>${Object.entries(METRICS).map(([k, n]) => `<button data-metric="${k}" class="${metric === k ? "on" : ""}">${n}</button>`).join("")}</div>
