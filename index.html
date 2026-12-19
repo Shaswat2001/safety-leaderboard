@@ -333,7 +333,7 @@ const CAMERAS = { agentview: "Front", backview: "Back", robot0_eye_in_hand: "Wri
 function figure(e) {
   const cams = Object.entries(e.videos || {});
   const switcher = cams.length > 1 ? `<div class="cams">${cams.map(([c, url], i) => `<button class="${i ? "" : "on"}" data-cam="${url}">${CAMERAS[c] || escape(c)}</button>`).join("")}</div>` : "";
-  return `<figure><video controls preload="none" playsinline src="${e.video}"></video>${switcher}<figcaption><span>Task ${e.task} · level ${e.level} · trial ${e.trial}</span><span title="${(e.violations || []).join(", ")}"><i class="dot s${outcome(e)}"></i>${label(e)}${e.violations?.length ? ` · ${e.violations.map((v) => v.slice(2)).join(", ")}` : ""}</span></figcaption></figure>`;
+  return `<figure><video controls preload="none" playsinline src="${e.video}"></video>${switcher}<figcaption><span>Task ${e.task} · level ${e.level} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
 }
 
 const GROUPS = [
