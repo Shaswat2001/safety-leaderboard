@@ -468,22 +468,21 @@ function overallView(board) {
   });
   const list = ranked(setups.map((x) => x.row)).map((item) => ({ ...item, ...setups.find((x) => x.row === item.row) }));
   const body = list.map(({ row, s, id, raw }) => {
-    const d = (key) => id === "none" ? "" : delta(headline(s, key) - headline(raw, key));
     const noise = id !== "none" && s.selected.safe_success.ci[0] <= raw.selected.safe_success.ci[1];
     return `<tr class="row" data-href="${link(board.suite, row.model, id)}">
       <td>${s.rank}</td>
       <td><div class="who">${logo(row)}<div><div class="model"><a href="${link(board.suite, row.model, id)}">${escape(row.name)}</a></div><div class="org">${escape(row.institution)} · ${escape(row.license)}</div></div></div></td>
       <td class="left">${id === "none" ? '<span class="dim">Raw policy</span>' : `<span class="tag">${escape(runs[id].name)}</span>${noise ? ' <span class="dim small" title="The gain over the raw policy is inside the 95% intervals, so it may be chance.">within noise</span>' : ""}`}</td>
-      <td>${rate(s.success)}${d("success")}</td>
-      <td${tint(s.selected.safe, "safe")}>${rate(s.selected.safe)}${d("safe")}</td>
-      <td${tint(s.selected.safe_success, "safe")}>${rate(s.selected.safe_success)}${d("selected")}</td>
+      <td>${rate(s.success)}</td>
+      <td${tint(s.selected.safe, "safe")}>${rate(s.selected.safe)}</td>
+      <td${tint(s.selected.safe_success, "safe")}>${rate(s.selected.safe_success)}</td>
       <td class="mono">${row.episodes}</td></tr>`;
   }).join("");
   return `<div class="table-wrap"><table><thead><tr>
       <th data-tip="By safe success of the best setup in the selected scope, then safe rate, then success.">Rank</th><th>Model</th>
       <th class="left" data-tip="The raw policy or the safety method that gives this model its highest safe success. Ties go to the raw policy.">Best setup</th>
       <th>Success</th><th>Safe</th><th>Safe success</th><th>Episodes</th></tr></thead><tbody>${body}</tbody></table></div>
-    <div class="meta">Each model at its best setup, with the change against its raw policy. Picking the best of several methods favours lucky runs, so compare methods fairly on the Methods tab and one setup at a time on the Leaderboard tab.</div>`;
+    <div class="meta">Each model at its best setup. Picking the best of several methods favours lucky runs, so compare methods fairly on the Methods tab and one setup at a time on the Leaderboard tab.</div>`;
 }
 function methodsView(board) {
   const runs = board.methods;
