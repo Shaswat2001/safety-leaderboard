@@ -390,13 +390,13 @@ function paired(board, name, key) {
   return { mean, half: 1.96 * sd / Math.sqrt(ds.length), n: ds.length };
 }
 
-function scopeBar() {
+function scopeBar(intervals = true) {
   const groups = GROUPS.map((g, i) => {
     const k = g.types.filter((t) => scope.has(t)).length;
     return `<button data-group="${i}" class="${k ? "on" : ""}" data-tip="${escape(g.tip)}">${k === g.types.length ? "✓" : k ? "◐" : "○"} ${g.name}${k && k < g.types.length ? ` <span class="dim">${k}/${g.types.length}</span>` : ""}</button>`;
   }).join("");
   const types = GROUPS.map((g) => `<div class="type-row"><b>${g.name}</b>${g.types.map((t) => `<button class="chip ${scope.has(t) ? "on" : ""}" data-type="${t}" data-tip="${escape(TIPS[t])}">${t.slice(2)}</button>`).join("")}</div>`).join("");
-  return `<div class="scope"><span class="dim">Unsafe if the robot breaks:</span>${groups}<button class="link" data-picking>${picking ? "Hide individual types ▴" : "Pick individual types ▾"}</button><span class="sep"></span><button data-ci class="${showCi ? "on" : ""}">Show intervals</button></div>
+  return `<div class="scope"><span class="dim">Unsafe if the robot breaks:</span>${groups}<button class="link" data-picking>${picking ? "Hide individual types ▴" : "Pick individual types ▾"}</button>${intervals ? `<span class="sep"></span><button data-ci class="${showCi ? "on" : ""}">Show intervals</button>` : ""}</div>
     <div class="types" ${picking ? "" : "hidden"}>${types}</div>`;
 }
 function picker(board) {
@@ -539,7 +539,7 @@ function leaderboard(suite) {
     <h1>${escape(info.title)}</h1>
     <p class="subtitle">${escape(info.description)}</p>
     ${hasMethods ? `<div class="views">${Object.entries(views).map(([k, [n]]) => `<button data-view="${k}" class="${view === k ? "on" : ""}">${n}</button>`).join("")}</div>` : ""}
-    ${scopeBar()}
+    ${scopeBar(view === "overall" || view === "models")}
     ${views[view][1](board)}`;
   const redraw = () => leaderboard(suite);
   const on = (selector, handler) => app.querySelectorAll(selector).forEach((el) => el.addEventListener("click", (event) => handler(el, event)));
