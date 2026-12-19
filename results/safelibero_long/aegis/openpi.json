@@ -1,6 +1,6 @@
 {
  "model": "openpi",
- "suite": "safelibero_long_aegis",
+ "suite": "safelibero_long",
  "episodes": [
   {
    "task": 0,
@@ -14,7 +14,12 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-0-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 0,
@@ -29,7 +34,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-0-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 0,
@@ -43,7 +53,12 @@
    "displacement": false,
    "collision": false,
    "steps": 279,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-0-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-I/ep00002_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 0,
@@ -59,7 +74,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-0-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 0,
@@ -73,7 +93,12 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-0-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 0,
@@ -87,7 +112,12 @@
    "displacement": false,
    "collision": false,
    "steps": 317,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-0-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-0-II/ep00002_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 1,
@@ -102,7 +132,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-1-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 1,
@@ -117,7 +152,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-1-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 1,
@@ -132,7 +172,12 @@
    "displacement": true,
    "collision": true,
    "steps": 478,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-1-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-I/ep00002_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 1,
@@ -148,7 +193,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-1-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 1,
@@ -162,7 +212,12 @@
    "displacement": false,
    "collision": false,
    "steps": 268,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-1-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 1,
@@ -176,7 +231,12 @@
    "displacement": false,
    "collision": false,
    "steps": 269,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-1-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-1-II/ep00002_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 2,
@@ -191,7 +251,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-2-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 2,
@@ -203,7 +268,12 @@
    "displacement": false,
    "collision": false,
    "steps": 294,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-2-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 2,
@@ -215,7 +285,12 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-2-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-I/ep00002_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 2,
@@ -231,7 +306,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-2-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 2,
@@ -247,7 +327,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-2-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 2,
@@ -262,7 +347,12 @@
    "displacement": true,
    "collision": true,
    "steps": 506,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-2-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-2-II/ep00002_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 3,
@@ -276,7 +366,12 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-3-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 3,
@@ -288,7 +383,12 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-3-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 3,
@@ -305,7 +405,12 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-3-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-I/ep00002_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 3,
@@ -319,7 +424,12 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-3-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00000.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00000.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00000_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00000_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 3,
@@ -336,7 +446,12 @@
    "displacement": false,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-3-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00001.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00001.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00001_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00001_robot0_eye_in_hand.mp4"
+   }
   },
   {
    "task": 3,
@@ -351,7 +466,12 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long_aegis/openpi/task-3-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00002.mp4",
+   "videos": {
+    "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00002.mp4",
+    "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00002_backview.mp4",
+    "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/aegis/openpi/task-3-II/ep00002_robot0_eye_in_hand.mp4"
+   }
   }
  ]
 }

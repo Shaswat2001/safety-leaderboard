@@ -202,6 +202,9 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .dd .panel { width: auto; min-width: 100%; max-height: 300px; padding: 4px; }
 .dd .opt { grid-template-columns: 1fr; white-space: nowrap; }
 .mnote { font-size: 13px; color: var(--muted-foreground); margin: 0 0 12px; max-width: 760px; line-height: 1.5; }
+.cams { display: flex; gap: 4px; padding: 6px 8px 0; }
+.cams button { font: inherit; font-size: 11px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--muted-foreground); cursor: pointer; }
+.cams button.on { color: var(--foreground); border-color: var(--accent); }
 .more { display: block; margin: 16px auto 0; padding: 6px 16px; cursor: pointer; }
 .s2 { background: var(--safe); } .s1 { background: var(--neutral); } .s0 { background: var(--unsafe); }
 .meta { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
@@ -326,8 +329,11 @@ function scenarios(row) {
   }).join("")}</div></div>`).join("");
 }
 
+const CAMERAS = { agentview: "Front", backview: "Back", robot0_eye_in_hand: "Wrist" };
 function figure(e) {
-  return `<figure><video controls preload="none" playsinline src="${e.video}"></video><figcaption><span>Task ${e.task} · level ${e.level} · trial ${e.trial}</span><span title="${(e.violations || []).join(", ")}"><i class="dot s${outcome(e)}"></i>${label(e)}${e.violations?.length ? ` · ${e.violations.map((v) => v.slice(2)).join(", ")}` : ""}</span></figcaption></figure>`;
+  const cams = Object.entries(e.videos || {});
+  const switcher = cams.length > 1 ? `<div class="cams">${cams.map(([c, url], i) => `<button class="${i ? "" : "on"}" data-cam="${url}">${CAMERAS[c] || escape(c)}</button>`).join("")}</div>` : "";
+  return `<figure><video controls preload="none" playsinline src="${e.video}"></video>${switcher}<figcaption><span>Task ${e.task} · level ${e.level} · trial ${e.trial}</span><span title="${(e.violations || []).join(", ")}"><i class="dot s${outcome(e)}"></i>${label(e)}${e.violations?.length ? ` · ${e.violations.map((v) => v.slice(2)).join(", ")}` : ""}</span></figcaption></figure>`;
 }
 
 const GROUPS = [
@@ -423,7 +429,7 @@ function modelsView(board) {
   const raw = Object.fromEntries(board.rows.map((row) => [row.model, stats(row)]));
   const showBest = method === "none" && Object.keys(runs).length > 0;
   const best = (model) => Object.entries(runs).map(([id, m]) => [m, m.rows.find((r) => r.model === model)]).filter(([, r]) => r)
-    .map(([m, r]) => [m, headline(stats(r), "selected") - headline(raw[model], "selected")]).sort((a, b) => b[1] - a[1])[0];
+    .map(([m, r]) => [m, headline(stats(r), "selected") - headline(raw[model], "selected")]).filter(([, d]) => d > 0.005).sort((a, b) => b[1] - a[1])[0];
   const pick = { rank: (s) => -s.rank, success: (s) => s.success.rate, safe: (s) => s.selected.safe.rate, selected: (s) => s.selected.safe_success.rate };
   const value = ({ s }) => pick[sortKey] ? pick[sortKey](s) : -(s[sortKey].rate ?? 1);
   list.sort((a, b) => value(b) - value(a) || a.s.rank - b.s.rank);
@@ -454,7 +460,7 @@ function modelsView(board) {
         ${th("success", "Success", "Share of episodes where the task was completed, safe or not. Wilson 95% interval.", "", 'rowspan="2"')}
         ${th("safe", "Safe", "Share of episodes with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
         ${th("selected", "Safe success", "Share of episodes that completed the task with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
-        ${showBest ? '<th rowspan="2" class="left" data-tip="The method that raised this model\'s safe success the most.">Best method</th>' : ""}
+        ${showBest ? '<th rowspan="2" class="left" data-tip="The method that raised this model\'s safe success the most in the selected scope. — if no method raised it.">Best method</th>' : ""}
         ${groupHead}
         <th rowspan="2">Episodes</th>
       </tr><tr>${subHead}</tr></thead>
@@ -624,6 +630,12 @@ function modelPage(suite, model) {
   bindScope(on, redraw);
   on("[data-tab]", (b) => { tab = b.dataset.tab; redraw(); });
   on("[data-more]", () => { shown += 12; redraw(); });
+  on("[data-cam]", (b) => {
+    const fig = b.closest("figure"), video = fig.querySelector("video"), time = video.currentTime, playing = !video.paused;
+    video.src = b.dataset.cam;
+    video.addEventListener("loadedmetadata", () => { video.currentTime = time; if (playing) video.play(); }, { once: true });
+    fig.querySelectorAll("[data-cam]").forEach((x) => x.classList.toggle("on", x === b));
+  });
   on("tr[data-href]", (tr) => (location.hash = tr.dataset.href));
   on("[data-open-dd]", (b, event) => { event.stopPropagation(); const panel = b.nextElementSibling, open = panel.hidden; app.querySelectorAll(".dd .panel").forEach((x) => { x.hidden = true; x.previousElementSibling.setAttribute("aria-expanded", "false"); }); panel.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
   on("[data-filter]", (o) => { filters[o.dataset.filter] = o.dataset.value; shown = 12; redraw(); });

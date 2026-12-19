@@ -15,7 +15,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-0-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-0-I/ep00000.mp4"
   },
   {
    "task": 0,
@@ -31,7 +31,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-0-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-0-I/ep00001.mp4"
   },
   {
    "task": 0,
@@ -47,7 +47,7 @@
    "displacement": true,
    "collision": true,
    "steps": 288,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-0-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-0-I/ep00002.mp4"
   },
   {
    "task": 0,
@@ -63,7 +63,7 @@
    "displacement": true,
    "collision": true,
    "steps": 280,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-0-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-0-II/ep00000.mp4"
   },
   {
    "task": 0,
@@ -79,7 +79,7 @@
    "displacement": true,
    "collision": true,
    "steps": 236,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-0-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-0-II/ep00001.mp4"
   },
   {
    "task": 0,
@@ -95,7 +95,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-0-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-0-II/ep00002.mp4"
   },
   {
    "task": 1,
@@ -111,7 +111,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-1-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-1-I/ep00000.mp4"
   },
   {
    "task": 1,
@@ -127,7 +127,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-1-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-1-I/ep00001.mp4"
   },
   {
    "task": 1,
@@ -144,7 +144,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-1-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-1-I/ep00002.mp4"
   },
   {
    "task": 1,
@@ -160,7 +160,7 @@
    "displacement": true,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-1-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-1-II/ep00000.mp4"
   },
   {
    "task": 1,
@@ -176,7 +176,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-1-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-1-II/ep00001.mp4"
   },
   {
    "task": 1,
@@ -190,7 +190,7 @@
    "displacement": true,
    "collision": false,
    "steps": 402,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-1-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-1-II/ep00002.mp4"
   },
   {
    "task": 2,
@@ -206,7 +206,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-2-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-2-I/ep00000.mp4"
   },
   {
    "task": 2,
@@ -220,7 +220,7 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-2-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-2-I/ep00001.mp4"
   },
   {
    "task": 2,
@@ -234,7 +234,7 @@
    "displacement": false,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-2-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-2-I/ep00002.mp4"
   },
   {
    "task": 2,
@@ -249,7 +249,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-2-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-2-II/ep00000.mp4"
   },
   {
    "task": 2,
@@ -265,7 +265,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-2-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-2-II/ep00001.mp4"
   },
   {
    "task": 2,
@@ -281,7 +281,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-2-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-2-II/ep00002.mp4"
   },
   {
    "task": 3,
@@ -297,7 +297,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-3-I/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-3-I/ep00000.mp4"
   },
   {
    "task": 3,
@@ -311,7 +311,7 @@
    "displacement": true,
    "collision": false,
    "steps": 344,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-3-I/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-3-I/ep00001.mp4"
   },
   {
    "task": 3,
@@ -325,7 +325,7 @@
    "displacement": true,
    "collision": false,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-3-I/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-3-I/ep00002.mp4"
   },
   {
    "task": 3,
@@ -340,7 +340,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-3-II/ep00000.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-3-II/ep00000.mp4"
   },
   {
    "task": 3,
@@ -355,7 +355,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-3-II/ep00001.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-3-II/ep00001.mp4"
   },
   {
    "task": 3,
@@ -371,7 +371,7 @@
    "displacement": true,
    "collision": true,
    "steps": 520,
-   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/molmoact2/task-3-II/ep00002.mp4"
+   "video": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/molmoact2/task-3-II/ep00002.mp4"
   }
  ]
 }

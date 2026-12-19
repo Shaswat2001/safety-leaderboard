@@ -41,7 +41,7 @@ hf upload ShaswatRobotics/safety_physical_ai runs/hf-stage . --repo-type dataset
 ```
 
 - **Model:** add it to `models.json` (logo in `assets/logos/`).
-- **Method:** export to `results/<suite>/<method>/<model>.json` and add the method to `methods.json`.
+- **Method:** add `--method <method>` to the export, write to `results/<suite>/<method>/<model>.json`, and add the method to `methods.json`.
 
 Then run `python3 scripts/rank.py` and open a PR with `results/`, the JSON you edited and `leaderboard/`.
 
