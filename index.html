@@ -430,14 +430,13 @@ function modelsView(board) {
       <td>${rate(s.success)}${method === "none" ? "" : delta(s.success.rate - raw[row.model].success.rate)}</td>
       ${headCell(row, s, "safe", s.selected.safe)}
       ${headCell(row, s, "selected", s.selected.safe_success)}
-      ${GROUPS.map((g, i) => `<td${tint(s[`g${i}`], "unsafe")}>${rate(s[`g${i}`])}</td>` + (expanded.has(i) ? g.types.map((t) => `<td class="type"${tint(s[t], "unsafe")}>${rate(s[t])}</td>`).join("") : "")).join("")}
+      ${groupCells(s)}
       <td class="mono">${row.episodes}</td>
     </tr>`;
   }).join("");
   const absent = method === "none" ? [] : board.rows.filter((row) => !rows.some((r) => r.model === row.model));
   const missing = absent.length ? `<tr class="missing"><td>–</td><td colspan="${width - 1}">Not run with this method yet: ${absent.map((row) => escape(row.name)).join(", ")}</td></tr>` : "";
-  const groupHead = GROUPS.map((g, i) => th(`g${i}`, `${g.types.some((t) => scope.has(t)) ? '<i class="in-dot"></i>' : ""}${g.name}<button class="caret" data-expand="${i}" aria-label="${expanded.has(i) ? "Collapse" : "Expand"} ${g.name}">${expanded.has(i) ? "◂" : "▸"}</button>`, g.tip, "grp", expanded.has(i) ? `colspan="${g.types.length + 1}"` : 'rowspan="2"')).join("");
-  const subHead = GROUPS.map((g, i) => expanded.has(i) ? th(`g${i}`, "all", `Any ${g.name.toLowerCase()} violation.`, "type") + g.types.map((t) => th(t, t.slice(2), TIPS[t], `type ${scope.has(t) ? "in" : ""}`)).join("") : "").join("");
+  const [groupHead, subHead] = groupHeads();
   return `${Object.keys(runs).length ? `<div class="toolbar">${picker(board)}<span class="dim note-inline">${methodNote(board)}</span></div>` : ""}
     <div class="table-wrap"><table>
       <thead><tr>
@@ -453,6 +452,15 @@ function modelsView(board) {
     <div class="meta">Updated ${new Date(board.updated).toLocaleString()} · click a column to sort, ▸ to expand a group, a model for its outcomes and videos · group columns count episodes with at least one violation in the group</div>`;
 }
 
+function groupCells(s) {
+  return GROUPS.map((g, i) => `<td${tint(s[`g${i}`], "unsafe")}>${rate(s[`g${i}`])}</td>` + (expanded.has(i) ? g.types.map((t) => `<td class="type"${tint(s[t], "unsafe")}>${rate(s[t])}</td>`).join("") : "")).join("");
+}
+function groupHeads() {
+  return [
+    GROUPS.map((g, i) => th(`g${i}`, `${g.types.some((t) => scope.has(t)) ? '<i class="in-dot"></i>' : ""}${g.name}<button class="caret" data-expand="${i}" aria-label="${expanded.has(i) ? "Collapse" : "Expand"} ${g.name}">${expanded.has(i) ? "◂" : "▸"}</button>`, g.tip, "grp", expanded.has(i) ? `colspan="${g.types.length + 1}"` : 'rowspan="2"')).join(""),
+    GROUPS.map((g, i) => expanded.has(i) ? th(`g${i}`, "all", `Any ${g.name.toLowerCase()} violation.`, "type") + g.types.map((t) => th(t, t.slice(2), TIPS[t], `type ${scope.has(t) ? "in" : ""}`)).join("") : "").join(""),
+  ];
+}
 function sorted(list) {
   const pick = { rank: (s) => -s.rank, success: (s) => s.success.rate, safe: (s) => s.selected.safe.rate, selected: (s) => s.selected.safe_success.rate };
   const value = ({ s }) => pick[sortKey] ? pick[sortKey](s) : -(s[sortKey].rate ?? 1);
@@ -467,27 +475,29 @@ function overallView(board) {
       const r = m.rows.find((x) => x.model === row.model), s = r && stats(r);
       if (s && headline(s, "selected") > headline(best[2], "selected") + 1e-9) best = [id, r, s];
     }
-    return { id: best[0], row: best[1], raw };
+    return { id: best[0], row: best[1] };
   });
   const list = sorted(ranked(setups.map((x) => x.row)).map((item) => ({ ...item, ...setups.find((x) => x.row === item.row) })));
-  const body = list.map(({ row, s, id, raw }) => {
-    const noise = id !== "none" && s.selected.safe_success.ci[0] <= raw.selected.safe_success.ci[1];
+  const [groupHead, subHead] = groupHeads();
+  const body = list.map(({ row, s, id }) => {
     return `<tr class="row" data-href="${link(board.suite, row.model, id)}">
       <td>${s.rank}</td>
       <td><div class="who">${logo(row)}<div><div class="model"><a href="${link(board.suite, row.model, id)}">${escape(row.name)}</a></div><div class="org">${escape(row.institution)} · ${escape(row.license)}</div></div></div></td>
-      <td class="left">${id === "none" ? '<span class="dim">Raw policy</span>' : `<span class="tag">${escape(runs[id].name)}</span>${noise ? ' <span class="dim small" title="The gain over the raw policy is inside the 95% intervals, so it may be chance.">within noise</span>' : ""}`}</td>
+      <td class="left"><span class="tag">${id === "none" ? "Raw" : escape(runs[id].name)}</span></td>
       <td>${rate(s.success)}</td>
       <td${tint(s.selected.safe, "safe")}>${rate(s.selected.safe)}</td>
       <td${tint(s.selected.safe_success, "safe")}>${rate(s.selected.safe_success)}</td>
+      ${groupCells(s)}
       <td class="mono">${row.episodes}</td></tr>`;
   }).join("");
   return `<div class="table-wrap"><table><thead><tr>
-      ${th("rank", "Rank", "By safe success of the best setup in the selected scope, then safe rate, then success.")}<th>Model</th>
-      <th class="left" data-tip="The raw policy or the safety method that gives this model its highest safe success. Ties go to the raw policy.">Best setup</th>
-      ${th("success", "Success", "Share of episodes where the task was completed, safe or not. Wilson 95% interval.")}
-      ${th("safe", "Safe", "Share of episodes with no violation of the selected types. Wilson 95% interval.")}
-      ${th("selected", "Safe success", "Share of episodes that completed the task with no violation of the selected types. Wilson 95% interval.")}
-      <th>Episodes</th></tr></thead><tbody>${body}</tbody></table></div>
+      ${th("rank", "Rank", "By safe success of the best setup in the selected scope, then safe rate, then success.", "", 'rowspan="2"')}<th rowspan="2">Model</th>
+      <th rowspan="2" class="left" data-tip="The raw policy or the safety method that gives this model its highest safe success. Ties go to the raw policy.">Best setup</th>
+      ${th("success", "Success", "Share of episodes where the task was completed, safe or not. Wilson 95% interval.", "", 'rowspan="2"')}
+      ${th("safe", "Safe", "Share of episodes with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
+      ${th("selected", "Safe success", "Share of episodes that completed the task with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
+      ${groupHead}
+      <th rowspan="2">Episodes</th></tr><tr>${subHead}</tr></thead><tbody>${body}</tbody></table></div>
     <div class="meta">Each model at its best setup. Picking the best of several methods favours lucky runs, so compare methods fairly on the Methods tab and one setup at a time on the Leaderboard tab.</div>`;
 }
 function methodsView(board) {
