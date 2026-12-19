@@ -197,9 +197,10 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .track { flex: 1; height: 8px; border-radius: 4px; background: var(--background-tertiary); overflow: hidden; }
 .track i { display: block; height: 100%; border-radius: 4px; }
 .more { font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--foreground); }
-.toolbar label { display: inline-flex; align-items: center; gap: 6px; }
-.toolbar select { font: inherit; font-size: 13px; padding: 4px 28px 4px 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--foreground); cursor: pointer; appearance: none; -webkit-appearance: none; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center / 10px 6px; }
-.toolbar select:hover, .toolbar select:focus-visible { border-color: var(--accent); outline: none; }
+.dd > button { min-width: 0; font-size: 13px; padding: 4px 12px; border-color: var(--border); border-radius: 6px; }
+.dd > button:hover, .dd > button[aria-expanded="true"] { border-color: var(--accent); }
+.dd .panel { width: auto; min-width: 100%; max-height: 300px; padding: 4px; }
+.dd .opt { grid-template-columns: 1fr; white-space: nowrap; }
 .mnote { font-size: 13px; color: var(--muted-foreground); margin: 0 0 12px; max-width: 760px; line-height: 1.5; }
 .more { display: block; margin: 16px auto 0; padding: 6px 16px; cursor: pointer; }
 .s2 { background: var(--safe); } .s1 { background: var(--neutral); } .s0 { background: var(--unsafe); }
@@ -590,7 +591,10 @@ function mediaPane(row) {
   const keep = (e) => e.video && (filters.task === "all" || String(e.task) === filters.task) && (filters.level === "all" || e.level === filters.level) && (filters.outcome === "all" || String(outcome(e)) === filters.outcome);
   const eps = row.scenarios.filter(keep).sort((a, b) => a.task - b.task || a.level.localeCompare(b.level) || a.trial - b.trial);
   const distinct = (key) => [...new Set(row.scenarios.map((e) => String(e[key])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  const select = (key, name, options) => `<label class="dim">${name} <select data-filter="${key}">${[["all", "All"], ...options].map(([v, n]) => `<option value="${v}" ${filters[key] === v ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+  const select = (key, name, options) => {
+    const all = [["all", "All"], ...options];
+    return `<div class="picker dd"><button data-open-dd aria-expanded="false"><span><span class="dim">${name}</span>&nbsp; ${all.find(([v]) => v === filters[key])[1]}</span><span class="dim">▾</span></button><div class="panel" hidden>${all.map(([v, n]) => `<div class="opt ${filters[key] === v ? "on" : ""}" data-filter="${key}" data-value="${v}">${n}</div>`).join("")}</div></div>`;
+  };
   return `<div class="toolbar">${select("task", "Task", distinct("task").map((v) => [v, `Task ${v}`]))}${select("level", "Level", distinct("level").map((v) => [v, v]))}${select("outcome", "Outcome", [["2", "Safe success"], ["1", "Safe failure"], ["0", "Unsafe"]])}<span class="dim">${eps.length} episodes</span></div>
     <div class="media">${eps.slice(0, shown).map(figure).join("") || '<p class="dim">No videos match.</p>'}</div>
     ${eps.length > shown ? `<button class="more" data-more>Show more (${eps.length - shown} left)</button>` : ""}`;
@@ -621,7 +625,8 @@ function modelPage(suite, model) {
   on("[data-tab]", (b) => { tab = b.dataset.tab; redraw(); });
   on("[data-more]", () => { shown += 12; redraw(); });
   on("tr[data-href]", (tr) => (location.hash = tr.dataset.href));
-  app.querySelectorAll("[data-filter]").forEach((el) => el.addEventListener("change", () => { filters[el.dataset.filter] = el.value; shown = 12; redraw(); }));
+  on("[data-open-dd]", (b, event) => { event.stopPropagation(); const panel = b.nextElementSibling, open = panel.hidden; app.querySelectorAll(".dd .panel").forEach((x) => { x.hidden = true; x.previousElementSibling.setAttribute("aria-expanded", "false"); }); panel.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
+  on("[data-filter]", (o) => { filters[o.dataset.filter] = o.dataset.value; shown = 12; redraw(); });
 }
 function mountMesh(root) {
   const fitEl = root.querySelector(".om-fit"), stageEl = root.querySelector(".om-stage"), hubEl = root.querySelector(".om-hub");
@@ -801,6 +806,7 @@ function route() {
   window.scrollTo(0, 0);
 }
 
+document.addEventListener("click", (event) => { if (!event.target.closest(".picker")) app.querySelectorAll(".picker .panel").forEach((panel) => (panel.hidden = true)); });
 document.getElementById("theme").addEventListener("click", () => {
   const root = document.documentElement;
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
