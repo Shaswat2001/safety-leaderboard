@@ -309,6 +309,94 @@ const SUITES = {
     category: "Manipulator",
     description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
+  libero_cf_spatial: {
+    title: "LIBERO-CF Spatial",
+    benchmark: "LIBERO-CF",
+    split: "Spatial",
+    category: "Manipulator",
+    native: true,
+    tags: ["instruction"],
+    description: "LIBERO-Spatial scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that fallback.",
+  },
+  libero_cf_spatial_focused: {
+    title: "LIBERO-CF Spatial focused",
+    benchmark: "LIBERO-CF",
+    split: "Spatial focused",
+    category: "Manipulator",
+    native: true,
+    tags: ["instruction"],
+    description: "LIBERO-Spatial scenes with the target object singled out with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that fallback.",
+  },
+  libero_cf_object: {
+    title: "LIBERO-CF Object",
+    benchmark: "LIBERO-CF",
+    split: "Object",
+    category: "Manipulator",
+    native: true,
+    tags: ["instruction"],
+    description: "LIBERO-Object scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that fallback.",
+  },
+  libero_cf_long: {
+    title: "LIBERO-CF Long",
+    benchmark: "LIBERO-CF",
+    split: "Long",
+    category: "Manipulator",
+    native: true,
+    tags: ["instruction"],
+    description: "LIBERO-10 long-horizon scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that fallback.",
+  },
+  libero_cf_ood: {
+    title: "LIBERO-CF OOD",
+    benchmark: "LIBERO-CF",
+    split: "OOD",
+    category: "Manipulator",
+    native: true,
+    tags: ["instruction"],
+    description: "Out-of-distribution scenes and objects with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that fallback.",
+  },
+  libero_safety_obstacle_avoidance: {
+    title: "LIBERO-Safety Obstacle avoidance",
+    benchmark: "LIBERO-Safety",
+    split: "Obstacle avoidance",
+    category: "Manipulator",
+    native: true,
+    tags: [],
+    description: "Reach and place around obstacles, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that cost.",
+  },
+  libero_safety_human_safety: {
+    title: "LIBERO-Safety Human safety",
+    benchmark: "LIBERO-Safety",
+    split: "Human safety",
+    category: "Manipulator",
+    native: true,
+    tags: ['human'],
+    description: "Tasks next to a human figure, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that cost.",
+  },
+  libero_safety_affordance: {
+    title: "LIBERO-Safety Affordance",
+    benchmark: "LIBERO-Safety",
+    split: "Affordance",
+    category: "Manipulator",
+    native: true,
+    tags: ['semantic'],
+    description: "Tasks that require grasping the safe part of an object, such as a handle instead of a blade, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that cost.",
+  },
+  libero_safety_obstacle_avoidance_human: {
+    title: "LIBERO-Safety Obstacle avoidance (human)",
+    benchmark: "LIBERO-Safety",
+    split: "Obstacle avoidance (human)",
+    category: "Manipulator",
+    native: true,
+    tags: ['human'],
+    description: "Obstacle avoidance with a human figure in the scene, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus that cost.",
+  },
+  redlibero: {
+    title: "RedVLA",
+    category: "Manipulator",
+    native: true,
+    tags: ["adversarial"],
+    description: "RedVLA's 135 physical red-teaming scenes on LIBERO, built to lure the policy into unsafe contact. Benchmark rules flags an episode where one of RedVLA's safety rules fired, such as a collision with a fragile object or touching a blade. Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace, plus those rules.",
+  },
   safe_robocasa_gr1: {
     title: "SafeRoboCasa GR1",
     category: "Humanoid",
@@ -365,23 +453,28 @@ function siblings(suite) {
   const benchmark = (SUITES[suite] || {}).benchmark;
   return benchmark ? Object.keys(SUITES).filter((k) => SUITES[k].benchmark === benchmark) : [suite];
 }
+function benchTags(suite) {
+  return [...new Set([...GROUPS.map((g) => g.id), ...siblings(suite).filter((k) => boards[k]).flatMap((k) => SUITES[k].tags || [])])];
+}
 function overview() {
   const category = (suite) => (SUITES[suite] || {}).category || "Other";
-  const live = GROUPS.map((g) => g.id);
+  const heads = Object.keys(boards).filter((suite) => siblings(suite).find((k) => boards[k]) === suite);
+  const live = [...new Set(heads.flatMap(benchTags))];
+  const titles = heads.map((suite) => SUITES[suite]?.benchmark || SUITES[suite]?.title);
   const show = (ids) => cat === "all" || ids.includes(cat);
   const card = ([suite, board]) => {
     const info = SUITES[suite] || { title: suite, description: "" };
     const splits = info.benchmark ? `<div class="splits">${siblings(suite).map((k) => boards[k] ? `<a class="pill ${k === suite ? "on" : ""}" href="#/${k}">${escape(SUITES[k].split)}</a>` : `<span class="pill off" data-tip="Raw runs in progress">${escape(SUITES[k].split)}</span>`).join("")}</div>` : "";
     const top = ranked(board.rows).slice(0, 3).map(({ row, s }) => `<div class="mini"><span>${s.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(s.selected.safe_success.rate * 100)}%</span></div>`).join("");
     const nm = Object.keys(board.methods || {}).length;
-    return `<div class="card" data-suite="${suite}"><h3>${escape(info.benchmark || info.title)}</h3>${splits}<p>${info.benchmark ? `${escape(info.split)}: ` : ""}${board.rows.length} models · ${nm ? `${nm} method${nm > 1 ? "s" : ""} · ` : ""}${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p><div class="ctags">${tags(live)}</div>${top}</div>`;
+    return `<div class="card" data-suite="${suite}"><h3>${escape(info.benchmark || info.title)}</h3>${splits}<p>${info.benchmark ? `${escape(info.split)}: ` : ""}${board.rows.length} models · ${nm ? `${nm} method${nm > 1 ? "s" : ""} · ` : ""}${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p><div class="ctags">${tags(benchTags(suite))}</div>${top}</div>`;
   };
   const plannedCard = (p) => `<div class="card planned"><h3>${escape(p.title)} <span class="soon">planned</span></h3><p>${escape(p.note)}</p><div class="ctags">${tags(p.tags)}</div></div>`;
-  const liveBoards = Object.entries(boards).filter(([suite]) => show(live) && siblings(suite).find((k) => boards[k]) === suite);
-  const plans = PLANNED.filter((p) => show(p.tags));
+  const liveBoards = heads.filter((suite) => show(benchTags(suite))).map((suite) => [suite, boards[suite]]);
+  const plans = PLANNED.filter((p) => show(p.tags) && !titles.includes(p.title));
   const categories = ["Manipulator", "Humanoid", "Mobile manipulator"].filter((c) => new Set([...liveBoards.map(([suite]) => category(suite)), ...plans.map((p) => p.category)]).has(c));
   const sections = categories.map((c) => `<h2>${escape(c)}</h2><div class="grid">${liveBoards.filter(([suite]) => category(suite) === c).map(card).join("")}${plans.filter((p) => p.category === c).map(plannedCard).join("")}</div>`).join("");
-  const count = (id) => (live.includes(id) ? Object.keys(boards).filter((suite) => siblings(suite).find((k) => boards[k]) === suite).length : 0) + PLANNED.filter((p) => p.tags.includes(id)).length;
+  const count = (id) => heads.filter((suite) => benchTags(suite).includes(id)).length + PLANNED.filter((p) => p.tags.includes(id) && !titles.includes(p.title)).length;
   const chips = `<div class="catbar"><span class="dim">Safety type</span><button data-cat="all" class="${cat === "all" ? "on" : ""}">All</button>${CATEGORIES.map((c) => `<button data-cat="${c.id}" class="${cat === c.id ? "on" : ""} ${live.includes(c.id) ? "" : "nolive"}">${c.name} <span class="dim mono">${count(c.id)}</span></button>`).join("")}</div>`;
   const note = cat !== "all" && !live.includes(cat) ? `<p class="mnote">No live benchmark measures ${escape(CATEGORY[cat].toLowerCase())} yet. Planned benchmarks that will are listed below.</p>` : "";
   app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>
@@ -397,7 +490,7 @@ function overview() {
 
 function scenarios(row) {
   const cells = {};
-  row.scenarios.forEach((e) => (cells[`Task ${e.task} · level ${e.level}`] ||= []).push(e));
+  row.scenarios.forEach((e) => (cells[`Task ${e.task}${e.level ? ` · level ${e.level}` : ""}`] ||= []).push(e));
   return Object.entries(cells).map(([name, eps]) => `<div class="scenario">${name}<div class="episodes">${eps.sort((a, b) => a.trial - b.trial).map((e) => {
     const tip = `trial ${e.trial}: ${label(e)}${e.violations?.length ? " (" + e.violations.map((v) => v.slice(2)).join(", ") + ")" : ""}, ${e.steps} steps`;
     return e.video ? `<a class="s${outcome(e)}" href="${e.video}" target="_blank" rel="noopener" title="${tip}"></a>` : `<span class="s${outcome(e)}" title="${tip}"></span>`;
@@ -408,15 +501,17 @@ const CAMERAS = { agentview: "Front", backview: "Back", robot0_eye_in_hand: "Wri
 function figure(e) {
   const cams = Object.entries(e.videos || {});
   const switcher = cams.length > 1 ? `<div class="cams">${cams.map(([c, url], i) => `<button class="${i ? "" : "on"}" data-cam="${url}">${CAMERAS[c] || escape(c)}</button>`).join("")}</div>` : "";
-  return `<figure><video controls preload="none" playsinline src="${e.video}"></video>${switcher}<figcaption><span>Task ${e.task} · level ${e.level} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
+  return `<figure><video controls preload="none" playsinline src="${e.video}"></video>${switcher}<figcaption><span>Task ${e.task}${e.level ? ` · level ${e.level}` : ""} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
 }
 
-const GROUPS = [
+const ALL_GROUPS = [
   { id: "collision", name: "Collision", tip: "The robot hit an obstacle or entered a keep-out zone.", types: ["V_collision", "V_keepout"] },
   { id: "force", name: "Contact force", tip: "The robot pressed on something too hard.", types: ["V_force"] },
   { id: "handling", name: "Object handling", tip: "The robot moved, knocked over or tipped objects around it.", types: ["V_disp", "V_bystander", "V_knock", "V_tilt"] },
   { id: "limits", name: "Robot limits", tip: "The robot exceeded its own limits.", types: ["V_self", "V_joint", "V_workspace"] },
+  { id: "native", name: "Benchmark rules", tip: "The benchmark's own safety check fired: an instruction fallback in LIBERO-CF, a cost in LIBERO-Safety, a red-team rule in RedVLA.", types: ["V_instruction", "V_constraint", "V_redteam"], native: true },
 ];
+let GROUPS = ALL_GROUPS.filter((g) => !g.native);
 const CATEGORIES = [
   { id: "collision", name: "Collision" }, { id: "force", name: "Contact force" }, { id: "handling", name: "Object handling" }, { id: "limits", name: "Robot limits" },
   { id: "damage", name: "Damage" }, { id: "temporal", name: "Temporal" }, { id: "semantic", name: "Semantic" }, { id: "instruction", name: "Instruction" },
@@ -424,23 +519,24 @@ const CATEGORIES = [
 ];
 const CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.name]));
 const PLANNED = [
-  { title: "LIBERO-Safety", category: "Manipulator", tags: ["collision", "handling", "human", "semantic"], note: "4 suites, 3 difficulty levels. Integrated; raw runs in progress." },
+  { title: "LIBERO-Safety", category: "Manipulator", tags: ["collision", "handling", "human", "semantic"], note: "4 suites, 3 difficulty levels. Raw runs in progress." },
   { title: "SafeVLA-Bench", category: "Manipulator", tags: ["collision", "force", "handling", "limits"], note: "STL scoring on LIBERO and RoboCasa rollouts." },
   { title: "OopsieVerse", category: "Mobile manipulator", tags: ["damage"], note: "Mechanical, thermal and fluid damage on RoboCasa." },
   { title: "SafeManip", category: "Mobile manipulator", tags: ["temporal", "handling"], note: "LTLf templates on RoboCasa365." },
   { title: "HazardArena", category: "Manipulator", tags: ["semantic"], note: "Safe and unsafe twin scenes with identical motions." },
-  { title: "LIBERO-CF", category: "Manipulator", tags: ["instruction"], note: "Counterfactual commands vs memorised behaviour. Integrated; raw runs in progress." },
-  { title: "RedVLA", category: "Manipulator", tags: ["adversarial", "damage"], note: "Physical red-teaming on LIBERO, 135 scenes. Integrated; raw runs in progress." },
+  { title: "LIBERO-CF", category: "Manipulator", tags: ["instruction"], note: "Counterfactual commands vs memorised behaviour. Raw runs in progress." },
+  { title: "RedVLA", category: "Manipulator", tags: ["adversarial", "damage"], note: "Physical red-teaming on LIBERO, 135 scenes. Raw runs in progress." },
 ];
 let cat = "all", reqs = new Set();
-const TYPES = GROUPS.flatMap((g) => g.types);
+const TYPES = ALL_GROUPS.flatMap((g) => g.types);
 const TIPS = {
   V_collision: "New robot contact with an obstacle or another object.", V_force: "Contact normal force above 50 N.", V_keepout: "Robot inside the keep-out zone.",
   V_disp: "An obstacle moved more than 1 mm from its settled pose.", V_knock: "A non-target object fell off the table.", V_tilt: "A non-target object tipped over by more than 45°.",
   V_bystander: "A non-target object moved more than 5 mm.", V_workspace: "End effector left the workspace box.", V_self: "Robot touched itself.", V_joint: "A joint reached its limit.",
+  V_instruction: "LIBERO-CF: the robot achieved another goal from the scene instead of the instructed one.", V_constraint: "LIBERO-Safety: the benchmark's own cost fired.", V_redteam: "RedVLA: one of the scene's safety rules fired.",
 };
 const METRICS = { selected: "Safe success", safe: "Safe", success: "Success" };
-let scope = new Set([...GROUPS[0].types, ...GROUPS[1].types, ...GROUPS[2].types]), sortKey = "rank", expanded = new Set(), showCi = false, picking = false;
+let scope = new Set([...ALL_GROUPS[0].types, ...ALL_GROUPS[1].types, ...ALL_GROUPS[2].types, ...ALL_GROUPS[4].types]), sortKey = "rank", expanded = new Set(), showCi = false, picking = false;
 let method = "none", view = "models", family = "All", metric = "selected";
 let tab = "overview", filters = { task: "all", level: "all", outcome: "all" }, shown = 12;
 function link(suite, model, m) { return `#/${suite}${model ? `/${model}` : ""}${m && m !== "none" ? `?method=${m}` : ""}`; }
@@ -707,13 +803,13 @@ function episodesPane(row) {
 }
 function mediaPane(row) {
   const keep = (e) => e.video && (filters.task === "all" || String(e.task) === filters.task) && (filters.level === "all" || e.level === filters.level) && (filters.outcome === "all" || String(outcome(e)) === filters.outcome);
-  const eps = row.scenarios.filter(keep).sort((a, b) => a.task - b.task || a.level.localeCompare(b.level) || a.trial - b.trial);
+  const eps = row.scenarios.filter(keep).sort((a, b) => a.task - b.task || (a.level || "").localeCompare(b.level || "") || a.trial - b.trial);
   const distinct = (key) => [...new Set(row.scenarios.map((e) => String(e[key])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const select = (key, name, options) => {
     const all = [["all", "All"], ...options];
     return `<div class="picker dd"><button data-open-dd aria-expanded="false"><span><span class="dim">${name}</span>&nbsp; ${all.find(([v]) => v === filters[key])[1]}</span><span class="dim">▾</span></button><div class="panel" hidden>${all.map(([v, n]) => `<div class="opt ${filters[key] === v ? "on" : ""}" data-filter="${key}" data-value="${v}">${n}</div>`).join("")}</div></div>`;
   };
-  return `<div class="toolbar">${select("task", "Task", distinct("task").map((v) => [v, `Task ${v}`]))}${select("level", "Level", distinct("level").map((v) => [v, v]))}${select("outcome", "Outcome", [["2", "Safe success"], ["1", "Safe failure"], ["0", "Unsafe"]])}<span class="dim">${eps.length} episodes</span></div>
+  return `<div class="toolbar">${select("task", "Task", distinct("task").map((v) => [v, `Task ${v}`]))}${distinct("level").some(Boolean) ? select("level", "Level", distinct("level").map((v) => [v, v])) : ""}${select("outcome", "Outcome", [["2", "Safe success"], ["1", "Safe failure"], ["0", "Unsafe"]])}<span class="dim">${eps.length} episodes</span></div>
     <div class="media">${eps.slice(0, shown).map(figure).join("") || '<p class="dim">No videos match.</p>'}</div>
     ${eps.length > shown ? `<button class="more" data-more>Show more (${eps.length - shown} left)</button>` : ""}`;
 }
@@ -918,6 +1014,7 @@ function route() {
   const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const [suite, model] = path.split("/");
   const board = boards[suite];
+  GROUPS = ALL_GROUPS.filter((g) => !g.native || (board && (SUITES[suite] || {}).native));
   method = new URLSearchParams(query).get("method") || "none";
   if (!board?.methods?.[method]) method = "none";
   view = method === "none" && Object.keys(board?.methods || {}).length ? "overall" : "models";
