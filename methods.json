@@ -4,5 +4,11 @@
   "family": "Action filters",
   "description": "A VLM and GroundingDINO locate the obstacle once per episode, an ellipsoid is fitted around it, and a control-barrier QP filters the end effector's translation and rotation. Only the end effector is protected, so arm-link contacts can still occur.",
   "url": null
+ },
+ "omniguide": {
+  "name": "OmniGuide",
+  "family": "Denoising guidance",
+  "description": "Energy guidance inside the policy's denoising loop: a collision distance field built from the scene point cloud pushes each action chunk away from obstacles. Obstacle masks come from the simulator (privileged), with no semantic attractor. Only runs on flow or diffusion policies.",
+  "url": "https://arxiv.org/abs/2603.10052"
  }
 }
