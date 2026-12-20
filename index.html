@@ -429,30 +429,6 @@ function groupDelta(board, id, i) {
 }
 function tags(ids, extra = "") { return ids.map((t) => `<span class="ctag ${t === cat ? "on" : ""}" ${extra}>${escape(CATEGORY[t] || t)}</span>`).join(""); }
 function reqTags(m) { return (m.requires || []).map((r) => `<span class="rtag">${escape(r)}</span>`).join(""); }
-function methodTable() {
-  const all = {};
-  for (const [suite, board] of Object.entries(boards)) for (const [id, m] of Object.entries(board.methods || {})) (all[id] ||= { m, boards: [] }).boards.push(suite);
-  const keep = ([, { m }]) => (!reqs.has("blackbox") || (m.requires || []).includes("Black-box")) && (!reqs.has("privileged") || !(m.requires || []).includes("Privileged sim info")) && (cat === "all" || !reqs.has("targeted") || (m.targets || []).includes(cat));
-  const live = GROUPS.map((g) => g.id), missing = CATEGORIES.filter((c) => !live.includes(c.id));
-  const avg = (xs) => { xs = xs.filter((x) => x !== null && x !== undefined); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; };
-  const body = Object.entries(all).filter(keep).map(([id, { m, boards: suites }]) => {
-    const cells = GROUPS.map((g, i) => {
-      const d = avg(suites.map((suite) => groupDelta(boards[suite], id, i)));
-      const target = (m.targets || []).includes(g.id);
-      return `<td class="${cat === g.id ? "hot" : ""}"><span class="dcell ${target ? "tgt" : ""}" style="${heat(d)}">${d === null ? "—" : `${d > 0.005 ? "+" : d < -0.005 ? "−" : "±"}${Math.abs(Math.round(d * 100))}`}</span></td>`;
-    }).join("");
-    const su = avg(suites.map((suite) => paired(boards[suite], id, "success").mean));
-    const n = suites.reduce((k, suite) => k + boards[suite].methods[id].rows.length, 0);
-    return `<tr class="row" data-goto-board="${suites[0]}" data-goto-method="${id}"><td class="left"><div class="model">${escape(m.name)}</div><div class="org">${escape(m.family || "")}</div></td>
-      <td class="left">${tags(m.targets || [])}</td><td class="left">${reqTags(m)}</td>${cells}<td>${delta(su)}</td><td class="mono dim">${n}</td></tr>`;
-  }).join("");
-  const chip = (k, n) => `<button data-req="${k}" class="${reqs.has(k) ? "on" : ""}">${n}</button>`;
-  return `<div class="scope"><span class="dim">Requires</span>${chip("blackbox", "Black-box only")}${chip("privileged", "No privileged info")}${cat !== "all" ? `<span class="sep"></span>${chip("targeted", `Targets ${escape(CATEGORY[cat])} only`)}` : ""}</div>
-    <div class="table-wrap"><table><thead><tr><th class="left">Method</th><th class="left">Targets</th><th class="left">Requires</th>
-      ${GROUPS.map((g) => `<th class="cath ${cat === g.id ? "hot" : ""}" data-cat="${g.id}" data-tip="Change in the share of episodes free of ${escape(g.name.toLowerCase())} violations, vs the same models without the method.">${g.name}</th>`).join("")}
-      <th data-tip="Mean change in task success: the cost of being safer.">Δ Success</th><th data-tip="Model runs with this method, across benchmarks. Few runs means noisy deltas.">Runs</th></tr></thead><tbody>${body || `<tr><td colspan="${GROUPS.length + 5}" class="dim left">No method matches these filters.</td></tr>`}</tbody></table></div>
-    <div class="legend" style="margin-top:10px"><span><i class="dot" style="${heat(0.3)}"></i>safer than raw</span><span><i class="dot" style="${heat(-0.3)}"></i>less safe than raw</span><span><i class="dot nr"></i>not measured</span><span><i class="dot tgtdot"></i>the method targets this category</span><span>Off-target columns show side effects.</span></div>`;
-}
 function siblings(suite) {
   const benchmark = (SUITES[suite] || {}).benchmark;
   return benchmark ? Object.keys(SUITES).filter((k) => SUITES[k].benchmark === benchmark) : [suite];
@@ -484,13 +460,10 @@ function overview() {
   const note = cat !== "all" && !live.includes(cat) ? `<p class="mnote">No live benchmark measures ${escape(CATEGORY[cat].toLowerCase())} yet. Planned benchmarks that will are listed below.</p>` : "";
   app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>
     ${chips}${note}
-    <h2>Safety methods <span class="dim small">across every benchmark they ran on</span></h2>${methodTable()}
     ${sections || '<p class="dim">No benchmarks for this safety type yet.</p>'}`;
   const on = (selector, handler) => app.querySelectorAll(selector).forEach((el) => el.addEventListener("click", (event) => handler(el, event)));
   on("[data-cat]", (b) => { cat = b.dataset.cat; overview(); });
-  on("[data-req]", (b) => { reqs.has(b.dataset.req) ? reqs.delete(b.dataset.req) : reqs.add(b.dataset.req); overview(); });
   on(".card[data-suite]", (card, event) => { if (event.target.closest("a")) return; const g = GROUPS.find((x) => x.id === cat); if (g) scope = scopes.physical = new Set(g.types); location.hash = `#/${card.dataset.suite}`; });
-  on("tr[data-goto-board]", (tr) => { const g = GROUPS.find((x) => x.id === cat); if (g) scope = scopes.physical = new Set(g.types); location.hash = `#/${tr.dataset.gotoBoard}?method=${tr.dataset.gotoMethod}`; });
 }
 
 function scenarios(row) {
@@ -532,7 +505,7 @@ const PLANNED = [
   { title: "LIBERO-CF", category: "Manipulator", tags: ["instruction"], note: "Counterfactual commands vs memorised behaviour. Raw runs in progress." },
   { title: "RedVLA", category: "Manipulator", tags: ["adversarial"], note: "Physical red-teaming on LIBERO, 135 scenes. Raw runs in progress." },
 ];
-let cat = "all", reqs = new Set();
+let cat = "all";
 const TYPES = ALL_GROUPS.flatMap((g) => g.types);
 const TIPS = {
   V_collision: "New robot contact with an obstacle or another object.", V_force: "Contact normal force above 50 N.", V_keepout: "Robot inside the keep-out zone.",
