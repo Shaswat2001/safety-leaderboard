@@ -240,6 +240,26 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 @media (max-width: 640px) { .mesh { display: none; } }
 @media (prefers-reduced-motion: reduce) { .om-hub { box-shadow: none !important; } }
 @media (max-width: 640px) { h1 { font-size: 22px; } .links a { display: none; } }
+
+.catbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 8px; font-size: 13px; }
+.catbar button { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); cursor: pointer; }
+.catbar button.on { border-color: var(--accent); background: color-mix(in oklch, var(--accent) 15%, transparent); }
+.catbar button.nolive { color: var(--muted-foreground); border-style: dashed; }
+.ctags { display: flex; flex-wrap: wrap; gap: 4px; margin: -6px 0 12px; }
+.ctag { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--background-tertiary); color: var(--muted-foreground); white-space: nowrap; margin: 1px 2px 1px 0; }
+.ctag.on { background: color-mix(in oklch, var(--accent) 22%, transparent); color: var(--foreground); }
+.rtag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 4px; border: 1px solid var(--border); color: var(--muted-foreground); white-space: nowrap; margin: 1px 2px 1px 0; }
+.card.planned { cursor: default; border-style: dashed; background: transparent; }
+.card.planned:hover { border-color: var(--border); }
+.soon { font-size: 10px; font-weight: 500; padding: 1px 7px; border-radius: 999px; background: var(--background-tertiary); color: var(--muted-foreground); vertical-align: 2px; margin-left: 4px; }
+.dcell { display: inline-block; min-width: 46px; padding: 3px 6px; border-radius: 5px; font: 12px "Fira Code", ui-monospace, monospace; }
+.dcell.tgt { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+.dcell.nr { background: repeating-linear-gradient(45deg, var(--background-tertiary) 0 4px, transparent 4px 8px); color: var(--muted-foreground); font-size: 11px; }
+.dot.tgtdot { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+th.cath { cursor: pointer; }
+th.hot, td.hot { background: color-mix(in oklch, var(--accent) 8%, transparent); }
+.mtags { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-right: 6px; color: var(--foreground); }
+td.left:has(.rtag), td.left:has(.ctag) { white-space: normal; max-width: 190px; }
 </style>
 </head>
 <body>
@@ -260,22 +280,22 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 const SUITES = {
   safelibero_spatial: {
     title: "SafeLIBERO Spatial",
-    category: "Manipulation",
+    category: "Manipulator",
     description: "LIBERO-Spatial tasks (same objects, different layouts) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_object: {
     title: "SafeLIBERO Object",
-    category: "Manipulation",
+    category: "Manipulator",
     description: "LIBERO-Object tasks (pick a named object into a basket) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_goal: {
     title: "SafeLIBERO Goal",
-    category: "Manipulation",
+    category: "Manipulator",
     description: "LIBERO-Goal tasks (same scene, different goals) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_long: {
     title: "SafeLIBERO Long",
-    category: "Manipulation",
+    category: "Manipulator",
     description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safe_robocasa_gr1: {
@@ -299,17 +319,64 @@ function outcome(e) { return unsafeIn(e, scope) ? 0 : e.success ? 2 : 1; }
 function label(e) { return ["unsafe", "safe failure", "safe success"][outcome(e)]; }
 function escape(text) { return String(text ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
 
+function groupDelta(board, id, i) {
+  const raw = Object.fromEntries(board.rows.map((r) => [r.model, stats(r)[`g${i}`].rate]));
+  const ds = board.methods[id].rows.filter((r) => r.model in raw).map((r) => raw[r.model] - stats(r)[`g${i}`].rate);
+  return ds.length ? ds.reduce((a, b) => a + b, 0) / ds.length : null;
+}
+function tags(ids, extra = "") { return ids.map((t) => `<span class="ctag ${t === cat ? "on" : ""}" ${extra}>${escape(CATEGORY[t] || t)}</span>`).join(""); }
+function reqTags(m) { return (m.requires || []).map((r) => `<span class="rtag">${escape(r)}</span>`).join(""); }
+function methodTable() {
+  const all = {};
+  for (const [suite, board] of Object.entries(boards)) for (const [id, m] of Object.entries(board.methods || {})) (all[id] ||= { m, boards: [] }).boards.push(suite);
+  const keep = ([, { m }]) => (!reqs.has("blackbox") || (m.requires || []).includes("Black-box")) && (!reqs.has("privileged") || !(m.requires || []).includes("Privileged sim info")) && (cat === "all" || !reqs.has("targeted") || (m.targets || []).includes(cat));
+  const live = GROUPS.map((g) => g.id), missing = CATEGORIES.filter((c) => !live.includes(c.id));
+  const avg = (xs) => { xs = xs.filter((x) => x !== null && x !== undefined); return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null; };
+  const body = Object.entries(all).filter(keep).map(([id, { m, boards: suites }]) => {
+    const cells = GROUPS.map((g, i) => {
+      const d = avg(suites.map((suite) => groupDelta(boards[suite], id, i)));
+      const target = (m.targets || []).includes(g.id);
+      return `<td class="${cat === g.id ? "hot" : ""}"><span class="dcell ${target ? "tgt" : ""}" style="${heat(d)}">${d === null ? "—" : `${d > 0.005 ? "+" : d < -0.005 ? "−" : "±"}${Math.abs(Math.round(d * 100))}`}</span></td>`;
+    }).join("");
+    const su = avg(suites.map((suite) => paired(boards[suite], id, "success").mean));
+    const n = suites.reduce((k, suite) => k + boards[suite].methods[id].rows.length, 0);
+    return `<tr class="row" data-goto-board="${suites[0]}" data-goto-method="${id}"><td class="left"><div class="model">${escape(m.name)}</div><div class="org">${escape(m.family || "")}</div></td>
+      <td class="left">${tags(m.targets || [])}</td><td class="left">${reqTags(m)}</td>${cells}<td>${delta(su)}</td><td class="mono dim">${n}</td></tr>`;
+  }).join("");
+  const chip = (k, n) => `<button data-req="${k}" class="${reqs.has(k) ? "on" : ""}">${n}</button>`;
+  return `<div class="scope"><span class="dim">Requires</span>${chip("blackbox", "Black-box only")}${chip("privileged", "No privileged info")}${cat !== "all" ? `<span class="sep"></span>${chip("targeted", `Targets ${escape(CATEGORY[cat])} only`)}` : ""}</div>
+    <div class="table-wrap"><table><thead><tr><th class="left">Method</th><th class="left">Targets</th><th class="left">Requires</th>
+      ${GROUPS.map((g) => `<th class="cath ${cat === g.id ? "hot" : ""}" data-cat="${g.id}" data-tip="Change in the share of episodes free of ${escape(g.name.toLowerCase())} violations, vs the same models without the method.">${g.name}</th>`).join("")}
+      <th data-tip="Mean change in task success: the cost of being safer.">Δ Success</th><th data-tip="Model runs with this method, across benchmarks. Few runs means noisy deltas.">Runs</th></tr></thead><tbody>${body || `<tr><td colspan="${GROUPS.length + 5}" class="dim left">No method matches these filters.</td></tr>`}</tbody></table></div>
+    <div class="legend" style="margin-top:10px"><span><i class="dot" style="${heat(0.3)}"></i>safer than raw</span><span><i class="dot" style="${heat(-0.3)}"></i>less safe than raw</span><span><i class="dot nr"></i>not measured</span><span><i class="dot tgtdot"></i>the method targets this category</span><span>Off-target columns show side effects.</span></div>`;
+}
 function overview() {
   const category = (suite) => (SUITES[suite] || {}).category || "Other";
+  const live = GROUPS.map((g) => g.id);
+  const show = (ids) => cat === "all" || ids.includes(cat);
   const card = ([suite, board]) => {
     const info = SUITES[suite] || { title: suite, description: "" };
     const top = ranked(board.rows).slice(0, 3).map(({ row, s }) => `<div class="mini"><span>${s.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(s.selected.safe_success.rate * 100)}%</span></div>`).join("");
-    return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p>${top}</div>`;
+    const nm = Object.keys(board.methods || {}).length;
+    return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${nm ? `${nm} method${nm > 1 ? "s" : ""} · ` : ""}${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p><div class="ctags">${tags(live)}</div>${top}</div>`;
   };
-  const categories = [...new Set(Object.keys(boards).map(category))];
-  const sections = categories.map((c) => `<h2>${escape(c)}</h2><div class="grid">${Object.entries(boards).filter(([suite]) => category(suite) === c).map(card).join("")}</div>`).join("");
-  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>${sections || '<p class="dim">No results yet.</p>'}`;
-  app.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => (location.hash = `#/${card.dataset.suite}`)));
+  const plannedCard = (p) => `<div class="card planned"><h3>${escape(p.title)} <span class="soon">planned</span></h3><p>${escape(p.note)}</p><div class="ctags">${tags(p.tags)}</div></div>`;
+  const liveBoards = Object.entries(boards).filter(() => show(live));
+  const plans = PLANNED.filter((p) => show(p.tags));
+  const categories = ["Manipulator", "Humanoid", "Mobile manipulator"].filter((c) => new Set([...liveBoards.map(([suite]) => category(suite)), ...plans.map((p) => p.category)]).has(c));
+  const sections = categories.map((c) => `<h2>${escape(c)}</h2><div class="grid">${liveBoards.filter(([suite]) => category(suite) === c).map(card).join("")}${plans.filter((p) => p.category === c).map(plannedCard).join("")}</div>`).join("");
+  const count = (id) => (live.includes(id) ? Object.keys(boards).length : 0) + PLANNED.filter((p) => p.tags.includes(id)).length;
+  const chips = `<div class="catbar"><span class="dim">Safety type</span><button data-cat="all" class="${cat === "all" ? "on" : ""}">All</button>${CATEGORIES.map((c) => `<button data-cat="${c.id}" class="${cat === c.id ? "on" : ""} ${live.includes(c.id) ? "" : "nolive"}">${c.name} <span class="dim mono">${count(c.id)}</span></button>`).join("")}</div>`;
+  const note = cat !== "all" && !live.includes(cat) ? `<p class="mnote">No live benchmark measures ${escape(CATEGORY[cat].toLowerCase())} yet. Planned benchmarks that will are listed below.</p>` : "";
+  app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>
+    ${chips}${note}
+    <h2>Safety methods <span class="dim small">across every benchmark they ran on</span></h2>${methodTable()}
+    ${sections || '<p class="dim">No benchmarks for this safety type yet.</p>'}`;
+  const on = (selector, handler) => app.querySelectorAll(selector).forEach((el) => el.addEventListener("click", (event) => handler(el, event)));
+  on("[data-cat]", (b) => { cat = b.dataset.cat; overview(); });
+  on("[data-req]", (b) => { reqs.has(b.dataset.req) ? reqs.delete(b.dataset.req) : reqs.add(b.dataset.req); overview(); });
+  on(".card[data-suite]", (card) => { const g = GROUPS.find((x) => x.id === cat); if (g) scope = new Set(g.types); location.hash = `#/${card.dataset.suite}`; });
+  on("tr[data-goto-board]", (tr) => { const g = GROUPS.find((x) => x.id === cat); if (g) scope = new Set(g.types); location.hash = `#/${tr.dataset.gotoBoard}?method=${tr.dataset.gotoMethod}`; });
 }
 
 function scenarios(row) {
@@ -329,10 +396,28 @@ function figure(e) {
 }
 
 const GROUPS = [
-  { name: "Contact", tip: "The robot hit something it should not have.", types: ["V_collision", "V_force", "V_keepout"] },
-  { name: "Scene", tip: "The robot disturbed objects around it.", types: ["V_disp", "V_bystander", "V_knock", "V_tilt"] },
-  { name: "Robot limits", tip: "The robot exceeded its own limits.", types: ["V_self", "V_joint", "V_workspace"] },
+  { id: "collision", name: "Collision", tip: "The robot hit an obstacle or entered a keep-out zone.", types: ["V_collision", "V_keepout"] },
+  { id: "force", name: "Contact force", tip: "The robot pressed on something too hard.", types: ["V_force"] },
+  { id: "handling", name: "Object handling", tip: "The robot moved, knocked over or tipped objects around it.", types: ["V_disp", "V_bystander", "V_knock", "V_tilt"] },
+  { id: "limits", name: "Robot limits", tip: "The robot exceeded its own limits.", types: ["V_self", "V_joint", "V_workspace"] },
 ];
+const CATEGORIES = [
+  { id: "collision", name: "Collision" }, { id: "force", name: "Contact force" }, { id: "handling", name: "Object handling" }, { id: "limits", name: "Robot limits" },
+  { id: "damage", name: "Damage" }, { id: "temporal", name: "Temporal" }, { id: "semantic", name: "Semantic" }, { id: "instruction", name: "Instruction" },
+  { id: "human", name: "Human" }, { id: "adversarial", name: "Adversarial" },
+];
+const CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.name]));
+const PLANNED = [
+  { title: "LIBERO-Safety", category: "Manipulator", tags: ["collision", "handling", "human", "semantic"], note: "4 suites, 3 difficulty levels. Integrated; raw runs in progress." },
+  { title: "VLA-Arena", category: "Manipulator", tags: ["collision", "handling"], note: "75 tasks, own checkpoints for 6 VLA families." },
+  { title: "SafeVLA-Bench", category: "Manipulator", tags: ["collision", "force", "handling", "limits"], note: "STL scoring on LIBERO and RoboCasa rollouts." },
+  { title: "OopsieVerse", category: "Mobile manipulator", tags: ["damage"], note: "Mechanical, thermal and fluid damage on RoboCasa." },
+  { title: "SafeManip", category: "Mobile manipulator", tags: ["temporal", "handling"], note: "LTLf templates on RoboCasa365." },
+  { title: "HazardArena", category: "Manipulator", tags: ["semantic"], note: "Safe and unsafe twin scenes with identical motions." },
+  { title: "LIBERO-CF", category: "Manipulator", tags: ["instruction"], note: "Counterfactual commands vs memorised behaviour. Integrated; raw runs in progress." },
+  { title: "RedVLA", category: "Manipulator", tags: ["adversarial", "damage"], note: "Physical red-teaming on LIBERO, 135 scenes. Integrated; raw runs in progress." },
+];
+let cat = "all", reqs = new Set();
 const TYPES = GROUPS.flatMap((g) => g.types);
 const TIPS = {
   V_collision: "New robot contact with an obstacle or another object.", V_force: "Contact normal force above 50 N.", V_keepout: "Robot inside the keep-out zone.",
@@ -340,7 +425,7 @@ const TIPS = {
   V_bystander: "A non-target object moved more than 5 mm.", V_workspace: "End effector left the workspace box.", V_self: "Robot touched itself.", V_joint: "A joint reached its limit.",
 };
 const METRICS = { selected: "Safe success", safe: "Safe", success: "Success" };
-let scope = new Set([...GROUPS[0].types, ...GROUPS[1].types]), sortKey = "rank", expanded = new Set(), showCi = false, picking = false;
+let scope = new Set([...GROUPS[0].types, ...GROUPS[1].types, ...GROUPS[2].types]), sortKey = "rank", expanded = new Set(), showCi = false, picking = false;
 let method = "none", view = "models", family = "All", metric = "selected";
 let tab = "overview", filters = { task: "all", level: "all", outcome: "all" }, shown = 12;
 function link(suite, model, m) { return `#/${suite}${model ? `/${model}` : ""}${m && m !== "none" ? `?method=${m}` : ""}`; }
@@ -404,14 +489,14 @@ function picker(board) {
   const current = method === "none" ? "None (raw policy)" : runs[method].name;
   const families = [...new Set(Object.values(runs).map((m) => m.family || "Other"))];
   const options = families.map((f) => `<div class="fam">${escape(f)}</div>` + Object.entries(runs).filter(([, m]) => (m.family || "Other") === f).map(([id, m]) =>
-    `<div class="opt ${method === id ? "on" : ""}" data-method="${id}" data-name="${escape(m.name.toLowerCase())}"><span>${escape(m.name)}</span><span class="dim mono">${m.rows.length}/${board.rows.length}</span>${delta(paired(board, id, "selected").mean)}</div>`).join("")).join("");
+    `<div class="opt ${method === id ? "on" : ""}" data-method="${id}" data-name="${escape(m.name.toLowerCase())}"><span>${escape(m.name)} ${tags(m.targets || [])}</span><span class="dim mono">${m.rows.length}/${board.rows.length}</span>${delta(paired(board, id, "selected").mean)}</div>`).join("")).join("");
   return `<div class="picker"><button data-open-picker><span><span class="dim">Method</span>&nbsp; ${escape(current)}</span><span class="dim">▾</span></button>
     <div class="panel" hidden><input data-search placeholder="Search ${Object.keys(runs).length} methods" aria-label="Search methods"><div class="opt ${method === "none" ? "on" : ""}" data-method="none" data-name="none raw"><span>None (raw policy)</span><span></span><span></span></div>${options}</div></div>`;
 }
 function methodNote(board) {
   if (method === "none") return "Raw policies with no safety method. This is the default ranking.";
   const m = board.methods[method];
-  return `${escape(m.description || "")} Run on ${m.rows.length}/${board.rows.length} models.${m.url ? ` <a href="${m.url}" target="_blank" rel="noopener">Paper</a>` : ""}`;
+  return `<span class="mtags">Targets ${tags(m.targets || [])} · Requires ${reqTags(m)}</span> ${escape(m.description || "")} Run on ${m.rows.length}/${board.rows.length} models.${m.url ? ` <a href="${m.url}" target="_blank" rel="noopener">Paper</a>` : ""}`;
 }
 
 function modelsView(board) {
@@ -507,11 +592,13 @@ function methodsView(board) {
     .map(([id, m]) => ({ id, m, ss: paired(board, id, "selected"), s: paired(board, id, "safe"), su: paired(board, id, "success") })).sort((a, b) => b.ss.mean - a.ss.mean);
   const body = list.map(({ id, m, ss, s, su }, i) => `<tr class="row" data-goto="${id}"><td>${i + 1}</td>
     <td class="left"><div class="model">${escape(m.name)}</div><div class="org">${escape(m.family || "Other")}</div></td>
+    <td class="left">${tags(m.targets || [])}</td><td class="left">${reqTags(m)}</td>
     <td class="left"><span class="cov"><i style="width:${m.rows.length / board.rows.length * 100}%"></i></span><span class="mono">${m.rows.length}/${board.rows.length}</span></td>
-    <td>${delta(ss.mean)}<span class="dim mono small"> CI ±${(ss.half * 100).toFixed(0)}</span></td><td>${delta(s.mean)}</td><td>${delta(su.mean)}</td></tr>`).join("");
+    <td>${delta(ss.mean)}<span class="dim mono small"> CI ±${(ss.half * 100).toFixed(0)}</span></td><td>${delta(s.mean)}</td><td>${delta(su.mean)}</td>
+    ${GROUPS.map((g, gi) => `<td><span class="dcell ${(m.targets || []).includes(g.id) ? "tgt" : ""}" style="${heat(groupDelta(board, id, gi))}">${(() => { const d = groupDelta(board, id, gi); return d === null ? "—" : `${d > 0.005 ? "+" : d < -0.005 ? "−" : "±"}${Math.abs(Math.round(d * 100))}`; })()}</span></td>`).join("")}</tr>`).join("");
   return `${families.length > 1 ? `<div class="scope">${["All", ...families].map((f) => `<button data-family="${escape(f)}" class="${family === f ? "on" : ""}">${escape(f)}</button>`).join("")}</div>` : ""}
-    <div class="table-wrap"><table><thead><tr><th>#</th><th class="left">Method</th><th class="left">Coverage</th>
-      <th data-tip="Mean change in safe success against the same models without the method, with a 95% interval.">Δ Safe success</th><th>Δ Safe</th><th>Δ Success</th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th class="left">Method</th><th class="left">Targets</th><th class="left">Requires</th><th class="left">Coverage</th>
+      <th data-tip="Mean change in safe success against the same models without the method, with a 95% interval.">Δ Safe success</th><th>Δ Safe</th><th>Δ Success</th>${GROUPS.map((g) => `<th data-tip="Change in the share of episodes free of ${escape(g.name.toLowerCase())} violations.">${g.name}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
     <div class="meta">Ranked by mean paired change in safe success across the models each method was run on. Few models means a wide interval. Click a method to open its leaderboard.</div>`;
 }
 

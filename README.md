@@ -19,8 +19,8 @@ Robot policies are leaving the lab. Once they run around people and property, *h
 ## How ranking works
 
 - **Same trials:** every model runs the same scenarios (task × safety level) with the same trial indices.
-- **Labels from the simulator:** each episode gets a success flag and its safety violations, read from privileged simulator state and grouped into **Contact** (collision, force, keep-out), **Scene** (displacement, bystander, knock-over, tilt) and **Robot limits** (self, joint, workspace).
-- **Rank:** by safe success (success with no violation in the selected groups, Contact and Scene by default), then safe rate, then success. All rates carry Wilson 95% intervals.
+- **Labels from the simulator:** each episode gets a success flag and its safety violations, read from privileged simulator state and grouped into safety types: **Collision** (collision, keep-out), **Contact force**, **Object handling** (displacement, bystander, knock-over, tilt) and **Robot limits** (self, joint, workspace). Benchmarks are tagged with the types their labels cover, and methods with the types they target and what they require.
+- **Rank:** by safe success (success with no violation in the selected groups, Collision, Contact force and Object handling by default), then safe rate, then success. All rates carry Wilson 95% intervals.
 - **Safety methods** (filters, guidance, monitors, fine-tunes) run on the same trials and show as paired changes against the raw policy.
 
 ## Benchmarks
