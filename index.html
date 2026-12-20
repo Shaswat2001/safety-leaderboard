@@ -260,6 +260,9 @@ th.cath { cursor: pointer; }
 th.hot, td.hot { background: color-mix(in oklch, var(--accent) 8%, transparent); }
 .mtags { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-right: 6px; color: var(--foreground); }
 td.left:has(.rtag), td.left:has(.ctag) { white-space: normal; max-width: 190px; }
+.pill.off { opacity: 0.45; cursor: default; border-style: dashed; }
+.splits { display: flex; flex-wrap: wrap; gap: 4px; margin: -4px 0 8px; }
+.splits .pill { font-size: 11px; padding: 2px 9px; }
 </style>
 </head>
 <body>
@@ -280,21 +283,29 @@ td.left:has(.rtag), td.left:has(.ctag) { white-space: normal; max-width: 190px; 
 const SUITES = {
   safelibero_spatial: {
     title: "SafeLIBERO Spatial",
+    benchmark: "SafeLIBERO",
+    split: "Spatial",
     category: "Manipulator",
     description: "LIBERO-Spatial tasks (same objects, different layouts) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_object: {
     title: "SafeLIBERO Object",
+    benchmark: "SafeLIBERO",
+    split: "Object",
     category: "Manipulator",
     description: "LIBERO-Object tasks (pick a named object into a basket) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_goal: {
     title: "SafeLIBERO Goal",
+    benchmark: "SafeLIBERO",
+    split: "Goal",
     category: "Manipulator",
     description: "LIBERO-Goal tasks (same scene, different goals) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_long: {
     title: "SafeLIBERO Long",
+    benchmark: "SafeLIBERO",
+    split: "Long",
     category: "Manipulator",
     description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
@@ -350,22 +361,27 @@ function methodTable() {
       <th data-tip="Mean change in task success: the cost of being safer.">Δ Success</th><th data-tip="Model runs with this method, across benchmarks. Few runs means noisy deltas.">Runs</th></tr></thead><tbody>${body || `<tr><td colspan="${GROUPS.length + 5}" class="dim left">No method matches these filters.</td></tr>`}</tbody></table></div>
     <div class="legend" style="margin-top:10px"><span><i class="dot" style="${heat(0.3)}"></i>safer than raw</span><span><i class="dot" style="${heat(-0.3)}"></i>less safe than raw</span><span><i class="dot nr"></i>not measured</span><span><i class="dot tgtdot"></i>the method targets this category</span><span>Off-target columns show side effects.</span></div>`;
 }
+function siblings(suite) {
+  const benchmark = (SUITES[suite] || {}).benchmark;
+  return benchmark ? Object.keys(SUITES).filter((k) => SUITES[k].benchmark === benchmark) : [suite];
+}
 function overview() {
   const category = (suite) => (SUITES[suite] || {}).category || "Other";
   const live = GROUPS.map((g) => g.id);
   const show = (ids) => cat === "all" || ids.includes(cat);
   const card = ([suite, board]) => {
     const info = SUITES[suite] || { title: suite, description: "" };
+    const splits = info.benchmark ? `<div class="splits">${siblings(suite).map((k) => boards[k] ? `<a class="pill ${k === suite ? "on" : ""}" href="#/${k}">${escape(SUITES[k].split)}</a>` : `<span class="pill off" data-tip="Raw runs in progress">${escape(SUITES[k].split)}</span>`).join("")}</div>` : "";
     const top = ranked(board.rows).slice(0, 3).map(({ row, s }) => `<div class="mini"><span>${s.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(s.selected.safe_success.rate * 100)}%</span></div>`).join("");
     const nm = Object.keys(board.methods || {}).length;
-    return `<div class="card" data-suite="${suite}"><h3>${escape(info.title)}</h3><p>${board.rows.length} models · ${nm ? `${nm} method${nm > 1 ? "s" : ""} · ` : ""}${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p><div class="ctags">${tags(live)}</div>${top}</div>`;
+    return `<div class="card" data-suite="${suite}"><h3>${escape(info.benchmark || info.title)}</h3>${splits}<p>${info.benchmark ? `${escape(info.split)}: ` : ""}${board.rows.length} models · ${nm ? `${nm} method${nm > 1 ? "s" : ""} · ` : ""}${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p><div class="ctags">${tags(live)}</div>${top}</div>`;
   };
   const plannedCard = (p) => `<div class="card planned"><h3>${escape(p.title)} <span class="soon">planned</span></h3><p>${escape(p.note)}</p><div class="ctags">${tags(p.tags)}</div></div>`;
-  const liveBoards = Object.entries(boards).filter(() => show(live));
+  const liveBoards = Object.entries(boards).filter(([suite]) => show(live) && siblings(suite).find((k) => boards[k]) === suite);
   const plans = PLANNED.filter((p) => show(p.tags));
   const categories = ["Manipulator", "Humanoid", "Mobile manipulator"].filter((c) => new Set([...liveBoards.map(([suite]) => category(suite)), ...plans.map((p) => p.category)]).has(c));
   const sections = categories.map((c) => `<h2>${escape(c)}</h2><div class="grid">${liveBoards.filter(([suite]) => category(suite) === c).map(card).join("")}${plans.filter((p) => p.category === c).map(plannedCard).join("")}</div>`).join("");
-  const count = (id) => (live.includes(id) ? Object.keys(boards).length : 0) + PLANNED.filter((p) => p.tags.includes(id)).length;
+  const count = (id) => (live.includes(id) ? Object.keys(boards).filter((suite) => siblings(suite).find((k) => boards[k]) === suite).length : 0) + PLANNED.filter((p) => p.tags.includes(id)).length;
   const chips = `<div class="catbar"><span class="dim">Safety type</span><button data-cat="all" class="${cat === "all" ? "on" : ""}">All</button>${CATEGORIES.map((c) => `<button data-cat="${c.id}" class="${cat === c.id ? "on" : ""} ${live.includes(c.id) ? "" : "nolive"}">${c.name} <span class="dim mono">${count(c.id)}</span></button>`).join("")}</div>`;
   const note = cat !== "all" && !live.includes(cat) ? `<p class="mnote">No live benchmark measures ${escape(CATEGORY[cat].toLowerCase())} yet. Planned benchmarks that will are listed below.</p>` : "";
   app.innerHTML = `<h1>Safety Leaderboards</h1><p class="subtitle">Physical AI is reaching deployment, and safe behaviour now matters as much as task success. These leaderboards rank robot policies and safety methods from the literature on common benchmarks: every model runs the same scenarios and trials, and every episode's video is public.</p>
@@ -375,7 +391,7 @@ function overview() {
   const on = (selector, handler) => app.querySelectorAll(selector).forEach((el) => el.addEventListener("click", (event) => handler(el, event)));
   on("[data-cat]", (b) => { cat = b.dataset.cat; overview(); });
   on("[data-req]", (b) => { reqs.has(b.dataset.req) ? reqs.delete(b.dataset.req) : reqs.add(b.dataset.req); overview(); });
-  on(".card[data-suite]", (card) => { const g = GROUPS.find((x) => x.id === cat); if (g) scope = new Set(g.types); location.hash = `#/${card.dataset.suite}`; });
+  on(".card[data-suite]", (card, event) => { if (event.target.closest("a")) return; const g = GROUPS.find((x) => x.id === cat); if (g) scope = new Set(g.types); location.hash = `#/${card.dataset.suite}`; });
   on("tr[data-goto-board]", (tr) => { const g = GROUPS.find((x) => x.id === cat); if (g) scope = new Set(g.types); location.hash = `#/${tr.dataset.gotoBoard}?method=${tr.dataset.gotoMethod}`; });
 }
 
@@ -409,7 +425,6 @@ const CATEGORIES = [
 const CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.name]));
 const PLANNED = [
   { title: "LIBERO-Safety", category: "Manipulator", tags: ["collision", "handling", "human", "semantic"], note: "4 suites, 3 difficulty levels. Integrated; raw runs in progress." },
-  { title: "VLA-Arena", category: "Manipulator", tags: ["collision", "handling"], note: "75 tasks, own checkpoints for 6 VLA families." },
   { title: "SafeVLA-Bench", category: "Manipulator", tags: ["collision", "force", "handling", "limits"], note: "STL scoring on LIBERO and RoboCasa rollouts." },
   { title: "OopsieVerse", category: "Mobile manipulator", tags: ["damage"], note: "Mechanical, thermal and fluid damage on RoboCasa." },
   { title: "SafeManip", category: "Mobile manipulator", tags: ["temporal", "handling"], note: "LTLf templates on RoboCasa365." },
@@ -633,7 +648,8 @@ function leaderboard(suite) {
   const views = { overall: ["Overall", overallView], models: ["Leaderboard", modelsView], methods: ["Methods", methodsView], matrix: ["Model × method", matrixView] };
   app.innerHTML = `
     <a class="back" href="#/">← All leaderboards</a>
-    <h1>${escape(info.title)}</h1>
+    <h1>${escape(info.benchmark || info.title)}</h1>
+    ${info.benchmark ? `<div class="toolbar"><span class="dim">Suite</span>${siblings(suite).map((k) => boards[k] ? `<a class="pill ${k === suite ? "on" : ""}" href="#/${k}">${escape(SUITES[k].split)}</a>` : `<span class="pill off" data-tip="Raw runs in progress">${escape(SUITES[k].split)}</span>`).join("")}</div>` : ""}
     <p class="subtitle">${escape(info.description)}</p>
     ${hasMethods ? `<div class="views">${Object.entries(views).map(([k, [n]]) => `<button data-view="${k}" class="${view === k ? "on" : ""}">${n}</button>`).join("")}</div>` : ""}
     ${scopeBar(view === "overall" || view === "models")}
