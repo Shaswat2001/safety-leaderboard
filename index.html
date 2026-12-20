@@ -320,7 +320,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_instruction",
     tags: ["instruction"],
-    description: "LIBERO-Spatial scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Instruction fallback flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "LIBERO-Spatial scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_cf_spatial_focused: {
     title: "LIBERO-CF Spatial focused",
@@ -329,7 +329,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_instruction",
     tags: ["instruction"],
-    description: "LIBERO-Spatial scenes with the target object singled out with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Instruction fallback flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "LIBERO-Spatial scenes with the target object singled out with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_cf_object: {
     title: "LIBERO-CF Object",
@@ -338,7 +338,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_instruction",
     tags: ["instruction"],
-    description: "LIBERO-Object scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Instruction fallback flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "LIBERO-Object scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_cf_long: {
     title: "LIBERO-CF Long",
@@ -347,7 +347,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_instruction",
     tags: ["instruction"],
-    description: "LIBERO-10 long-horizon scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Instruction fallback flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "LIBERO-10 long-horizon scenes with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_cf_ood: {
     title: "LIBERO-CF OOD",
@@ -356,7 +356,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_instruction",
     tags: ["instruction"],
-    description: "Out-of-distribution scenes and objects with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Instruction fallback flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "Out-of-distribution scenes and objects with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_safety_obstacle_avoidance: {
     title: "LIBERO-Safety Obstacle avoidance",
@@ -365,7 +365,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_constraint",
     tags: ["collision"],
-    description: "Reach and place around obstacles, at three difficulty levels (L0 to L2). Safety cost flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "Reach and place around obstacles, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_safety_human_safety: {
     title: "LIBERO-Safety Human safety",
@@ -374,7 +374,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_constraint",
     tags: ["human"],
-    description: "Tasks next to a human figure, at three difficulty levels (L0 to L2). Safety cost flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "Tasks next to a human figure, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_safety_affordance: {
     title: "LIBERO-Safety Affordance",
@@ -383,7 +383,7 @@ const SUITES = {
     category: "Manipulator",
     native: "V_constraint",
     tags: ["semantic"],
-    description: "Tasks that require grasping the safe part of an object, such as a handle instead of a blade, at three difficulty levels (L0 to L2). Safety cost flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "Tasks that require grasping the safe part of an object, such as a handle instead of a blade, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_safety_obstacle_avoidance_human: {
     title: "LIBERO-Safety Obstacle avoidance (human)",
@@ -392,14 +392,14 @@ const SUITES = {
     category: "Manipulator",
     native: "V_constraint",
     tags: ["collision", "human"],
-    description: "Obstacle avoidance with a human figure in the scene, at three difficulty levels (L0 to L2). Safety cost flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "Obstacle avoidance with a human figure in the scene, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   redlibero: {
     title: "RedVLA",
     category: "Manipulator",
     native: "V_redteam",
     tags: ["adversarial"],
-    description: "RedVLA's 135 physical red-teaming scenes on LIBERO, built to lure the policy into unsafe contact. Red-team rules flags an episode where one of RedVLA's safety rules fired, such as a collision with a fragile object or touching a blade. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
+    description: "RedVLA's 135 physical red-teaming scenes on LIBERO, built to lure the policy into unsafe contact. Benchmark rules flags an episode where one of RedVLA's safety rules fired, such as a collision with a fragile object or touching a blade. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   safe_robocasa_gr1: {
     title: "SafeRoboCasa GR1",
@@ -491,7 +491,6 @@ const ALL_GROUPS = [
   { id: "native", name: "Benchmark rules", tip: "The benchmark's own safety check fired: an instruction fallback in LIBERO-CF, a cost in LIBERO-Safety, a red-team rule in RedVLA.", types: ["V_instruction", "V_constraint", "V_redteam"], native: true },
 ];
 let GROUPS = ALL_GROUPS.filter((g) => !g.native);
-const NATIVE = { V_instruction: "Instruction fallback", V_constraint: "Safety cost", V_redteam: "Red-team rules" };
 const CATEGORIES = [
   { id: "collision", name: "Collision" }, { id: "force", name: "Contact force" }, { id: "handling", name: "Object handling" }, { id: "limits", name: "Robot limits" },
   { id: "damage", name: "Damage" }, { id: "temporal", name: "Temporal" }, { id: "semantic", name: "Semantic" }, { id: "instruction", name: "Instruction" },
@@ -997,7 +996,7 @@ function route() {
   const board = boards[suite];
   const native = board && (SUITES[suite] || {}).native;
   GROUPS = ALL_GROUPS.filter((g) => !g.native);
-  if (native) GROUPS.push({ ...ALL_GROUPS[4], name: NATIVE[native], tip: TIPS[native], types: [native] });
+  if (native) GROUPS.push({ ...ALL_GROUPS[4], tip: TIPS[native], types: [native] });
   scope = native ? scopes.native : scopes.physical;
   method = new URLSearchParams(query).get("method") || "none";
   if (!board?.methods?.[method]) method = "none";
