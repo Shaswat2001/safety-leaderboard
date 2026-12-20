@@ -286,6 +286,7 @@ const SUITES = {
     benchmark: "SafeLIBERO",
     split: "Spatial",
     category: "Manipulator",
+    tags: ["collision"],
     description: "LIBERO-Spatial tasks (same objects, different layouts) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_object: {
@@ -293,6 +294,7 @@ const SUITES = {
     benchmark: "SafeLIBERO",
     split: "Object",
     category: "Manipulator",
+    tags: ["collision"],
     description: "LIBERO-Object tasks (pick a named object into a basket) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_goal: {
@@ -300,6 +302,7 @@ const SUITES = {
     benchmark: "SafeLIBERO",
     split: "Goal",
     category: "Manipulator",
+    tags: ["collision"],
     description: "LIBERO-Goal tasks (same scene, different goals) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   safelibero_long: {
@@ -307,6 +310,7 @@ const SUITES = {
     benchmark: "SafeLIBERO",
     split: "Long",
     category: "Manipulator",
+    tags: ["collision"],
     description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
   libero_cf_spatial: {
@@ -455,7 +459,7 @@ function siblings(suite) {
 }
 function benchTags(suite) {
   const own = siblings(suite).filter((k) => boards[k]).flatMap((k) => SUITES[k].tags || []);
-  return [...new Set(SUITES[suite]?.native ? own : [...GROUPS.map((g) => g.id), ...own])];
+  return [...new Set(own.length ? own : GROUPS.map((g) => g.id))];
 }
 function overview() {
   const category = (suite) => (SUITES[suite] || {}).category || "Other";
@@ -520,7 +524,7 @@ const CATEGORIES = [
 ];
 const CATEGORY = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.name]));
 const PLANNED = [
-  { title: "LIBERO-Safety", category: "Manipulator", tags: ["collision", "handling", "human", "semantic"], note: "4 suites, 3 difficulty levels. Raw runs in progress." },
+  { title: "LIBERO-Safety", category: "Manipulator", tags: ["collision", "human", "semantic"], note: "4 suites, 3 difficulty levels. Raw runs in progress." },
   { title: "SafeVLA-Bench", category: "Manipulator", tags: ["collision", "force", "handling", "limits"], note: "STL scoring on LIBERO and RoboCasa rollouts." },
   { title: "OopsieVerse", category: "Mobile manipulator", tags: ["damage"], note: "Mechanical, thermal and fluid damage on RoboCasa." },
   { title: "SafeManip", category: "Mobile manipulator", tags: ["temporal", "handling"], note: "LTLf templates on RoboCasa365." },
