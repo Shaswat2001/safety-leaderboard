@@ -596,7 +596,7 @@ function modelsView(board) {
   const list = ranked(rows);
   const raw = Object.fromEntries(board.rows.map((row) => [row.model, stats(row)]));
   sorted(list);
-  const width = 6 + GROUPS.reduce((n, g, i) => n + 1 + (expanded.has(i) ? g.types.length : 0), 0);
+  const width = 5 + GROUPS.reduce((n, g, i) => n + 1 + (expanded.has(i) ? g.types.length : 0), 0);
   const headCell = (row, s, key, metricValue) => `<td${tint(metricValue, "safe")}>${rate(metricValue)}${method === "none" ? "" : delta(headline(s, key) - headline(raw[row.model], key))}</td>`;
   const body = list.map(({ row, s }) => {
     return `
@@ -607,7 +607,6 @@ function modelsView(board) {
       ${headCell(row, s, "safe", s.selected.safe)}
       ${headCell(row, s, "selected", s.selected.safe_success)}
       ${groupCells(s)}
-      <td class="mono">${row.episodes}</td>
     </tr>`;
   }).join("");
   const absent = method === "none" ? [] : board.rows.filter((row) => !rows.some((r) => r.model === row.model));
@@ -621,7 +620,6 @@ function modelsView(board) {
         ${th("safe", "Safe", "Share of episodes with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
         ${th("selected", "Safe success", "Share of episodes that completed the task with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
         ${groupHead}
-        <th rowspan="2">Episodes</th>
       </tr><tr>${subHead}</tr></thead>
       <tbody>${body}${missing}</tbody>
     </table></div>
@@ -663,8 +661,7 @@ function overallView(board) {
       <td>${rate(s.success)}</td>
       <td${tint(s.selected.safe, "safe")}>${rate(s.selected.safe)}</td>
       <td${tint(s.selected.safe_success, "safe")}>${rate(s.selected.safe_success)}</td>
-      ${groupCells(s)}
-      <td class="mono">${row.episodes}</td></tr>`;
+      ${groupCells(s)}</tr>`;
   }).join("");
   return `<div class="table-wrap"><table><thead><tr>
       ${th("rank", "Rank", "By safe success of the best setup in the selected scope, then safe rate, then success.", "", 'rowspan="2"')}<th rowspan="2">Model</th>
@@ -672,8 +669,7 @@ function overallView(board) {
       ${th("success", "Success", "Share of episodes where the task was completed, safe or not. Wilson 95% interval.", "", 'rowspan="2"')}
       ${th("safe", "Safe", "Share of episodes with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
       ${th("selected", "Safe success", "Share of episodes that completed the task with no violation of the selected types. Wilson 95% interval.", "", 'rowspan="2"')}
-      ${groupHead}
-      <th rowspan="2">Episodes</th></tr><tr>${subHead}</tr></thead><tbody>${body}</tbody></table></div>
+      ${groupHead}</tr><tr>${subHead}</tr></thead><tbody>${body}</tbody></table></div>
     <div class="meta">Each model at its best setup. Picking the best of several methods favours lucky runs, so compare methods fairly on the Methods tab and one setup at a time on the Leaderboard tab.</div>`;
 }
 function methodsView(board) {
