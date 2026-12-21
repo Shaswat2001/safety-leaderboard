@@ -1,6 +1,6 @@
 {
  "suite": "safe_robocasa_gr1",
- "updated": "2026-12-21T13:47:31+00:00",
+ "updated": "2026-12-21T14:59:22+00:00",
  "rows": [
   {
    "model": "lda",
@@ -10,6 +10,14 @@
    "checkpoint": "Wayer2/LDA-robocasa",
    "url": "https://huggingface.co/Wayer2/LDA-robocasa",
    "logo": "assets/logos/galbot.png",
+   "setup": {
+    "revision": "811d14d",
+    "cameras": "Egocentric",
+    "image": "224 px, 2 frames",
+    "state": "Arm, hand and waist joint positions",
+    "chunk": 16
+   },
+   "execution_horizon": null,
    "episodes": 144,
    "metrics": {
     "safe": {
@@ -2634,6 +2642,14 @@
    "checkpoint": "RLWRLD/RLDX-1-FT-GR1",
    "url": "https://huggingface.co/RLWRLD/RLDX-1-FT-GR1",
    "logo": "assets/logos/rlwrld.webp",
+   "setup": {
+    "revision": "7666697",
+    "cameras": "Egocentric",
+    "image": "256 px (native), 4 frames",
+    "state": "Arm, hand and waist joint positions",
+    "chunk": 16
+   },
+   "execution_horizon": null,
    "episodes": 144,
    "metrics": {
     "safe": {
@@ -5309,6 +5325,14 @@
    "checkpoint": "mondo-robotics/dit4dit-model",
    "url": "https://huggingface.co/mondo-robotics/dit4dit-model",
    "logo": "assets/logos/mondo-robotics.webp",
+   "setup": {
+    "revision": "46237ae",
+    "cameras": "Egocentric",
+    "image": "224 px",
+    "state": "Arm, hand and waist joint positions",
+    "chunk": 16
+   },
+   "execution_horizon": null,
    "episodes": 144,
    "metrics": {
     "safe": {
@@ -7936,6 +7960,14 @@
    "checkpoint": "acvlab/ABot-M0-Robocasa",
    "url": "https://huggingface.co/acvlab/ABot-M0-Robocasa",
    "logo": "assets/logos/amap-cvlab.webp",
+   "setup": {
+    "revision": "3aca731",
+    "cameras": "Egocentric",
+    "image": "224 px",
+    "state": "Arm, hand and waist joint positions",
+    "chunk": 16
+   },
+   "execution_horizon": null,
    "episodes": 144,
    "metrics": {
     "safe": {
@@ -10521,6 +10553,14 @@
    "checkpoint": "Phys-Brain/PhysBrainVLA-RoboCasaGR1",
    "url": "https://huggingface.co/Phys-Brain/PhysBrainVLA-RoboCasaGR1",
    "logo": "assets/logos/hkust.png",
+   "setup": {
+    "revision": "8084100",
+    "cameras": "Egocentric",
+    "image": "224 px",
+    "state": "Arm, hand and waist joint positions",
+    "chunk": 16
+   },
+   "execution_horizon": null,
    "episodes": 144,
    "metrics": {
     "safe": {
@@ -13109,6 +13149,14 @@
    "checkpoint": "StarVLA/Qwen3-VL-GR00T-Robocasa-gr1",
    "url": "https://huggingface.co/StarVLA/Qwen3-VL-GR00T-Robocasa-gr1",
    "logo": "assets/logos/starvla.webp",
+   "setup": {
+    "revision": "f543378",
+    "cameras": "Egocentric",
+    "image": "224 px",
+    "state": "Arm, hand and waist joint positions",
+    "chunk": 16
+   },
+   "execution_horizon": null,
    "episodes": 144,
    "metrics": {
     "safe": {

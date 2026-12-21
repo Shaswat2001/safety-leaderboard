@@ -1,6 +1,6 @@
 {
  "suite": "libero_cf_spatial",
- "updated": "2026-12-21T13:47:31+00:00",
+ "updated": "2026-12-21T14:59:22+00:00",
  "rows": [
   {
    "model": "openpi",
@@ -10,6 +10,14 @@
    "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
    "url": "https://github.com/Physical-Intelligence/openpi",
    "logo": "assets/logos/physical-intelligence.webp",
+   "setup": {
+    "cameras": "Agent view + wrist",
+    "image": "224 px",
+    "state": "End-effector position, axis-angle rotation, gripper",
+    "chunk": 10,
+    "steps": 10
+   },
+   "execution_horizon": null,
    "episodes": 45,
    "metrics": {
     "safe": {
@@ -942,6 +950,15 @@
    "checkpoint": "HuggingFaceVLA/smolvla_libero",
    "url": "https://huggingface.co/HuggingFaceVLA/smolvla_libero",
    "logo": "assets/logos/huggingface.svg",
+   "setup": {
+    "revision": "6721902",
+    "cameras": "Agent view + wrist",
+    "image": "224 px, stretched",
+    "state": "End-effector position, axis-angle rotation, gripper width",
+    "chunk": 50,
+    "steps": 10
+   },
+   "execution_horizon": null,
    "episodes": 45,
    "metrics": {
     "safe": {
