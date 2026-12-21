@@ -17,11 +17,13 @@ def wilson(k, n):
 def ranked(folder, meta):
     rows = []
     for path in sorted(folder.glob("*.json")):
-        episodes = json.loads(path.read_text())["episodes"]
+        result = json.loads(path.read_text())
+        episodes = result["episodes"]
         n = len(episodes)
         rows.append({
             "model": path.stem,
             **meta.get(path.stem, {"name": path.stem}),
+            "execution_horizon": result.get("execution_horizon"),
             "episodes": n,
             "metrics": {
                 "safe": wilson(sum(not e["unsafe"] for e in episodes), n),

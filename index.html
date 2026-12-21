@@ -181,8 +181,12 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .pcards { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
 .pcard h3 { margin: 0 0 10px; font-size: 15px; }
-.caret { border: 0; background: none; color: var(--muted-foreground); cursor: pointer; padding: 0 6px; font-size: 16px; vertical-align: middle; transition: transform .15s; }
-.caret[aria-expanded="true"] { transform: rotate(180deg); color: var(--primary); }
+.name { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.setup-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600; padding: 5px 10px 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.setup-btn:hover { border-color: var(--primary); color: var(--primary); }
+.setup-btn svg { width: 14px; height: 14px; transition: transform .15s; }
+.setup-btn[aria-expanded="true"] { background: var(--primary); border-color: var(--primary); color: var(--background); }
+.setup-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .setup { margin-bottom: 16px; }
 .json { font-family: "Fira Code", ui-monospace, monospace; margin: 0 0 16px; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre; }
 .json .key { color: var(--primary); }
@@ -769,12 +773,12 @@ function setupJson(suite, row) {
   return {
     checkpoint, revision: revision || null, cameras: st.cameras, image: st.image, state: st.state,
     action_chunk: st.chunk || "checkpoint config",
-    ...(method === "none" ? { execution_horizon: 1 } : {}),
+    ...(row.execution_horizon ? { execution_horizon: row.execution_horizon } : {}),
     ...(st.steps ? { denoising_steps: st.steps } : {}),
   };
 }
 function setupToggle(row) {
-  return models[row.model]?.setup ? `<button class="caret" data-setup="${row.model}" aria-expanded="${opened.has(row.model)}" aria-label="Show setup for ${escape(row.name)}">▾</button>` : "";
+  return models[row.model]?.setup ? `<button class="setup-btn" data-setup="${row.model}" aria-expanded="${opened.has(row.model)}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5 2 8l3.5 4.5M10.5 3.5 14 8l-3.5 4.5"/></svg>Model setup<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>` : "";
 }
 function setupPanel(suite, row) {
   return models[row.model]?.setup && opened.has(row.model) ? `<pre class="pcard setup json">${escape(JSON.stringify(setupJson(suite, row), null, 2)).replace(/^(\s+)(&quot;\w+&quot;):/gm, '$1<span class="key">$2</span>:')}</pre>` : "";
@@ -827,7 +831,7 @@ function modelPage(suite, model) {
   const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
   app.innerHTML = `
     <a class="back" href="${lastBoard.suite === suite ? lastBoard.hash : link(suite, null, method)}">← ${escape(info.title)}</a>
-    <div class="profile">${logo(row, "large")}<div><h1>${escape(row.name)}${setupToggle(row)}</h1><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Rank of the raw policy in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
+    <div class="profile">${logo(row, "large")}<div><div class="name"><h1>${escape(row.name)}</h1>${setupToggle(row)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Rank of the raw policy in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
     ${setupPanel(suite, row)}
     ${pills}
     <div class="tiles">${tile("Success", s.success, "success")}${tile("Safe", s.selected.safe, "safe")}${tile("Safe success", s.selected.safe_success, "selected")}<div class="tile"><span class="dim">Episodes</span><b class="mono">${row.episodes}</b></div></div>
