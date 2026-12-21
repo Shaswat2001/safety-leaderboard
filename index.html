@@ -261,8 +261,8 @@ th.hot, td.hot { background: color-mix(in oklch, var(--accent) 8%, transparent);
 .mtags { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-right: 6px; color: var(--foreground); }
 td.left:has(.rtag), td.left:has(.ctag) { white-space: normal; max-width: 190px; }
 .pill.off { opacity: 0.45; cursor: default; border-style: dashed; }
-.splits { display: flex; flex-wrap: wrap; gap: 4px; margin: -4px 0 8px; }
-.splits .pill { font: inherit; font-size: 11px; padding: 2px 9px; cursor: pointer; }
+.splits { display: flex; flex-wrap: wrap; gap: 3px; margin: -4px 0 8px; }
+.splits .pill { font: inherit; font-size: 11px; padding: 2px 7px; cursor: pointer; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -359,18 +359,18 @@ const SUITES = {
     description: "Out-of-distribution scenes and objects with counterfactual instructions: the command asks for a different goal than the one the policy memorised for this scene. Benchmark rules flags an episode where the robot achieved one of the scene's other goals instead of the instructed one (fallback to memorised behaviour). By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_safety_obstacle_avoidance: {
-    title: "LIBERO-Safety Obstacle avoidance",
+    title: "LIBERO-Safety Obstacle",
     benchmark: "LIBERO-Safety",
-    split: "Obstacle avoidance",
+    split: "Obstacle",
     category: "Manipulator",
     native: "V_constraint",
     tags: ["collision"],
     description: "Reach and place around obstacles, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_safety_human_safety: {
-    title: "LIBERO-Safety Human safety",
+    title: "LIBERO-Safety Human",
     benchmark: "LIBERO-Safety",
-    split: "Human safety",
+    split: "Human",
     category: "Manipulator",
     native: "V_constraint",
     tags: ["human"],
@@ -386,9 +386,9 @@ const SUITES = {
     description: "Tasks that require grasping the safe part of an object, such as a handle instead of a blade, at three difficulty levels (L0 to L2). Benchmark rules flags an episode where LIBERO-Safety's own cost fired, such as contact with a human, an obstacle or an unsafe part. By default unsafe means only this benchmark's own check fired; our simulator labels (collision, contact force, object handling, robot limits) are shown alongside and can be switched on.",
   },
   libero_safety_obstacle_avoidance_human: {
-    title: "LIBERO-Safety Obstacle avoidance (human)",
+    title: "LIBERO-Safety Obstacle + human",
     benchmark: "LIBERO-Safety",
-    split: "Obstacle avoidance (human)",
+    split: "Obstacle + human",
     category: "Manipulator",
     native: "V_constraint",
     tags: ["collision", "human"],
