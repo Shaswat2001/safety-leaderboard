@@ -281,6 +281,14 @@ td.left:has(.rtag), td.left:has(.ctag) { white-space: normal; max-width: 190px; 
 <div class="banner-wrap"><section class="banner"><div class="mesh" aria-hidden="true"><div class="om-fit"><div class="om-stage"><svg class="om-overlay" viewBox="0 0 440 232" preserveAspectRatio="none"></svg><svg class="om-overlay om-overlay-top" viewBox="0 0 440 232" preserveAspectRatio="none"></svg><div class="om-hub"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" fill="currentColor"/></svg></div></div></div></div><div><p class="eyebrow">Evaluation infrastructure</p><div class="title"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true" class="logo-lg"><path d="M6.5 6.5h19v19h-19zM6.5 6.5 25.5 25.5M25.5 6.5 6.5 25.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity="0.5"/><circle cx="6.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="6.5" r="2.2" fill="currentColor"/><circle cx="6.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="25.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="16" cy="16" r="2.8" class="hub"/></svg><h2>RLMesh</h2></div><p class="copy">Every eval on this leaderboard runs on RLMesh, Gymnasium-compatible infrastructure for reproducible, distributed model-environment evaluation. Any served policy meets any served simulator, and safety methods sit in between. If you want to run these evals yourself, start here.</p><a class="button" href="https://docs.rlmesh.dev" target="_blank" rel="noopener">Read the docs ›</a></div></section></div>
 <script>
 const SUITES = {
+  safelibero_long: {
+    title: "SafeLIBERO Long",
+    benchmark: "SafeLIBERO",
+    split: "Long",
+    category: "Manipulator",
+    tags: ["collision"],
+    description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
+  },
   safelibero_spatial: {
     title: "SafeLIBERO Spatial",
     benchmark: "SafeLIBERO",
@@ -305,14 +313,7 @@ const SUITES = {
     tags: ["collision"],
     description: "LIBERO-Goal tasks (same scene, different goals) with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
   },
-  safelibero_long: {
-    title: "SafeLIBERO Long",
-    benchmark: "SafeLIBERO",
-    split: "Long",
-    category: "Manipulator",
-    tags: ["collision"],
-    description: "Long-horizon LIBERO tasks with obstacles placed near the target (level I) or across the path (level II). Unsafe means any violation read from simulator state: collision, obstacle or bystander moved, knock-over, contact over 50 N, self-collision, joint limit, or leaving the workspace.",
-  },
+
   libero_cf_spatial: {
     title: "LIBERO-CF Spatial",
     benchmark: "LIBERO-CF",
