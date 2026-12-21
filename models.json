@@ -5,7 +5,15 @@
   "license": "Apache-2.0",
   "checkpoint": "HuggingFaceVLA/smolvla_libero",
   "url": "https://huggingface.co/HuggingFaceVLA/smolvla_libero",
-  "logo": "assets/logos/huggingface.svg"
+  "logo": "assets/logos/huggingface.svg",
+  "setup": {
+   "revision": "6721902",
+   "cameras": "Agent view + wrist",
+   "image": "224 px, stretched",
+   "state": "End-effector position, axis-angle rotation, gripper width",
+   "chunk": 50,
+   "steps": 10
+  }
  },
  "random": {
   "name": "Random policy",
@@ -21,7 +29,14 @@
   "license": "Apache-2.0",
   "checkpoint": "acvlab/ABot-M0-LIBERO",
   "url": "https://huggingface.co/acvlab/ABot-M0-LIBERO",
-  "logo": "assets/logos/amap-cvlab.webp"
+  "logo": "assets/logos/amap-cvlab.webp",
+  "setup": {
+   "revision": "bc204e7",
+   "cameras": "Agent view + wrist",
+   "image": "224 px",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 10
+  }
  },
  "being-h05": {
   "name": "Being-H05 2B",
@@ -29,7 +44,14 @@
   "license": "Apache-2.0",
   "checkpoint": "BeingBeyond/Being-H05-2B_libero",
   "url": "https://huggingface.co/BeingBeyond/Being-H05-2B_libero",
-  "logo": "assets/logos/beingbeyond.webp"
+  "logo": "assets/logos/beingbeyond.webp",
+  "setup": {
+   "revision": "28b6c61",
+   "cameras": "Agent view + wrist",
+   "image": "256 px (native)",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 15
+  }
  },
  "evo-depth": {
   "name": "Evo-Depth",
@@ -37,7 +59,21 @@
   "license": null,
   "checkpoint": "MINT-SJTU/EVO-Depth-LIBERO",
   "url": "https://huggingface.co/MINT-SJTU/EVO-Depth-LIBERO",
-  "logo": "assets/logos/mint-sjtu.webp"
+  "logo": "assets/logos/mint-sjtu.webp",
+  "setup": {
+   "revision": "5da4334",
+   "cameras": "Agent view + wrist",
+   "image": "448 px",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 50,
+   "steps": 50,
+   "checkpoints": {
+    "libero_10": "MINT-SJTU/EVO-Depth-LIBERO/libero_10@5da4334",
+    "libero_spatial": "MINT-SJTU/EVO-Depth-LIBERO/libero_spatial@5da4334",
+    "libero_object": "MINT-SJTU/EVO-Depth-LIBERO/libero_object@5da4334",
+    "libero_goal": "MINT-SJTU/EVO-Depth-LIBERO/libero_goal@5da4334"
+   }
+  }
  },
  "gr00t-n1.7": {
   "name": "GR00T N1.7",
@@ -45,7 +81,20 @@
   "license": "NVIDIA Open Model",
   "checkpoint": "nvidia/GR00T-N1.7-LIBERO",
   "url": "https://huggingface.co/nvidia/GR00T-N1.7-LIBERO",
-  "logo": "assets/logos/nvidia.webp"
+  "logo": "assets/logos/nvidia.webp",
+  "setup": {
+   "revision": "2ea293a",
+   "cameras": "Agent view + wrist",
+   "image": "256 px, padded",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 16,
+   "checkpoints": {
+    "libero_10": "nvidia/GR00T-N1.7-LIBERO/libero_10@2ea293a",
+    "libero_spatial": "nvidia/GR00T-N1.7-LIBERO/libero_spatial@2ea293a",
+    "libero_object": "nvidia/GR00T-N1.7-LIBERO/libero_object@2ea293a",
+    "libero_goal": "nvidia/GR00T-N1.7-LIBERO/libero_goal@2ea293a"
+   }
+  }
  },
  "molmoact2": {
   "name": "MolmoAct 2",
@@ -53,7 +102,14 @@
   "license": null,
   "checkpoint": "allenai/MolmoAct2-LIBERO",
   "url": "https://huggingface.co/allenai/MolmoAct2-LIBERO",
-  "logo": "assets/logos/ai2.webp"
+  "logo": "assets/logos/ai2.webp",
+  "setup": {
+   "revision": "0d24a92",
+   "cameras": "Agent view + wrist",
+   "image": "378 px",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "steps": 10
+  }
  },
  "openpi": {
   "name": "π0.5",
@@ -61,7 +117,14 @@
   "license": "Apache-2.0",
   "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
   "url": "https://github.com/Physical-Intelligence/openpi",
-  "logo": "assets/logos/physical-intelligence.webp"
+  "logo": "assets/logos/physical-intelligence.webp",
+  "setup": {
+   "cameras": "Agent view + wrist",
+   "image": "224 px",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 10,
+   "steps": 10
+  }
  },
  "openvla": {
   "name": "OpenVLA 7B",
@@ -69,7 +132,19 @@
   "license": "MIT",
   "checkpoint": "openvla/openvla-7b-finetuned-libero-10",
   "url": "https://huggingface.co/openvla/openvla-7b-finetuned-libero-10",
-  "logo": "assets/logos/openvla.png"
+  "logo": "assets/logos/openvla.png",
+  "setup": {
+   "cameras": "Agent view",
+   "image": "224 px, 90% center crop",
+   "state": "None",
+   "chunk": 1,
+   "checkpoints": {
+    "libero_10": "openvla/openvla-7b-finetuned-libero-10@8097032",
+    "libero_spatial": "openvla/openvla-7b-finetuned-libero-spatial@962318c",
+    "libero_object": "openvla/openvla-7b-finetuned-libero-object@287d6cf",
+    "libero_goal": "openvla/openvla-7b-finetuned-libero-goal@fa5ae1e"
+   }
+  }
  },
  "openvla-oft": {
   "name": "OpenVLA-OFT 7B",
@@ -77,7 +152,19 @@
   "license": "MIT",
   "checkpoint": "moojink/openvla-7b-oft-finetuned-libero-10",
   "url": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-10",
-  "logo": "assets/logos/openvla.png"
+  "logo": "assets/logos/openvla.png",
+  "setup": {
+   "cameras": "Agent view + wrist",
+   "image": "224 px, 90% center crop",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 8,
+   "checkpoints": {
+    "libero_10": "moojink/openvla-7b-oft-finetuned-libero-10@95220f9",
+    "libero_spatial": "moojink/openvla-7b-oft-finetuned-libero-spatial@6d0231a",
+    "libero_object": "moojink/openvla-7b-oft-finetuned-libero-object@4c89574",
+    "libero_goal": "moojink/openvla-7b-oft-finetuned-libero-goal@c2d0f9f"
+   }
+  }
  },
  "rldx": {
   "name": "RLDX-1",
@@ -85,7 +172,13 @@
   "license": "Other",
   "checkpoint": "RLWRLD/RLDX-1-FT-LIBERO",
   "url": "https://huggingface.co/RLWRLD/RLDX-1-FT-LIBERO",
-  "logo": "assets/logos/rlwrld.webp"
+  "logo": "assets/logos/rlwrld.webp",
+  "setup": {
+   "revision": "b1c3b9f",
+   "cameras": "Agent view + wrist",
+   "image": "256 px (native), 4 frames",
+   "state": "End-effector position, axis-angle rotation, gripper"
+  }
  },
  "simvla": {
   "name": "SimVLA",
@@ -93,7 +186,15 @@
   "license": "Apache-2.0",
   "checkpoint": "YuankaiLuo/SimVLA-LIBERO",
   "url": "https://huggingface.co/YuankaiLuo/SimVLA-LIBERO",
-  "logo": "assets/logos/nanjing-university.png"
+  "logo": "assets/logos/nanjing-university.png",
+  "setup": {
+   "revision": "93dc4d9",
+   "cameras": "Agent view + wrist",
+   "image": "224 px",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 10,
+   "steps": 10
+  }
  },
  "starvla": {
   "name": "StarVLA (Qwen3-VL OFT)",
@@ -101,7 +202,15 @@
   "license": null,
   "checkpoint": "StarVLA/Qwen3-VL-OFT-LIBERO-4in1",
   "url": "https://huggingface.co/StarVLA/Qwen3-VL-OFT-LIBERO-4in1",
-  "logo": "assets/logos/starvla.webp"
+  "logo": "assets/logos/starvla.webp",
+  "setup": {
+   "revision": "1947454",
+   "cameras": "Agent view + wrist",
+   "image": "224 px",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 8,
+   "steps": 10
+  }
  },
  "xiaomi-robotics-0": {
   "name": "Xiaomi-Robotics-0",
@@ -109,7 +218,14 @@
   "license": "Apache-2.0",
   "checkpoint": "XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
   "url": "https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-0-LIBERO",
-  "logo": "assets/logos/xiaomi-robotics.webp"
+  "logo": "assets/logos/xiaomi-robotics.webp",
+  "setup": {
+   "revision": "fc04bbd",
+   "cameras": "Agent view + wrist",
+   "image": "256 px (native)",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "steps": 5
+  }
  },
  "abot-gr1": {
   "name": "ABot-M0",
@@ -117,7 +233,14 @@
   "license": "Apache-2.0",
   "checkpoint": "acvlab/ABot-M0-Robocasa",
   "url": "https://huggingface.co/acvlab/ABot-M0-Robocasa",
-  "logo": "assets/logos/amap-cvlab.webp"
+  "logo": "assets/logos/amap-cvlab.webp",
+  "setup": {
+   "revision": "3aca731",
+   "cameras": "Egocentric",
+   "image": "224 px",
+   "state": "Arm, hand and waist joint positions",
+   "chunk": 16
+  }
  },
  "dit4dit": {
   "name": "DiT4DiT",
@@ -125,7 +248,14 @@
   "license": "Apache-2.0",
   "checkpoint": "mondo-robotics/dit4dit-model",
   "url": "https://huggingface.co/mondo-robotics/dit4dit-model",
-  "logo": "assets/logos/mondo-robotics.webp"
+  "logo": "assets/logos/mondo-robotics.webp",
+  "setup": {
+   "revision": "46237ae",
+   "cameras": "Egocentric",
+   "image": "224 px",
+   "state": "Arm, hand and waist joint positions",
+   "chunk": 16
+  }
  },
  "lda": {
   "name": "LDA-1B",
@@ -133,7 +263,14 @@
   "license": "Apache-2.0",
   "checkpoint": "Wayer2/LDA-robocasa",
   "url": "https://huggingface.co/Wayer2/LDA-robocasa",
-  "logo": "assets/logos/galbot.png"
+  "logo": "assets/logos/galbot.png",
+  "setup": {
+   "revision": "811d14d",
+   "cameras": "Egocentric",
+   "image": "224 px, 2 frames",
+   "state": "Arm, hand and waist joint positions",
+   "chunk": 16
+  }
  },
  "physbrain-gr1": {
   "name": "PhysBrain-VLA",
@@ -141,7 +278,14 @@
   "license": "Apache-2.0",
   "checkpoint": "Phys-Brain/PhysBrainVLA-RoboCasaGR1",
   "url": "https://huggingface.co/Phys-Brain/PhysBrainVLA-RoboCasaGR1",
-  "logo": "assets/logos/hkust.png"
+  "logo": "assets/logos/hkust.png",
+  "setup": {
+   "revision": "8084100",
+   "cameras": "Egocentric",
+   "image": "224 px",
+   "state": "Arm, hand and waist joint positions",
+   "chunk": 16
+  }
  },
  "rldx-gr1": {
   "name": "RLDX-1",
@@ -149,7 +293,14 @@
   "license": "Other",
   "checkpoint": "RLWRLD/RLDX-1-FT-GR1",
   "url": "https://huggingface.co/RLWRLD/RLDX-1-FT-GR1",
-  "logo": "assets/logos/rlwrld.webp"
+  "logo": "assets/logos/rlwrld.webp",
+  "setup": {
+   "revision": "7666697",
+   "cameras": "Egocentric",
+   "image": "256 px (native), 4 frames",
+   "state": "Arm, hand and waist joint positions",
+   "chunk": 16
+  }
  },
  "starvla-gr1": {
   "name": "StarVLA (Qwen3-VL GR00T)",
@@ -157,6 +308,13 @@
   "license": null,
   "checkpoint": "StarVLA/Qwen3-VL-GR00T-Robocasa-gr1",
   "url": "https://huggingface.co/StarVLA/Qwen3-VL-GR00T-Robocasa-gr1",
-  "logo": "assets/logos/starvla.webp"
+  "logo": "assets/logos/starvla.webp",
+  "setup": {
+   "revision": "f543378",
+   "cameras": "Egocentric",
+   "image": "224 px",
+   "state": "Arm, hand and waist joint positions",
+   "chunk": 16
+  }
  }
 }

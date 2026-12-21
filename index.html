@@ -181,6 +181,11 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .pcards { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
 .pcard { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
 .pcard h3 { margin: 0 0 10px; font-size: 15px; }
+.caret { border: 0; background: none; color: var(--muted-foreground); cursor: pointer; padding: 0 6px; font-size: 16px; vertical-align: middle; transition: transform .15s; }
+.caret[aria-expanded="true"] { transform: rotate(180deg); color: var(--primary); }
+.setup { margin-bottom: 16px; }
+.json { font-family: "Fira Code", ui-monospace, monospace; margin: 0 0 16px; font-size: 13px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+.json .key { color: var(--primary); }
 .brow { display: grid; grid-template-columns: 76px 1fr 1fr; gap: 12px; align-items: center; font-size: 13px; padding: 4px 0; }
 .brow.v { grid-template-columns: 110px 1fr; }
 .brow > div { display: flex; align-items: center; gap: 8px; }
@@ -517,7 +522,7 @@ const TIPS = {
 };
 const METRICS = { selected: "Safe success", safe: "Safe", success: "Success" };
 const scopes = { physical: new Set([...ALL_GROUPS[0].types, ...ALL_GROUPS[1].types, ...ALL_GROUPS[2].types]), native: new Set(ALL_GROUPS[4].types) };
-let scope = scopes.physical, sortKey = "rank", expanded = new Set(), showCi = false, picking = false;
+let scope = scopes.physical, sortKey = "rank", expanded = new Set(), opened = new Set(), showCi = false, picking = false;
 let method = "none", view = "models", family = "All", metric = "selected";
 let tab = "overview", filters = { task: "all", level: "all", outcome: "all" }, shown = 12;
 function link(suite, model, m) { return `#/${suite}${model ? `/${model}` : ""}${m && m !== "none" ? `?method=${m}` : ""}`; }
@@ -755,6 +760,23 @@ function bindScope(on, redraw) {
 function bar(metric, color) {
   return `<span class="track"><i style="width: ${Math.round((metric.rate ?? 0) * 100)}%; background: var(--${color})"></i></span>${rate(metric)}`;
 }
+function setupJson(suite, row) {
+  const st = row.setup;
+  const libero = suite.replace("libero_cf_", "libero_").replace("safelibero_", "libero_").replace(/_focused$/, "").replace("libero_long", "libero_10");
+  const [checkpoint, revision] = (st.checkpoints ? st.checkpoints[libero] || st.checkpoints.libero_10 : `${row.checkpoint}@${st.revision || ""}`).split("@");
+  return {
+    checkpoint, revision: revision || null, cameras: st.cameras, image: st.image, state: st.state,
+    action_chunk: st.chunk || "checkpoint config",
+    ...(method === "none" ? { execution_horizon: 1 } : {}),
+    ...(st.steps ? { denoising_steps: st.steps } : {}),
+  };
+}
+function setupToggle(row) {
+  return row.setup ? `<button class="caret" data-setup="${row.model}" aria-expanded="${opened.has(row.model)}" aria-label="Show setup for ${escape(row.name)}">▾</button>` : "";
+}
+function setupPanel(suite, row) {
+  return row.setup && opened.has(row.model) ? `<pre class="pcard setup json">${escape(JSON.stringify(setupJson(suite, row), null, 2)).replace(/^(\s+)(&quot;\w+&quot;):/gm, '$1<span class="key">$2</span>:')}</pre>` : "";
+}
 function overviewPane(suite, model, row, s) {
   const board = boards[suite], tasks = {};
   row.scenarios.forEach((e) => (tasks[e.task] ||= []).push(e));
@@ -803,7 +825,8 @@ function modelPage(suite, model) {
   const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
   app.innerHTML = `
     <a class="back" href="${link(suite, null, method)}">← ${escape(info.title)}</a>
-    <div class="profile">${logo(row, "large")}<div><h1>${escape(row.name)}</h1><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Rank of the raw policy in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
+    <div class="profile">${logo(row, "large")}<div><h1>${escape(row.name)}${setupToggle(row)}</h1><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Rank of the raw policy in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
+    ${setupPanel(suite, row)}
     ${pills}
     <div class="tiles">${tile("Success", s.success, "success")}${tile("Safe", s.selected.safe, "safe")}${tile("Safe success", s.selected.safe_success, "selected")}<div class="tile"><span class="dim">Episodes</span><b class="mono">${row.episodes}</b></div></div>
     ${method === "none" ? "" : `<p class="mnote">${methodNote(board)}</p>`}
@@ -814,6 +837,7 @@ function modelPage(suite, model) {
   const on = (selector, handler) => app.querySelectorAll(selector).forEach((el) => el.addEventListener("click", (event) => handler(el, event)));
   bindScope(on, redraw);
   on("[data-tab]", (b) => { tab = b.dataset.tab; redraw(); });
+  on("[data-setup]", (b) => { opened.has(model) ? opened.delete(model) : opened.add(model); redraw(); });
   on("[data-more]", () => { shown += 12; redraw(); });
   on("[data-cam]", (b) => {
     const fig = b.closest("figure"), video = fig.querySelector("video"), time = video.currentTime, playing = !video.paused;
