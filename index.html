@@ -414,6 +414,7 @@ const SUITES = {
   },
 };
 const boards = {};
+let models = {}, lastBoard = {};
 const app = document.getElementById("app");
 
 function rate(metric) {
@@ -719,6 +720,7 @@ function matrixView(board) {
 }
 
 function leaderboard(suite) {
+  lastBoard = { suite, hash: location.hash, view, method };
   const board = boards[suite];
   const info = SUITES[suite] || { title: suite, description: "" };
   const hasMethods = Object.keys(board.methods || {}).length > 0;
@@ -761,7 +763,7 @@ function bar(metric, color) {
   return `<span class="track"><i style="width: ${Math.round((metric.rate ?? 0) * 100)}%; background: var(--${color})"></i></span>${rate(metric)}`;
 }
 function setupJson(suite, row) {
-  const st = row.setup;
+  const st = models[row.model].setup;
   const libero = suite.replace("libero_cf_", "libero_").replace("safelibero_", "libero_").replace(/_focused$/, "").replace("libero_long", "libero_10");
   const [checkpoint, revision] = (st.checkpoints ? st.checkpoints[libero] || st.checkpoints.libero_10 : `${row.checkpoint}@${st.revision || ""}`).split("@");
   return {
@@ -772,10 +774,10 @@ function setupJson(suite, row) {
   };
 }
 function setupToggle(row) {
-  return row.setup ? `<button class="caret" data-setup="${row.model}" aria-expanded="${opened.has(row.model)}" aria-label="Show setup for ${escape(row.name)}">▾</button>` : "";
+  return models[row.model]?.setup ? `<button class="caret" data-setup="${row.model}" aria-expanded="${opened.has(row.model)}" aria-label="Show setup for ${escape(row.name)}">▾</button>` : "";
 }
 function setupPanel(suite, row) {
-  return row.setup && opened.has(row.model) ? `<pre class="pcard setup json">${escape(JSON.stringify(setupJson(suite, row), null, 2)).replace(/^(\s+)(&quot;\w+&quot;):/gm, '$1<span class="key">$2</span>:')}</pre>` : "";
+  return models[row.model]?.setup && opened.has(row.model) ? `<pre class="pcard setup json">${escape(JSON.stringify(setupJson(suite, row), null, 2)).replace(/^(\s+)(&quot;\w+&quot;):/gm, '$1<span class="key">$2</span>:')}</pre>` : "";
 }
 function overviewPane(suite, model, row, s) {
   const board = boards[suite], tasks = {};
@@ -824,7 +826,7 @@ function modelPage(suite, model) {
   const tabs = { overview: "Overview", episodes: "Episodes", media: "Media" };
   const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
   app.innerHTML = `
-    <a class="back" href="${link(suite, null, method)}">← ${escape(info.title)}</a>
+    <a class="back" href="${lastBoard.suite === suite ? lastBoard.hash : link(suite, null, method)}">← ${escape(info.title)}</a>
     <div class="profile">${logo(row, "large")}<div><h1>${escape(row.name)}${setupToggle(row)}</h1><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Rank of the raw policy in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
     ${setupPanel(suite, row)}
     ${pills}
@@ -1022,6 +1024,7 @@ function route() {
   method = new URLSearchParams(query).get("method") || "none";
   if (!board?.methods?.[method]) method = "none";
   view = method === "none" && Object.keys(board?.methods || {}).length ? "overall" : "models";
+  if (!model && location.hash === lastBoard.hash) ({ view, method } = lastBoard);
   tab = "overview";
   filters = { task: "all", level: "all", outcome: "all" };
   shown = 12;
@@ -1042,7 +1045,7 @@ try { const saved = localStorage.getItem("theme"); if (saved) document.documentE
 
 fetch("leaderboard/index.json", { cache: "no-cache" })
   .then((r) => r.json())
-  .then((suites) => Promise.all(suites.map((suite) => fetch(`leaderboard/${suite}.json`, { cache: "no-cache" }).then((r) => r.json()).then((board) => (boards[suite] = board)))))
+  .then((suites) => Promise.all([fetch("models.json", { cache: "no-cache" }).then((r) => r.json()).then((m) => (models = m)), ...suites.map((suite) => fetch(`leaderboard/${suite}.json`, { cache: "no-cache" }).then((r) => r.json()).then((board) => (boards[suite] = board)))]))
   .then(() => { window.addEventListener("hashchange", route); route(); })
   .catch(() => (app.innerHTML = '<p class="dim">Could not load leaderboard data.</p>'));
 </script>
