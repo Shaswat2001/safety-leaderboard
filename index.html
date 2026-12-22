@@ -706,7 +706,7 @@ function heat(d) {
   return `background: color-mix(in oklch, var(--${t >= 0 ? "safe" : "unsafe"}) ${Math.round(Math.abs(t) * 85)}%, var(--background-tertiary))`;
 }
 function matrixView(board) {
-  const runs = Object.entries(board.methods).sort((a, b) => paired(board, b[0], metric).mean - paired(board, a[0], metric).mean);
+  const runs = Object.entries(board.methods).sort(([a], [b]) => a.localeCompare(b));
   const head = `<tr><th></th>${runs.map(([id, m]) => `<th class="col" data-goto="${id}">${escape(m.name)}</th>`).join("")}</tr>`;
   const body = board.rows.map((row) => {
     const base = headline(stats(row), metric);
