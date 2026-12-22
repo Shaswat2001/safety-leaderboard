@@ -457,6 +457,8 @@ function overview() {
   const card = ([suite, board]) => {
     const info = SUITES[suite] || { title: suite, description: "" };
     const splits = info.benchmark ? `<div class="splits">${siblings(suite).map((k) => boards[k] ? `<button class="pill ${k === suite ? "on" : ""}" data-pick="${k}">${escape(SUITES[k].split)}</button>` : `<span class="pill off" data-tip="Raw runs in progress">${escape(SUITES[k].split)}</span>`).join("")}</div>` : "";
+    // rank with the board's own default scope so the card matches what opens
+    scope = info.native ? scopes.native : scopes.physical;
     const top = ranked(board.rows).slice(0, 3).map(({ row, s }) => `<div class="mini"><span>${s.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(s.selected.safe_success.rate * 100)}%</span></div>`).join("");
     const nm = Object.keys(board.methods || {}).length;
     return `<div class="card" data-suite="${suite}"><h3>${escape(info.benchmark || info.title)}</h3>${splits}<p>${info.benchmark ? `${escape(info.split)}: ` : ""}${board.rows.length} models · ${nm ? `${nm} method${nm > 1 ? "s" : ""} · ` : ""}${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p><div class="ctags">${tags(benchTags(suite))}</div>${top}</div>`;
