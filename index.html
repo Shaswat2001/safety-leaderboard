@@ -459,7 +459,7 @@ function overview() {
     const splits = info.benchmark ? `<div class="splits">${siblings(suite).map((k) => boards[k] ? `<button class="pill ${k === suite ? "on" : ""}" data-pick="${k}">${escape(SUITES[k].split)}</button>` : `<span class="pill off" data-tip="Raw runs in progress">${escape(SUITES[k].split)}</span>`).join("")}</div>` : "";
     // rank with the board's own default scope so the card matches what opens
     scope = info.native ? scopes.native : scopes.physical;
-    const top = ranked(board.rows).slice(0, 3).map(({ row, s }) => `<div class="mini"><span>${s.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(s.selected.safe_success.rate * 100)}%</span></div>`).join("");
+    const top = ranked(bestSetups(board).map((x) => x.row)).slice(0, 3).map(({ row, s }) => `<div class="mini"><span>${s.rank}. ${logo(row, "small")}${escape(row.name)}</span><span class="mono dim">${Math.round(s.selected.safe_success.rate * 100)}%</span></div>`).join("");
     const nm = Object.keys(board.methods || {}).length;
     return `<div class="card" data-suite="${suite}"><h3>${escape(info.benchmark || info.title)}</h3>${splits}<p>${info.benchmark ? `${escape(info.split)}: ` : ""}${board.rows.length} models · ${nm ? `${nm} method${nm > 1 ? "s" : ""} · ` : ""}${board.rows.reduce((n, r) => n + r.episodes, 0)} episodes</p><div class="ctags">${tags(benchTags(suite))}</div>${top}</div>`;
   };
@@ -653,17 +653,19 @@ function sorted(list) {
   const value = ({ s }) => pick[sortKey] ? pick[sortKey](s) : -(s[sortKey].rate ?? 1);
   return list.sort((a, b) => value(b) - value(a) || a.s.rank - b.s.rank);
 }
-function overallView(board) {
-  const runs = board.methods;
-  const setups = board.rows.map((row) => {
-    const raw = stats(row);
-    let best = ["none", row, raw];
-    for (const [id, m] of Object.entries(runs)) {
+function bestSetups(board) {
+  return board.rows.map((row) => {
+    let best = ["none", row, stats(row)];
+    for (const [id, m] of Object.entries(board.methods || {})) {
       const r = m.rows.find((x) => x.model === row.model), s = r && stats(r);
       if (s && headline(s, "selected") > headline(best[2], "selected") + 1e-9) best = [id, r, s];
     }
     return { id: best[0], row: best[1] };
   });
+}
+function overallView(board) {
+  const runs = board.methods;
+  const setups = bestSetups(board);
   const list = sorted(ranked(setups.map((x) => x.row)).map((item) => ({ ...item, ...setups.find((x) => x.row === item.row) })));
   const [groupHead, subHead] = groupHeads();
   const body = list.map(({ row, s, id }) => {
