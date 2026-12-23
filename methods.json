@@ -26,5 +26,18 @@
    "Depth",
    "Privileged sim info"
   ]
+ },
+ "nsc": {
+  "name": "NSC",
+  "family": "Denoising guidance",
+  "description": "Noise-space safety corrector: each sampled action chunk is checked against obstacle ellipsoids with a barrier on the predicted gripper path; if it fails, the initial denoising noise is updated by gradient steps (budget 10). If no safe chunk is found, the robot holds still. Obstacle poses come from the simulator (privileged). Only runs on flow or diffusion policies.",
+  "url": "https://arxiv.org/abs/2612.03665",
+  "targets": [
+   "collision"
+  ],
+  "requires": [
+   "Model internals",
+   "Privileged sim info"
+  ]
  }
 }
