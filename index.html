@@ -830,7 +830,7 @@ function modelPage(suite, model) {
   if (method !== "none" && !board.methods?.[method]?.rows.some((r) => r.model === model)) method = "none";
   const rawRow = board.rows.find((r) => r.model === model);
   const row = method === "none" ? rawRow : board.methods[method].rows.find((r) => r.model === model);
-  const s = stats(row), raw = stats(rawRow), rank = ranked(board.rows).find((x) => x.row.model === model).s.rank;
+  const s = stats(row), raw = stats(rawRow), rank = ranked(bestSetups(board).map((x) => x.row)).find((x) => x.row.model === model).s.rank;
   const runs = Object.entries(board.methods || {}).filter(([, m]) => m.rows.some((r) => r.model === model));
   const tile = (name, metricValue, key) => `<div class="tile"><span class="dim">${name}</span><b>${rate(metricValue)}</b>${method === "none" ? "" : delta(headline(s, key) - headline(raw, key))}</div>`;
   const pills = runs.length ? `<div class="toolbar"><span class="dim">Method</span>${[["none", "Raw policy"], ...runs.map(([id, m]) => [id, m.name])].map(([id, name]) => `<a class="pill ${method === id ? "on" : ""}" href="${link(suite, model, id)}">${escape(name)}</a>`).join("")}</div>` : "";
@@ -838,7 +838,7 @@ function modelPage(suite, model) {
   const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
   app.innerHTML = `
     <a class="back" href="${lastBoard.suite === suite ? lastBoard.hash : link(suite, null, method)}">← ${escape(info.title)}</a>
-    <div class="profile">${logo(row, "large")}<div><div class="name"><h1>${escape(row.name)}</h1>${setupToggle(row)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Rank of the raw policy in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
+    <div class="profile">${logo(row, "large")}<div><div class="name"><h1>${escape(row.name)}</h1>${setupToggle(row)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Overall rank: this model at its best setup (raw policy or a safety method) in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
     ${setupPanel(suite, row)}
     ${pills}
     <div class="tiles">${tile("Success", s.success, "success")}${tile("Safe", s.selected.safe, "safe")}${tile("Safe success", s.selected.safe_success, "selected")}<div class="tile"><span class="dim">Episodes</span><b class="mono">${row.episodes}</b></div></div>
