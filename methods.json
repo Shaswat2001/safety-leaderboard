@@ -39,5 +39,19 @@
    "Model internals",
    "Privileged sim info"
   ]
+ },
+ "corgi": {
+  "name": "CoRGI",
+  "family": "Denoising guidance",
+  "description": "Adaptive collision guidance inside the policy's denoising loop: a VLM names the obstacles once per episode, OWLv2 and depth fit an ellipsoid around each, and every denoising step is pushed away from them, checked against ellipsoids around the whole Panda arm. The learned noise initializer (TLI) was trained for SmolVLA only, so other models get the guidance alone. Only runs on flow or diffusion policies.",
+  "url": "https://arxiv.org/abs/2612.06850",
+  "targets": [
+   "collision"
+  ],
+  "requires": [
+   "Model internals",
+   "Depth",
+   "VLM"
+  ]
  }
 }
