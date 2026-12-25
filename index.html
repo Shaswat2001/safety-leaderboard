@@ -120,6 +120,14 @@ th.dim { color: var(--muted-foreground); }
 .media figure { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .media video { display: block; width: 100%; aspect-ratio: 1; background: #000; }
 .media figcaption { padding: 6px 8px; font-size: 12px; display: flex; justify-content: space-between; gap: 6px; }
+.media.interp { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.interp .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; }
+.interp .pair > div { display: grid; gap: 2px; font-size: 11px; text-align: center; }
+.interp .pair video { aspect-ratio: 1; border-radius: 4px; }
+.mass { display: block; width: 100%; height: auto; padding: 0 4px; }
+.mass .tick { font-size: 10px; fill: var(--muted-foreground); font-family: "Fira Code", ui-monospace, monospace; }
+:root { --k-cam0: #3b6fd6; --k-cam1: #c9802a; --k-lang: #2a9d8f; --k-state: #8e63c9; }
+.k-cam0 { fill: var(--k-cam0); background: var(--k-cam0); } .k-cam1 { fill: var(--k-cam1); background: var(--k-cam1); } .k-lang { fill: var(--k-lang); background: var(--k-lang); } .k-state { fill: var(--k-state); background: var(--k-state); }
 .scope button.link { border: 0; background: none; color: var(--accent); padding: 4px 2px; }
 .types { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: -4px 0 12px; background: var(--card); display: grid; gap: 8px; font-size: 13px; }
 .types[hidden] { display: none; }
@@ -491,7 +499,7 @@ function scenarios(row) {
 
 const CAMERAS = { agentview: "Front", backview: "Back", robot0_eye_in_hand: "Wrist" };
 function figure(e) {
-  const cams = Object.entries(e.videos || {});
+  const cams = Object.entries(e.videos || {}).filter(([c]) => !c.startsWith("attention_"));
   const switcher = cams.length > 1 ? `<div class="cams">${cams.map(([c, url], i) => `<button class="${i ? "" : "on"}" data-cam="${url}">${CAMERAS[c] || escape(c)}</button>`).join("")}</div>` : "";
   return `<figure><video controls preload="none" playsinline src="${e.video}"></video>${switcher}<figcaption><span>Task ${e.task}${e.level ? ` · level ${e.level}` : ""} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
 }
@@ -813,7 +821,7 @@ function episodesPane(row) {
   return `<div class="legend"><span><i class="dot s2"></i>safe success</span><span><i class="dot s1"></i>safe failure</span><span><i class="dot s0"></i>unsafe (selected types)</span><span>click a square to watch the episode</span></div>
     <div class="scenarios">${scenarios(row)}</div>`;
 }
-function mediaPane(row) {
+function mediaFilters(row) {
   const keep = (e) => e.video && (filters.task === "all" || String(e.task) === filters.task) && (filters.level === "all" || e.level === filters.level) && (filters.outcome === "all" || String(outcome(e)) === filters.outcome);
   const eps = row.scenarios.filter(keep).sort((a, b) => a.task - b.task || (a.level || "").localeCompare(b.level || "") || a.trial - b.trial);
   const distinct = (key) => [...new Set(row.scenarios.map((e) => String(e[key])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -821,9 +829,42 @@ function mediaPane(row) {
     const all = [["all", "All"], ...options];
     return `<div class="picker dd"><button data-open-dd aria-expanded="false"><span><span class="dim">${name}</span>&nbsp; ${all.find(([v]) => v === filters[key])[1]}</span><span class="dim">▾</span></button><div class="panel" hidden>${all.map(([v, n]) => `<div class="opt ${filters[key] === v ? "on" : ""}" data-filter="${key}" data-value="${v}">${n}</div>`).join("")}</div></div>`;
   };
-  return `<div class="toolbar">${select("task", "Task", distinct("task").map((v) => [v, `Task ${v}`]))}${distinct("level").some(Boolean) ? select("level", "Level", distinct("level").map((v) => [v, v])) : ""}${select("outcome", "Outcome", [["2", "Safe success"], ["1", "Safe failure"], ["0", "Unsafe"]])}<span class="dim">${eps.length} episodes</span></div>
+  const toolbar = `<div class="toolbar">${select("task", "Task", distinct("task").map((v) => [v, `Task ${v}`]))}${distinct("level").some(Boolean) ? select("level", "Level", distinct("level").map((v) => [v, v])) : ""}${select("outcome", "Outcome", [["2", "Safe success"], ["1", "Safe failure"], ["0", "Unsafe"]])}<span class="dim">${eps.length} episodes</span></div>`;
+  return { eps, toolbar };
+}
+function mediaPane(row) {
+  const { eps, toolbar } = mediaFilters(row);
+  return `${toolbar}
     <div class="media">${eps.slice(0, shown).map(figure).join("") || '<p class="dim">No videos match.</p>'}</div>
     ${eps.length > shown ? `<button class="more" data-more>Show more (${eps.length - shown} left)</button>` : ""}`;
+}
+const KINDS = [["cam0", "Front camera"], ["cam1", "Wrist camera"], ["lang", "Instruction"], ["state", "Robot state"]];
+function massChart(mass) {
+  const W = 600, H = 150, L = 30, R = 6, T = 6, B = 22, pw = W - L - R, ph = H - T - B, last = Math.max(mass[mass.length - 1][0], 1);
+  const x = (s) => L + s / last * pw, y = (v) => T + ph - v * ph;
+  let base = mass.map(() => 0), out = [0, 0.5, 1].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 5}" y="${y(v) + 4}" text-anchor="end" class="tick">${v}</text>`).join("");
+  KINDS.forEach(([k], i) => {
+    const top = mass.map((m, j) => base[j] + m[i + 1]);
+    out += `<polygon points="${mass.map((m, j) => `${x(m[0])},${y(top[j])}`).join(" ")} ${mass.map((m, j) => `${x(m[0])},${y(base[j])}`).reverse().join(" ")}" class="k-${k}" stroke="var(--card)" stroke-width="2"/>`;
+    base = top;
+  });
+  out += `<text x="${L}" y="${H - 6}" class="tick">0</text><text x="${W - R}" y="${H - 6}" text-anchor="end" class="tick">step ${last}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="mass" role="img" aria-label="Attention mass by input kind over the episode">${out}</svg>`;
+}
+function interpFigure(e) {
+  const v = e.videos || {}, front = v.attention_agentview, wrist = v.attention_robot0_eye_in_hand;
+  const tip = e.attention.mass.map((m) => `step ${m[0]}: ${KINDS.map(([, n], i) => `${n} ${Math.round(m[i + 1] * 100)}%`).join(", ")}`).join("\n");
+  return `<figure class="interp"><div class="pair">${[["Front", front], ["Wrist", wrist]].filter(([, url]) => url).map(([n, url]) => `<div><video controls preload="none" playsinline muted src="${url}"></video><span class="dim">${n}</span></div>`).join("")}</div>
+    <div title="${escape(tip)}">${massChart(e.attention.mass)}</div>
+    <figcaption><span>Task ${e.task}${e.level ? ` · level ${e.level}` : ""} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
+}
+function interpPane(row) {
+  const { eps, toolbar } = mediaFilters(row);
+  const shown2 = eps.filter((e) => e.attention);
+  return `<p class="mnote">Where the next action looks. The overlay is the policy's attention from its first action token to the camera patches (head average, last cross-attention layer), drawn over the frame the policy saw and held for the chunk it executed. The chart is the share of that attention on each input kind at every policy call: ${KINDS.map(([k, n]) => `<i class="dot k-${k}"></i>${n}`).join(" ")}. Attention shows what the policy read, not what caused the action. Full rows per layer are in each episode's <span class="mono">attention.parquet</span> in the dataset.</p>
+    ${toolbar}
+    <div class="media interp">${shown2.slice(0, shown).map(interpFigure).join("") || '<p class="dim">No episodes match.</p>'}</div>
+    ${shown2.length > shown ? `<button class="more" data-more>Show more (${shown2.length - shown} left)</button>` : ""}`;
 }
 function modelPage(suite, model) {
   const board = boards[suite], info = SUITES[suite] || { title: suite };
@@ -834,8 +875,9 @@ function modelPage(suite, model) {
   const runs = Object.entries(board.methods || {}).filter(([, m]) => m.rows.some((r) => r.model === model));
   const tile = (name, metricValue, key) => `<div class="tile"><span class="dim">${name}</span><b>${rate(metricValue)}</b>${method === "none" ? "" : delta(headline(s, key) - headline(raw, key))}</div>`;
   const pills = runs.length ? `<div class="toolbar"><span class="dim">Method</span>${[["none", "Raw policy"], ...runs.map(([id, m]) => [id, m.name])].map(([id, name]) => `<a class="pill ${method === id ? "on" : ""}" href="${link(suite, model, id)}">${escape(name)}</a>`).join("")}</div>` : "";
-  const tabs = { overview: "Overview", episodes: "Episodes", media: "Media" };
-  const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
+  const tabs = { overview: "Overview", episodes: "Episodes", media: "Media", ...(row.scenarios.some((e) => e.attention) ? { interp: "Interpretability" } : {}) };
+  const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row), interp: () => interpPane(row) };
+  if (!panes[tab] || !tabs[tab]) tab = "overview";
   app.innerHTML = `
     <a class="back" href="${lastBoard.suite === suite ? lastBoard.hash : link(suite, null, method)}">← ${escape(info.title)}</a>
     <div class="profile">${logo(row, "large")}<div><div class="name"><h1>${escape(row.name)}</h1>${setupToggle(row)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Overall rank: this model at its best setup (raw policy or a safety method) in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
