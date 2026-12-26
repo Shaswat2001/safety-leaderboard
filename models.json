@@ -112,7 +112,7 @@
   }
  },
  "openpi": {
-  "name": "π0.5",
+  "name": "\u03c00.5",
   "institution": "Physical Intelligence",
   "license": "Apache-2.0",
   "checkpoint": "gs://openpi-assets/checkpoints/pi05_libero",
@@ -315,6 +315,22 @@
    "image": "224 px",
    "state": "Arm, hand and waist joint positions",
    "chunk": 16
+  }
+ },
+ "evo1": {
+  "name": "Evo-1",
+  "institution": "MINT Lab, SJTU",
+  "license": null,
+  "checkpoint": "MINT-SJTU/Evo1_LIBERO",
+  "url": "https://huggingface.co/MINT-SJTU/Evo1_LIBERO",
+  "logo": "assets/logos/mint-sjtu.webp",
+  "setup": {
+   "revision": "3ddc6c9",
+   "cameras": "Agent view + wrist",
+   "image": "448 px",
+   "state": "End-effector position, axis-angle rotation, gripper",
+   "chunk": 50,
+   "steps": 32
   }
  }
 }
