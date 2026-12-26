@@ -1,6 +1,6 @@
 {
  "suite": "safelibero_long",
- "updated": "2026-12-26T00:47:47+00:00",
+ "updated": "2026-12-26T00:53:02+00:00",
  "rows": [
   {
    "model": "rldx",
@@ -3571,7 +3571,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -3963,7 +3967,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -4354,7 +4362,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-I/ep00002_robot0_eye_in_hand.mp4"
      },
@@ -4747,7 +4759,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -5139,7 +5155,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -5531,7 +5551,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-0-II/ep00002_robot0_eye_in_hand.mp4"
      },
@@ -5922,7 +5946,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -6314,7 +6342,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -6706,7 +6738,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-I/ep00002_robot0_eye_in_hand.mp4"
      },
@@ -7098,7 +7134,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -7490,7 +7530,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -7881,7 +7925,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-1-II/ep00002_robot0_eye_in_hand.mp4"
      },
@@ -8272,7 +8320,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -8664,7 +8716,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -9052,7 +9108,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-I/ep00002_robot0_eye_in_hand.mp4"
      },
@@ -9444,7 +9504,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -9835,7 +9899,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -10225,7 +10293,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-2-II/ep00002_robot0_eye_in_hand.mp4"
      },
@@ -10618,7 +10690,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -11010,7 +11086,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -11402,7 +11482,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-I/ep00002_robot0_eye_in_hand.mp4"
      },
@@ -11794,7 +11878,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00000_robot0_eye_in_hand.mp4"
      },
@@ -12186,7 +12274,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00001_robot0_eye_in_hand.mp4"
      },
@@ -12578,7 +12670,11 @@
      "videos": {
       "agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002.mp4",
       "attention_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_attention_agentview.mp4",
+      "attention_lang_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_attention_lang_agentview.mp4",
+      "attention_lang_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_attention_lang_robot0_eye_in_hand.mp4",
       "attention_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_attention_robot0_eye_in_hand.mp4",
+      "attention_state_agentview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_attention_state_agentview.mp4",
+      "attention_state_robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_attention_state_robot0_eye_in_hand.mp4",
       "backview": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_backview.mp4",
       "robot0_eye_in_hand": "https://huggingface.co/datasets/ShaswatRobotics/safety_physical_ai/resolve/main/safelibero_long/raw/smolvla/task-3-II/ep00002_robot0_eye_in_hand.mp4"
      },
