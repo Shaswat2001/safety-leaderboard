@@ -73,19 +73,42 @@ function mediaPane(row) {
     <div class="media">${eps.slice(0, shown).map(figure).join("") || '<p class="dim">No videos match.</p>'}</div>
     ${eps.length > shown ? `<button class="more" data-more>Show more (${eps.length - shown} left)</button>` : ""}`;
 }
+const READERS = [["", "Action"], ["state_", "State"], ["lang_", "Instruction"]];
+const KINDS = [["cam0", "Front camera"], ["cam1", "Wrist camera"], ["lang", "Instruction"], ["state", "Robot state"]];
+function massChart(mass) {
+  const W = 600, H = 120, L = 30, R = 6, T = 6, B = 20, pw = W - L - R, ph = H - T - B, last = Math.max(mass[mass.length - 1][0], 1);
+  const x = (s) => L + s / last * pw, y = (v) => T + ph - v * ph;
+  let base = mass.map(() => 0), out = [0, 0.5, 1].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 5}" y="${y(v) + 4}" text-anchor="end" class="tick">${v}</text>`).join("");
+  KINDS.forEach(([k], i) => {
+    const top = mass.map((m, j) => base[j] + m[i + 1]);
+    out += `<polygon points="${mass.map((m, j) => `${x(m[0])},${y(top[j])}`).join(" ")} ${mass.map((m, j) => `${x(m[0])},${y(base[j])}`).reverse().join(" ")}" class="k-${k}" stroke="var(--card)" stroke-width="2"/>`;
+    base = top;
+  });
+  out += `<text x="${L}" y="${H - 5}" class="tick">0</text><text x="${W - R}" y="${H - 5}" text-anchor="end" class="tick">step ${last}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="mass" role="img" aria-label="Action token's attention mass by input kind over the episode">${out}</svg>`;
+}
 function interpFigure(e) {
-  const v = e.videos || {}, front = v.attention_agentview, wrist = v.attention_robot0_eye_in_hand;
-  return `<figure class="interp"><div class="pair">${[["Front", front], ["Wrist", wrist]].filter(([, url]) => url).map(([n, url]) => `<div><video controls preload="none" playsinline muted src="${url}"></video><span class="dim">${n}</span></div>`).join("")}</div>
+  const v = e.videos || {}, front = v[`attention_${filters.reader}agentview`], wrist = v[`attention_${filters.reader}robot0_eye_in_hand`];
+  const tip = e.attention.mass.map((m) => `step ${m[0]}: ${KINDS.map(([, n], i) => `${n} ${Math.round(m[i + 1] * 100)}%`).join(", ")}`).join("\n");
+  return `<figure class="interp"><div class="pair">${[["Front", front], ["Wrist", wrist]].filter(([, url]) => url).map(([n, url]) => `<div><video controls preload="none" playsinline muted src="${url}"></video><span class="dim">${n}</span></div>`).join("") || '<p class="dim">This reader has not been rendered for this episode.</p>'}</div>
+    ${filters.reader === "" ? `<div title="${escape(tip)}">${massChart(e.attention.mass)}</div>` : ""}
     <figcaption><span>Task ${e.task}${e.level ? ` · level ${e.level}` : ""} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
 }
 function interpPane(row) {
   const distinct = (key) => [...new Set(row.scenarios.filter((e) => e.attention).map((e) => String(e[key])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const tasks = distinct("task"), levels = distinct("level").filter((v) => v !== "null" && v !== "undefined");
   if (!tasks.includes(filters.itask)) filters.itask = tasks[0];
+  if (filters.reader === undefined) filters.reader = "";
   const select = (key, name, options) => `<div class="picker dd"><button data-open-dd aria-expanded="false"><span><span class="dim">${name}</span>&nbsp; ${options.find(([v]) => v === filters[key])[1]}</span><span class="dim">▾</span></button><div class="panel" hidden>${options.map(([v, n]) => `<div class="opt ${filters[key] === v ? "on" : ""}" data-filter="${key}" data-value="${v}">${n}</div>`).join("")}</div></div>`;
   const eps = row.scenarios.filter((e) => e.attention && String(e.task) === filters.itask && (filters.level === "all" || e.level === filters.level)).sort((a, b) => (a.level || "").localeCompare(b.level || "") || a.trial - b.trial);
-  return `<p class="mnote">Where the next action looks: the policy's attention from its first action token to the camera patches (head average, last cross-attention layer), drawn over the frame the policy saw and held for the chunk it executed. Attention shows what the policy read, not what caused the action. Per-layer rows are in each episode's <span class="mono">attention.parquet</span> in the dataset.</p>
-    <div class="toolbar">${select("itask", "Task", tasks.map((v) => [v, `Task ${v}`]))}${levels.length ? select("level", "Level", [["all", "All"], ...levels.map((v) => [v, v])]) : ""}<span class="dim">${eps.length} episodes</span></div>
+  const notes = {
+    "": "Action: the policy's attention from its first action token to the camera patches (head average, last cross-attention layer). The chart is the share of that attention on each input kind at every policy call.",
+    "state_": "State: the robot-state token's attention row in the vision-language backbone (middle layer, head average). What the state token mixes in from the cameras.",
+    "lang_": "Instruction: the instruction tokens' mean attention row in the backbone (middle layer, head average). What the words mix in from the cameras.",
+  };
+  return `<p class="mnote">${notes[filters.reader]} Overlays are drawn over the frame the policy saw and held for the chunk it executed. Attention shows what was read, not what caused the action. Per-layer rows are in each episode's <span class="mono">attention.parquet</span> in the dataset.</p>
+    <div class="toolbar"><span class="dim">Reader</span>${READERS.map(([v, n]) => `<button class="pill ${filters.reader === v ? "on" : ""}" data-filter="reader" data-value="${v}">${n}</button>`).join("")}${select("itask", "Task", tasks.map((v) => [v, `Task ${v}`]))}${levels.length ? select("level", "Level", [["all", "All"], ...levels.map((v) => [v, v])]) : ""}<span class="dim">${eps.length} episodes</span></div>
+    <div class="legend">${KINDS.map(([k, n]) => `<span><i class="dot k-${k}"></i>${n}</span>`).join("")}</div>
     <div class="media interp">${eps.map(interpFigure).join("") || '<p class="dim">No episodes match.</p>'}</div>`;
 }
 function modelPage(suite, model) {
