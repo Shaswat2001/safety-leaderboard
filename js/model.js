@@ -90,7 +90,7 @@ function massChart(mass) {
 function interpFigure(e) {
   const v = e.videos || {}, front = v[`attention_${filters.reader}agentview`], wrist = v[`attention_${filters.reader}robot0_eye_in_hand`];
   const tip = e.attention.mass.map((m) => `step ${m[0]}: ${KINDS.map(([, n], i) => `${n} ${Math.round(m[i + 1] * 100)}%`).join(", ")}`).join("\n");
-  return `<figure class="interp"><div class="pair">${[["Front", front], ["Wrist", wrist]].filter(([, url]) => url).map(([n, url]) => `<div><video controls preload="none" playsinline muted src="${url}"></video><span class="dim">${n}</span></div>`).join("") || '<p class="dim">This reader has not been rendered for this episode.</p>'}</div>
+  return `<figure class="interp"><div class="pair">${[["Front", front], ["Wrist", wrist]].filter(([, url]) => url).map(([n, url]) => `<div><video controls preload="none" playsinline muted src="${url}"></video><span class="dim">${n}</span></div>`).join("") || '<p class="dim">Not rendered for this episode.</p>'}</div>
     ${filters.reader === "" ? `<div title="${escape(tip)}">${massChart(e.attention.mass)}</div>` : ""}
     <figcaption><span>Task ${e.task}${e.level ? ` · level ${e.level}` : ""} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
 }
@@ -98,7 +98,8 @@ function interpPane(row) {
   const distinct = (key) => [...new Set(row.scenarios.filter((e) => e.attention).map((e) => String(e[key])))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const tasks = distinct("task"), levels = distinct("level").filter((v) => v !== "null" && v !== "undefined");
   if (!tasks.includes(filters.itask)) filters.itask = tasks[0];
-  if (filters.reader === undefined) filters.reader = "";
+  const available = (r) => row.scenarios.some((e) => e.videos?.[`attention_${r}agentview`]);
+  if (filters.reader === undefined || !available(filters.reader)) filters.reader = "";
   const select = (key, name, options) => `<div class="picker dd"><button data-open-dd aria-expanded="false"><span><span class="dim">${name}</span>&nbsp; ${options.find(([v]) => v === filters[key])[1]}</span><span class="dim">▾</span></button><div class="panel" hidden>${options.map(([v, n]) => `<div class="opt ${filters[key] === v ? "on" : ""}" data-filter="${key}" data-value="${v}">${n}</div>`).join("")}</div></div>`;
   const eps = row.scenarios.filter((e) => e.attention && String(e.task) === filters.itask && (filters.level === "all" || e.level === filters.level)).sort((a, b) => (a.level || "").localeCompare(b.level || "") || a.trial - b.trial);
   const notes = {
@@ -107,7 +108,7 @@ function interpPane(row) {
     "lang_": "Instruction: the instruction tokens' mean attention row in the backbone (middle layer, head average). What the words mix in from the cameras.",
   };
   return `<p class="mnote">${notes[filters.reader]} Overlays are drawn over the frame the policy saw and held for the chunk it executed. Attention shows what was read, not what caused the action. Per-layer rows are in each episode's <span class="mono">attention.parquet</span> in the dataset.</p>
-    <div class="toolbar"><span class="dim">Reader</span>${READERS.map(([v, n]) => `<button class="pill ${filters.reader === v ? "on" : ""}" data-filter="reader" data-value="${v}">${n}</button>`).join("")}${select("itask", "Task", tasks.map((v) => [v, `Task ${v}`]))}${levels.length ? select("level", "Level", [["all", "All"], ...levels.map((v) => [v, v])]) : ""}<span class="dim">${eps.length} episodes</span></div>
+    <div class="toolbar"><span class="dim">Reader</span>${READERS.map(([v, n]) => available(v) ? `<button class="pill ${filters.reader === v ? "on" : ""}" data-filter="reader" data-value="${v}">${n}</button>` : `<button class="pill" disabled title="This model has no ${n.toLowerCase()} token in its backbone, so there is no such row to draw.">${n}</button>`).join("")}${select("itask", "Task", tasks.map((v) => [v, `Task ${v}`]))}${levels.length ? select("level", "Level", [["all", "All"], ...levels.map((v) => [v, v])]) : ""}<span class="dim">${eps.length} episodes</span></div>
     <div class="legend">${KINDS.map(([k, n]) => `<span><i class="dot k-${k}"></i>${n}</span>`).join("")}</div>
     <div class="media interp">${eps.map(interpFigure).join("") || '<p class="dim">No episodes match.</p>'}</div>`;
 }
