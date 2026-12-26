@@ -109,14 +109,10 @@ th.dim { color: var(--muted-foreground); }
 .media figure { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .media video { display: block; width: 100%; aspect-ratio: 1; background: #000; }
 .media figcaption { padding: 6px 8px; font-size: 12px; display: flex; justify-content: space-between; gap: 6px; }
-.media.interp { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-.interp .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; }
-.interp .pair > div { display: grid; gap: 2px; font-size: 11px; text-align: center; }
+.media.interp { grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr)); }
+.interp .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
+.interp .pair > div { display: grid; gap: 3px; font-size: 12px; text-align: center; }
 .interp .pair video { aspect-ratio: 1; border-radius: 4px; }
-.mass { display: block; width: 100%; height: auto; padding: 0 4px; }
-.mass .tick { font-size: 10px; fill: var(--muted-foreground); font-family: "Fira Code", ui-monospace, monospace; }
-:root { --k-cam0: #3b6fd6; --k-cam1: #c9802a; --k-lang: #2a9d8f; --k-state: #8e63c9; }
-.k-cam0 { fill: var(--k-cam0); background: var(--k-cam0); } .k-cam1 { fill: var(--k-cam1); background: var(--k-cam1); } .k-lang { fill: var(--k-lang); background: var(--k-lang); } .k-state { fill: var(--k-state); background: var(--k-state); }
 .scope button.link { border: 0; background: none; color: var(--accent); padding: 4px 2px; }
 .types { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: -4px 0 12px; background: var(--card); display: grid; gap: 8px; font-size: 13px; }
 .types[hidden] { display: none; }
