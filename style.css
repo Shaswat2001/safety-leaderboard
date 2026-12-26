@@ -119,8 +119,8 @@ th.dim { color: var(--muted-foreground); }
 .legend .dot { margin-right: 4px; }
 button.pill { font: inherit; cursor: pointer; }
 button.pill:disabled { cursor: not-allowed; opacity: 0.5; }
-:root { --k-cam0: #3b6fd6; --k-cam1: #c9802a; --k-lang: #2a9d8f; --k-state: #8e63c9; }
-.k-cam0 { fill: var(--k-cam0); background: var(--k-cam0); } .k-cam1 { fill: var(--k-cam1); background: var(--k-cam1); } .k-lang { fill: var(--k-lang); background: var(--k-lang); } .k-state { fill: var(--k-state); background: var(--k-state); }
+:root { --k-cam0: #3b6fd6; --k-cam1: #c9802a; --k-lang: #2a9d8f; --k-state: #8e63c9; --k-act: #7a7f8a; }
+.k-cam0 { fill: var(--k-cam0); background: var(--k-cam0); } .k-cam1 { fill: var(--k-cam1); background: var(--k-cam1); } .k-lang { fill: var(--k-lang); background: var(--k-lang); } .k-state { fill: var(--k-state); background: var(--k-state); } .k-act { fill: var(--k-act); background: var(--k-act); }
 .scope button.link { border: 0; background: none; color: var(--accent); padding: 4px 2px; }
 .types { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: -4px 0 12px; background: var(--card); display: grid; gap: 8px; font-size: 13px; }
 .types[hidden] { display: none; }

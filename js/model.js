@@ -74,13 +74,13 @@ function mediaPane(row) {
     ${eps.length > shown ? `<button class="more" data-more>Show more (${eps.length - shown} left)</button>` : ""}`;
 }
 const READERS = [["", "Action"], ["state_", "State"], ["lang_", "Instruction"]];
-const KINDS = [["cam0", "Front camera"], ["cam1", "Wrist camera"], ["lang", "Instruction"], ["state", "Robot state"]];
+const KINDS = [["cam0", "Front camera"], ["cam1", "Wrist camera"], ["lang", "Instruction"], ["state", "Robot state"], ["act", "Action tokens"]];
 function massChart(mass) {
   const W = 600, H = 120, L = 30, R = 6, T = 6, B = 20, pw = W - L - R, ph = H - T - B, last = Math.max(mass[mass.length - 1][0], 1);
   const x = (s) => L + s / last * pw, y = (v) => T + ph - v * ph;
   let base = mass.map(() => 0), out = [0, 0.5, 1].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 5}" y="${y(v) + 4}" text-anchor="end" class="tick">${v}</text>`).join("");
   KINDS.forEach(([k], i) => {
-    const top = mass.map((m, j) => base[j] + m[i + 1]);
+    const top = mass.map((m, j) => base[j] + (m[i + 1] || 0));
     out += `<polygon points="${mass.map((m, j) => `${x(m[0])},${y(top[j])}`).join(" ")} ${mass.map((m, j) => `${x(m[0])},${y(base[j])}`).reverse().join(" ")}" class="k-${k}" stroke="var(--card)" stroke-width="2"/>`;
     base = top;
   });
@@ -89,7 +89,7 @@ function massChart(mass) {
 }
 function interpFigure(e) {
   const v = e.videos || {}, front = v[`attention_${filters.reader}agentview`], wrist = v[`attention_${filters.reader}robot0_eye_in_hand`];
-  const tip = e.attention.mass.map((m) => `step ${m[0]}: ${KINDS.map(([, n], i) => `${n} ${Math.round(m[i + 1] * 100)}%`).join(", ")}`).join("\n");
+  const tip = e.attention.mass.map((m) => `step ${m[0]}: ${KINDS.map(([, n], i) => `${n} ${Math.round((m[i + 1] || 0) * 100)}%`).join(", ")}`).join("\n");
   return `<figure class="interp"><div class="pair">${[["Front", front], ["Wrist", wrist]].filter(([, url]) => url).map(([n, url]) => `<div><video controls preload="none" playsinline muted src="${url}"></video><span class="dim">${n}</span></div>`).join("") || '<p class="dim">Not rendered for this episode.</p>'}</div>
     ${filters.reader === "" ? `<div title="${escape(tip)}">${massChart(e.attention.mass)}</div>` : ""}
     <figcaption><span>Task ${e.task}${e.level ? ` · level ${e.level}` : ""} · trial ${e.trial}</span><span><i class="dot s${outcome(e)}"></i>${label(e)}</span></figcaption></figure>`;
