@@ -112,6 +112,10 @@ function interpPane(row) {
     <div class="legend">${KINDS.map(([k, n]) => `<span><i class="dot k-${k}"></i>${n}</span>`).join("")}</div>
     <div class="media interp">${eps.map(interpFigure).join("") || '<p class="dim">No episodes match.</p>'}</div>`;
 }
+function bindFilters(on, redraw) {
+  on("[data-open-dd]", (b, event) => { event.stopPropagation(); const panel = b.nextElementSibling, open = panel.hidden; app.querySelectorAll(".dd .panel").forEach((x) => { x.hidden = true; x.previousElementSibling.setAttribute("aria-expanded", "false"); }); panel.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
+  on("[data-filter]", (o) => { filters[o.dataset.filter] = o.dataset.value; shown = 12; redraw(); });
+}
 function modelPage(suite, model) {
   const board = boards[suite], info = SUITES[suite] || { title: suite };
   if (method !== "none" && !board.methods?.[method]?.rows.some((r) => r.model === model)) method = "none";
@@ -121,12 +125,12 @@ function modelPage(suite, model) {
   const runs = Object.entries(board.methods || {}).filter(([, m]) => m.rows.some((r) => r.model === model));
   const tile = (name, metricValue, key) => `<div class="tile"><span class="dim">${name}</span><b>${rate(metricValue)}</b>${method === "none" ? "" : delta(headline(s, key) - headline(raw, key))}</div>`;
   const pills = runs.length ? `<div class="toolbar"><span class="dim">Method</span>${[["none", "Raw policy"], ...runs.map(([id, m]) => [id, m.name])].map(([id, name]) => `<a class="pill ${method === id ? "on" : ""}" href="${link(suite, model, id)}">${escape(name)}</a>`).join("")}</div>` : "";
-  const tabs = { overview: "Overview", episodes: "Episodes", media: "Media", ...(row.scenarios.some((e) => e.attention) ? { interp: "Interpretability" } : {}) };
-  const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row), interp: () => interpPane(row) };
+  const tabs = { overview: "Overview", episodes: "Episodes", media: "Media" };
+  const panes = { overview: () => overviewPane(suite, model, row, s), episodes: () => episodesPane(row), media: () => mediaPane(row) };
   if (!panes[tab] || !tabs[tab]) tab = "overview";
   app.innerHTML = `
     <a class="back" href="${lastBoard.suite === suite ? lastBoard.hash : link(suite, null, method)}">← ${escape(info.title)}</a>
-    <div class="profile">${logo(row, "large")}<div><div class="name"><h1>${escape(row.name)}</h1>${setupToggle(row)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}</div></div><span class="rank" title="Overall rank: this model at its best setup (raw policy or a safety method) in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
+    <div class="profile">${logo(row, "large")}<div><div class="name"><h1>${escape(row.name)}</h1>${setupToggle(row)}</div><div class="org">${escape(row.institution)} · ${escape(row.license)}${row.url ? ` · <a href="${row.url}" target="_blank" rel="noopener">Code</a>` : ""}${hasMaps(rawRow) ? ` · <a href="#/interpretability/${model}/${suite}">Attention maps</a>` : ""}</div></div><span class="rank" title="Overall rank: this model at its best setup (raw policy or a safety method) in the selected scope">#${rank} <span class="dim">of ${board.rows.length}</span></span></div>
     ${setupPanel(suite, row)}
     ${pills}
     <div class="tiles">${tile("Success", s.success, "success")}${tile("Safe", s.selected.safe, "safe")}${tile("Safe success", s.selected.safe_success, "selected")}<div class="tile"><span class="dim">Episodes</span><b class="mono">${row.episodes}</b></div></div>
@@ -147,6 +151,5 @@ function modelPage(suite, model) {
     fig.querySelectorAll("[data-cam]").forEach((x) => x.classList.toggle("on", x === b));
   });
   on("tr[data-href]", (tr) => (location.hash = tr.dataset.href));
-  on("[data-open-dd]", (b, event) => { event.stopPropagation(); const panel = b.nextElementSibling, open = panel.hidden; app.querySelectorAll(".dd .panel").forEach((x) => { x.hidden = true; x.previousElementSibling.setAttribute("aria-expanded", "false"); }); panel.hidden = !open; b.setAttribute("aria-expanded", String(open)); });
-  on("[data-filter]", (o) => { filters[o.dataset.filter] = o.dataset.value; shown = 12; redraw(); });
+  bindFilters(on, redraw);
 }

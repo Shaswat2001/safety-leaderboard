@@ -1,6 +1,8 @@
 function route() {
   const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
-  const [suite, model] = path.split("/");
+  const [suite, model, mapSuite] = path.split("/");
+  const inMaps = suite === "interpretability";
+  sidebar();
   const board = boards[suite];
   const native = board && (SUITES[suite] || {}).native;
   GROUPS = ALL_GROUPS.filter((g) => !g.native);
@@ -11,9 +13,10 @@ function route() {
   view = method === "none" && Object.keys(board?.methods || {}).length ? "overall" : "models";
   if (!model && location.hash === lastBoard.hash) ({ view, method } = lastBoard);
   tab = "overview";
-  filters = { task: "all", level: "all", outcome: "all" };
+  if (!inMaps || !location.hash.includes("/interpretability/")) filters = { task: "all", level: "all", outcome: "all" };
   shown = 12;
-  if (board && board.rows.some((r) => r.model === model)) modelPage(suite, model);
+  if (inMaps) interpModels().some((r) => r.model === model) ? interpPage(model, mapSuite) : interpIndex();
+  else if (board && board.rows.some((r) => r.model === model)) modelPage(suite, model);
   else if (board) leaderboard(suite);
   else overview();
   window.scrollTo(0, 0);

@@ -71,6 +71,7 @@ Then run `python3 scripts/rank.py` and open a PR with `results/`, the JSON you e
 | `js/config.js` | Suite descriptions, violation groups, shared page state |
 | `js/stats.js` | Wilson intervals, per-row stats, ranking, paired deltas |
 | `js/ui.js` | HTML fragments shared by pages: rates, tags, scope bar, method picker |
-| `js/overview.js`, `js/board.js`, `js/model.js` | The three pages |
+| `js/overview.js`, `js/board.js`, `js/model.js` | The three leaderboard pages |
+| `js/interp.js` | Sidebar and the Interpretability pages (attention maps by model and suite) |
 | `js/mesh.js` | Banner animation |
 | `js/app.js` | Router, theme toggle, data loading |
