@@ -79,7 +79,10 @@ tr.row:hover td { background: var(--background-secondary); }
 .model { font-weight: 600; color: var(--primary); }
 .who { display: flex; align-items: center; gap: 10px; }
 .logo { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; flex-shrink: 0; }
-.logo[src$="physical-intelligence.webp"] { background: #111; } /* white logo, invisible on light pages */
+/* the π logo file is white: light pages show the black one instead */
+.logo[src$="physical-intelligence.webp"] { content: url("assets/logos/physical-intelligence-light.png"); }
+:root[data-theme="dark"] .logo[src$="physical-intelligence.webp"] { content: normal; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo[src$="physical-intelligence.webp"] { content: normal; } }
 .logo.small { width: 18px; height: 18px; border-radius: 4px; }
 .initials { display: inline-flex; align-items: center; justify-content: center; background: var(--background-tertiary); color: var(--muted-foreground); font-size: 11px; font-weight: 600; }
 .mini span:first-child { display: inline-flex; align-items: center; gap: 8px; }
