@@ -299,3 +299,12 @@ main, .banner-wrap { max-width: 1320px; }
 .mapcard .who { padding: 12px 14px 0; }
 .mapcard p { margin: 8px 14px 14px; }
 @media (max-width: 700px) { .shell { flex-direction: column; } #side { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px 0; } }
+.o-near { fill: #d9622b; background: #d9622b; } .o-target { fill: #3b6fd6; background: #3b6fd6; } .o-robot { fill: #7a7f8a; background: #7a7f8a; }
+.lift, .lifts { margin-bottom: 16px; }
+.lifts th:nth-child(2), .lifts td:nth-child(2) { text-align: center; }
+.scrollx { overflow-x: auto; }
+.chart { display: block; width: 100%; min-width: 620px; height: auto; }
+.chart .tick { font: 11px "Fira Code", ui-monospace, monospace; fill: var(--muted-foreground); }
+.chart .lab { font-size: 13px; font-weight: 600; fill: var(--foreground); }
+.chart .hit { cursor: pointer; }
+.chart .hit:hover rect { fill: var(--background-secondary); }

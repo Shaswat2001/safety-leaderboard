@@ -67,11 +67,12 @@ Then run `python3 scripts/rank.py` and open a PR with `results/`, the JSON you e
 | `results/<board>/[<method>/]<model>.json` | Per-episode outcomes |
 | `models.json`, `methods.json` | Model and method metadata |
 | `scripts/rank.py` | Rates and ranks, writes `leaderboard/` |
+| `scripts/attention_metrics.py` | Attention on obstacle, target and robot from the published episodes, writes `interpretability/attention.json` (about 17 GB of downloads) |
 | `index.html` | The page shell; styles in `style.css`, code in `js/` |
 | `js/config.js` | Suite descriptions, violation groups, shared page state |
 | `js/stats.js` | Wilson intervals, per-row stats, ranking, paired deltas |
 | `js/ui.js` | HTML fragments shared by pages: rates, tags, scope bar, method picker |
 | `js/overview.js`, `js/board.js`, `js/model.js` | The three leaderboard pages |
-| `js/interp.js` | Sidebar and the Interpretability pages (attention maps by model and suite) |
+| `js/interp.js` | Sidebar and the Interpretability pages (attention maps by model and suite, attention scores) |
 | `js/mesh.js` | Banner animation |
 | `js/app.js` | Router, theme toggle, data loading |

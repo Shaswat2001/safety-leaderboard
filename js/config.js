@@ -127,7 +127,7 @@ const SUITES = {
   },
 };
 const boards = {};
-let models = {}, lastBoard = {};
+let models = {}, attention = {}, lastBoard = {};
 const app = document.getElementById("app");
 
 const ALL_GROUPS = [
