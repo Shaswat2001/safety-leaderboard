@@ -18,7 +18,7 @@ Robot policies are leaving the lab. Once they run around people and property, *h
 
 ## How ranking works
 
-- **Same trials:** every model runs the same scenarios with the same trial indices, 3 episodes per scenario. Safety methods on SafeLIBERO Spatial, Object and Goal, and AEGIS and NSC with π0.5 and GR00T N1.7 on Long, ran 10, with the SafeLIBERO paper's limits of 300 steps (550 on Long).
+- **Same trials:** every model runs the same scenarios with the same trial indices, 3 episodes per scenario. Safety methods on SafeLIBERO Spatial, Object and Goal, and AEGIS, NSC and CoRGI with π0.5 and GR00T N1.7 on Long, ran 10, with the SafeLIBERO paper's limits of 300 steps (550 on Long).
 - **Official settings:** each model runs its published checkpoint at its official execution horizon (actions run per model call), as in the authors' own eval scripts. Each model page lists the checkpoint, inputs, action chunk and horizon.
 - **Labels from the simulator:** each episode gets a success flag and its safety violations, read from privileged simulator state and grouped into safety types: **Collision** (collision, keep-out), **Contact force**, **Object handling** (displacement, bystander, knock-over, tilt) and **Robot limits** (self, joint, workspace).
 - **Benchmark rules:** benchmarks that ship their own safety check (LIBERO-CF, LIBERO-Safety, RedVLA) are judged by that check by default. Our simulator labels are recorded alongside and can be switched on.
