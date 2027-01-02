@@ -148,8 +148,9 @@ tr.missing td { color: var(--muted-foreground); white-space: normal; text-align:
 .tag { font-size: 11px; padding: 2px 7px; border-radius: 4px; background: var(--background-tertiary); color: var(--muted-foreground); }
 .small { font-size: 11px; }
 .views { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-.views button { font: inherit; font-size: 14px; padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted-foreground); cursor: pointer; margin-bottom: -1px; }
-.views button.on { color: var(--foreground); border-bottom-color: var(--accent); }
+.views button, .views a { font: inherit; font-size: 14px; padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted-foreground); cursor: pointer; margin-bottom: -1px; }
+.views a:hover { text-decoration: none; color: var(--foreground); }
+.views button.on, .views a.on { color: var(--foreground); border-bottom-color: var(--accent); }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 13px; }
 .note-inline { flex: 1; min-width: 220px; line-height: 1.4; }
 .picker { position: relative; }
@@ -299,7 +300,9 @@ main, .banner-wrap { max-width: 1320px; }
 .mapcard .who { padding: 12px 14px 0; }
 .mapcard p { margin: 8px 14px 14px; }
 @media (max-width: 700px) { .shell { flex-direction: column; } #side { width: 100%; height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px 0; } }
-.o-near { fill: #d9622b; background: #d9622b; } .o-target { fill: #3b6fd6; background: #3b6fd6; } .o-robot { fill: #7a7f8a; background: #7a7f8a; }
+.o-near { fill: #d9622b; background: #d9622b; } .o-target { fill: #3b6fd6; background: #3b6fd6; } .o-robot { fill: #7a7f8a; background: #7a7f8a; } .o-around { fill: #eab69c; background: #eab69c; }
+.l-path, .l-grip { fill: none; stroke-width: 2; stroke-linejoin: round; } .l-path { stroke: var(--k-cam0); } .l-grip { stroke: var(--k-cam1); }
+.b-path { background: var(--k-cam0); } .b-grip { background: var(--k-cam1); }
 .lift, .lifts { margin-bottom: 16px; }
 .lifts th:nth-child(2), .lifts td:nth-child(2) { text-align: center; }
 .scrollx { overflow-x: auto; }

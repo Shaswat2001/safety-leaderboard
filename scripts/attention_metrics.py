@@ -44,13 +44,50 @@ def masks(arrays, step, table_margin=0.006):
     obstacle = (obstacle_distance(world, arrays["obstacles"][step]) == 0) & free & (world[..., 2] > table + table_margin)
     return [mask[:, ::-1] for mask in (obstacle, target, robot)]
 
+def grow(mask, pixels):
+    """The mask widened by this many pixels on every side."""
+    for _ in range(2):
+        total = np.cumsum(np.pad(mask.astype(int), ((pixels + 1, pixels), (0, 0))), 0)
+        mask = (total[2 * pixels + 1 :] - total[: -2 * pixels - 1]).T > 0
+    return mask
+
 def first_hit(safety, moved=0.001):
     """First step where the robot touches an obstacle it did not touch at reset, or an obstacle has moved."""
     pairs = [{frozenset((c["geom_a"], c["geom_b"])) for c in frame["contacts"] if c["class"] == "obstacle"} for frame in safety]
     return next((i for i, frame in enumerate(safety) if pairs[i] - pairs[0] or any(d > moved for d in frame["obstacles"].values())), None)
 
-def episode(path, near=0.1, min_area=0.005):
-    """Mean scores of one episode; None for a model without a saved action row."""
+def load_episode(fetch, folder, trial):
+    """(camera geometry and masks, logged steps) of one published episode."""
+    stored = np.load(fetch(f"{folder}/ep{trial:05d}.npz"))
+    arrays = {key: stored[key] for key in ("agentview_depth", "agentview_intrinsic", "agentview_extrinsic", "agentview_robot_mask", "agentview_target_mask", "obstacles")}
+    steps = pq.read_table(fetch(f"{folder}/steps.parquet"), columns=["episode", "step", "obs.robot0_eef_pos", "safety"]).to_pylist()
+    return arrays, [row for row in steps if row["episode"] == sorted({row["episode"] for row in steps})[trial]]
+
+def score(maps, arrays, steps, near=0.1, min_area=0.005):
+    """Mean scores of one episode from (step, square front-camera map) pairs. "around" is the control for "near": the lift of the empty
+    band 1 to 2.5 map cells outside the obstacle, in the same moments."""
+    hit = first_hit([json.loads(row["safety"]) for row in steps])
+    lifts, spread, close = [], [], []
+    for step, grid in maps:
+        share = np.asarray(grid, float).ravel()
+        share = share / share.sum()
+        spread.append(-(share * np.log(share + 1e-12)).sum() / np.log(len(share)))
+        obstacle, target, robot = masks(arrays, step)
+        cell = len(obstacle) / len(grid)
+        band = grow(obstacle, round(2.5 * cell)) & ~grow(obstacle | target | robot, round(cell))
+        cover = [np.asarray(Image.fromarray(mask.astype(np.float32)).resize(grid.shape[::-1], Image.BOX)).ravel() for mask in (obstacle, target, robot, band)]
+        lifts.append([(share * c).sum() / c.mean() if c.mean() > min_area else np.nan for c in cover])
+        gripper = np.asarray(steps[step]["obs.robot0_eef_pos"])
+        close.append(obstacle_distance(gripper, arrays["obstacles"][step]) < near and (hit is None or step < hit))
+    lifts = np.array(lifts)
+    approach, around = lifts[np.array(close)][:, [0, 3]].T
+    approach, around = approach[np.isfinite(approach)], around[np.isfinite(around)]
+    mean = lambda values: float(np.mean(values)) if len(values) else None
+    return {"hit": hit is not None, "near": mean(approach), "around": mean(around), "ignored": mean(approach < 1), "spread": mean(spread),
+            **{name: mean(lifts[np.isfinite(lifts[:, i]), i]) for i, name in enumerate(OBJECTS)}}
+
+def episode(path):
+    """Attention scores of one episode; None for a model without a saved action row."""
     with tempfile.TemporaryDirectory() as folder:
         fetch = lambda name: hf_hub_download(REPO, name, repo_type="dataset", local_dir=folder)
         table = pq.read_table(fetch(path))
@@ -58,36 +95,16 @@ def episode(path, near=0.1, min_area=0.005):
         rows = [row for row in table.to_pylist() if row["kind"] == "cross_action0"]
         if not rows:
             return None
-        last = max(row["layer"] for row in rows)
-        rows = [row for row in rows if row["layer"] == last]
-        stored = np.load(fetch(path.replace("_attention.parquet", ".npz")))
-        arrays = {key: stored[key] for key in ("agentview_depth", "agentview_intrinsic", "agentview_extrinsic", "agentview_robot_mask", "agentview_target_mask", "obstacles")}
-        steps = pq.read_table(fetch(f"{Path(path).parent}/steps.parquet"), columns=["episode", "step", "obs.robot0_eef_pos", "safety"]).to_pylist()
-    trial = int(Path(path).name[2:7])
-    steps = [row for row in steps if row["episode"] == sorted({row["episode"] for row in steps})[trial]]
-    hit = first_hit([json.loads(row["safety"]) for row in steps])
+        arrays, steps = load_episode(fetch, Path(path).parent, int(Path(path).name[2:7]))
+    last = max(row["layer"] for row in rows)
     start, end = ranges["cam0"]
     side = round((end - start) ** 0.5)
-    lifts, spread, close = [], [], []
-    for row in rows:
-        attention = np.asarray(row["row"][start:end], float)
-        attention /= attention.sum()
-        spread.append(-(attention * np.log(attention + 1e-12)).sum() / np.log(len(attention)))
-        cover = [np.asarray(Image.fromarray(mask.astype(np.float32)).resize((side, side), Image.BOX)).ravel() for mask in masks(arrays, row["step"])]
-        lifts.append([(attention * c).sum() / c.mean() if c.mean() > min_area else np.nan for c in cover])
-        gripper = np.asarray(steps[row["step"]]["obs.robot0_eef_pos"])
-        close.append(obstacle_distance(gripper, arrays["obstacles"][row["step"]]) < near and (hit is None or row["step"] < hit))
-    lifts = np.array(lifts)
-    approach = lifts[np.array(close), 0]
-    approach = approach[np.isfinite(approach)]
-    mean = lambda values: float(np.mean(values)) if len(values) else None
-    return {"hit": hit is not None, "near": mean(approach), "ignored": mean(approach < 1), "spread": mean(spread),
-            **{name: mean(lifts[np.isfinite(lifts[:, i]), i]) for i, name in enumerate(OBJECTS)}}
+    return score([(row["step"], np.reshape(row["row"][start:end], (side, side))) for row in rows if row["layer"] == last], arrays, steps)
 
-def summary(episodes, rng, resamples=2000):
+def summary(episodes, rng, keys=("near", "ignored", "target", "robot", "spread"), resamples=2000):
     """Mean over episodes with a bootstrap 95% interval."""
     out = {"episodes": len(episodes), "hits": sum(e["hit"] for e in episodes)}
-    for key in ("near", "ignored", "target", "robot", "spread"):
+    for key in keys:
         values = np.array([e[key] for e in episodes if e[key] is not None])
         means = rng.choice(values, (resamples, len(values))).mean(1) if len(values) else None
         out[key] = {"rate": round(float(values.mean()), 3), "ci": [round(float(q), 3) for q in np.percentile(means, [2.5, 97.5])], "n": len(values)} if len(values) else None
@@ -105,10 +122,10 @@ def main():
     if args.episodes_out:
         args.episodes_out.write_text(json.dumps(scores))
     groups = {}
-    for path, score in scores.items():
+    for path, result in scores.items():
         suite, _, model, *_ = path.split("/")
-        if score:
-            groups.setdefault(suite, {}).setdefault(model, []).append(score)
+        if result:
+            groups.setdefault(suite, {}).setdefault(model, []).append(result)
     rng = np.random.default_rng(0)
     args.out.parent.mkdir(exist_ok=True)
     args.out.write_text(json.dumps({suite: {model: summary(group, rng) for model, group in models.items()} for suite, models in groups.items()}, indent=1) + "\n")
